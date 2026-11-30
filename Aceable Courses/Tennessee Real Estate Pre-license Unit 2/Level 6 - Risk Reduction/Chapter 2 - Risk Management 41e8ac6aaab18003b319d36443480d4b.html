@@ -1,0 +1,799 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 2 - Risk Management</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8003-b319-d36443480d4b" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 2 - <strong>Risk Management</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4288ac6a-aab1-800a-a4db-e217cd45bf53" class="column-list" data-notion-column-list="" dir="auto"><div id="4288ac6a-aab1-8099-842e-d4b95be40ce1" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4288ac6a-aab1-80f7-964b-ddb393688f30" class="" dir="auto"><strong>Real Estate Liability: Why Agents Are Vulnerable &amp; How Liability Works</strong></p><ul id="4288ac6a-aab1-8017-ba66-ea4d009b7939" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Core Drivers of Liability:</strong><ul id="4288ac6a-aab1-8017-a0a7-c04887a3d6e7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>High Financial Stakes:</strong> Transactions involve tens or hundreds of thousands of dollars, making clients far less likely to overlook mistakes.</li></ul><ul id="4288ac6a-aab1-805d-a143-e1a1d1487cbe" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>High Detail &amp; Deadline Volume:</strong> Managing multiple clients, strict contract dates, and legal forms increases the chance of omissions—best prevented with standardized <strong>transaction checklists</strong> (tracking inclusions/exclusions, contingencies, disclosures, and deadlines).</li></ul><ul id="4288ac6a-aab1-8021-9d8c-c13a49d92b26" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Strict Legal Boundaries:</strong> Crossing fiduciary lines or giving unauthorized legal advice exposes licensees to personal and regulatory liability.</li></ul></li></ul><ul id="4288ac6a-aab1-80be-b0a4-e270d6fd3928" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Principal Broker vs. Client Liability (</strong><code><strong>Tennessee License Law</strong></code><strong>):</strong><ul id="4288ac6a-aab1-80df-b7b5-f86670ad4901" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Principal Broker&#x27;s Vicarious Liability:</strong> A principal broker is <strong>vicariously liable</strong> for the acts and omissions of affiliated licensees under their supervision—even without wrongful intent or direct participation.</li></ul><ul id="4288ac6a-aab1-8023-ad77-e4a5aed78882" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Clients&#x27; Liability (</strong><code><strong>T.C.A. § 62-13-406</strong></code><strong>):</strong> Under Tennessee license law, a client or party is <strong>not liable</strong> for the misrepresentations of a real estate licensee <strong>unless</strong> the client/party knew or had reason to know of the misrepresentation. <em>(For example, if Listing Agent Louisa hides a foundation defect she spotted during a walkthrough from both her seller and Buyer Bertha, Bertha can sue Louisa and her principal broker, </em><em><strong>not</strong></em><em> the innocent seller—though the principal broker&#x27;s vicarious liability remains fully intact.)</em></li></ul></li></ul><ul id="4288ac6a-aab1-80bd-b8b3-e249920d9aec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Eleven Common Liability Pitfalls &amp; Best Practices</strong><table id="4288ac6a-aab1-8050-b7fe-f8a91d163e26" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-8061-afd6-eea6495701a2" dir="ltr"><td id="|}~&gt;" class=""><strong>Risk Area</strong></td><td id="l_hh" class=""><strong>Common Violation / Error</strong></td><td id="SRZM" class=""><strong>Essential Best Practices</strong></td></tr><tr id="4288ac6a-aab1-80bf-aacd-fc19b8f40c88" dir="ltr"><td id="|}~&gt;" class=""><strong>1. Agency</strong></td><td id="l_hh" class="">Breaching confidentiality or failing to timely disclose agency status</td><td id="SRZM" class="">• Deliver written agency disclosures on time<br/><br/>• Fulfill fiduciary duties to clients and honest-dealing duties to customers<br/><br/>• Avoid undisclosed conflicts of interest and protect confidential info</td></tr><tr id="4288ac6a-aab1-8041-8afc-e48d86720030" dir="ltr"><td id="|}~&gt;" class=""><strong>2. Property Condition</strong></td><td id="l_hh" class="">Negligent non-disclosure or misstating defects, lot size, zoning, HOA, or title</td><td id="SRZM" class="">• Obtain a complete Seller&#x27;s Property Condition Disclosure upfront<br/><br/>• Disclose all known adverse material facts<br/><br/>• Recommend qualified specialists (inspections, lead paint, mold, radon, pests)</td></tr><tr id="4288ac6a-aab1-80a8-b65c-f2bf3500da30" dir="ltr"><td id="|}~&gt;" class=""><strong>3. Listing &amp; Selling</strong></td><td id="l_hh" class="">Exceeding listing authority or inflating value/marketing claims</td><td id="SRZM" class="">• Execute accurate written listing agreements<br/><br/>• Provide realistic closing-cost estimates and CMAs<br/><br/>• Advertise truthfully and stay within your scope of expertise</td></tr><tr id="4288ac6a-aab1-8078-9053-f1b551f4e415" dir="ltr"><td id="|}~&gt;" class=""><strong>4. Contracts</strong></td><td id="l_hh" class="">Breaching contract terms or engaging in unauthorized practice of law (<code>UPL</code>)</td><td id="SRZM" class="">• Put all agreements in writing and double-check every blank<br/><br/>• Only fill in blanks on approved standard forms—<strong>never</strong> draft legal provisions or give legal advice</td></tr><tr id="4288ac6a-aab1-80fc-8ecd-df4d81961f50" dir="ltr"><td id="|}~&gt;" class=""><strong>5. Fair Housing</strong></td><td id="l_hh" class="">Discriminatory ads, steering, or cooperating with biased clients</td><td id="SRZM" class="">• Follow fair housing rules in all advertising and showings<br/><br/>• Report discriminatory client requests to your broker and disengage if needed</td></tr><tr id="4288ac6a-aab1-80f9-a552-d58f32ad42a4" dir="ltr"><td id="|}~&gt;" class=""><strong>6. Antitrust</strong></td><td id="l_hh" class="">Price fixing, market allocation, group boycotts, or setting listing lengths</td><td id="SRZM" class="">• Never discuss commissions, fees, or territories with competing firms<br/><br/>• Compete independently and never disparage competitors</td></tr><tr id="4288ac6a-aab1-8089-b923-e17696cf3684" dir="ltr"><td id="|}~&gt;" class=""><strong>7. Rules &amp; Regulations</strong></td><td id="l_hh" class="">Violating <code>TREC</code> rules, missing license renewal, or mishandling disclosures</td><td id="SRZM" class="">• Track <code>TREC</code> rule updates and renew your license on time<br/><br/>• Master statutory disclosure and escrow procedures</td></tr><tr id="4288ac6a-aab1-8045-a96c-e6faa256cff7" dir="ltr"><td id="|}~&gt;" class=""><strong>8. Misrepresentation</strong></td><td id="l_hh" class=""><strong>Unintentional</strong> (negligent inaccurate measurements/facts) vs. <strong>Intentional</strong> (knowing falsehood = <strong>fraud</strong>)</td><td id="SRZM" class="">• Verify square footage and measurements independently—do not blindly rely on third-party figures<br/><br/>• Avoid exaggeration (<code>puffery</code> crossing into fact) or offering opinions as technical expertise</td></tr><tr id="4288ac6a-aab1-8012-abbd-d36163c53ddd" dir="ltr"><td id="|}~&gt;" class=""><strong>9. Recommending Providers</strong></td><td id="l_hh" class="">Undisclosed kickbacks or forcing a client to use a specific vendor</td><td id="SRZM" class="">• Disclose any referral fee or affiliated benefit in writing beforehand (<code>RESPA</code>)<br/><br/>• Provide a list of multiple vetted vendors with disclaimers—never require a specific provider (illegal tie-in)</td></tr><tr id="4288ac6a-aab1-807a-bbe3-f7e767736ca1" dir="ltr"><td id="|}~&gt;" class=""><strong>10. Trust Fund Accounts</strong></td><td id="l_hh" class="">Late earnest money deposits, <strong>commingling</strong>, or <strong>conversion</strong></td><td id="SRZM" class="">• Deposit earnest money promptly per contract/TREC rules<br/><br/>• Never mix client trust funds with personal/operating funds (<code>commingling</code>) or spend them (<code>conversion</code>)<br/><br/>• Maintain exact ledger records</td></tr><tr id="4288ac6a-aab1-8027-b9f9-e94b12ad6680" dir="ltr"><td id="|}~&gt;" class=""><strong>11. Miscellaneous</strong></td><td id="l_hh" class="">Short-sale negligence, <code>RESPA</code> statutory breaches, or closing errors</td><td id="SRZM" class="">• Follow strict lender/statutory protocols on short sales, financing, and settlement statements</td></tr></tbody></table></li></ul><ul id="4288ac6a-aab1-8061-996c-d3ee2110698b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The </strong><code><strong>ACTOR</strong></code><strong> Risk Management Framework</strong><ul id="4288ac6a-aab1-802c-9559-db17532ebea4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>A — Avoid:</strong> Eliminate the source of risk completely before exposure occurs.<ul id="4288ac6a-aab1-8052-a20a-caf5e5439a7f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example:</em> Walking out immediately—and stating why—if competing brokers start discussing commission rates or boycotting a competitor at a networking event.</li></ul></li></ul><ul id="4288ac6a-aab1-8064-88f5-dfe867823a97" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>C — Control (Reduce):</strong> Minimize the frequency or severity of risks you cannot eliminate entirely.<ul id="4288ac6a-aab1-80fc-89c3-e79c84a2e840" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example:</em> Maintaining redundant cloud/physical transaction backups, keeping a first-aid kit and fire extinguisher, and requiring buyers to obtain <strong>lender pre-qualification/pre-approval</strong> rather than evaluating buyer finances yourself.</li></ul></li></ul><ul id="4288ac6a-aab1-80c3-87e3-ff93d5a06151" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>T — Transfer:</strong> Shift financial or legal responsibility to an insurer or qualified third-party expert.<ul id="4288ac6a-aab1-80c4-86bc-cfe59e61c401" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example:</em> Carrying <strong>Errors &amp; Omissions (</strong><code><strong>E&amp;O</strong></code><strong>) insurance</strong> and <strong>business auto coverage</strong> when driving clients, referring legal questions to a <strong>real estate attorney</strong>, or directing buyers to official public crime-data portals rather than answering whether a neighborhood is <code>&quot;safe&quot;</code>.</li></ul></li></ul><ul id="4288ac6a-aab1-8091-aa12-e1494b8929e7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>O — Or:</strong> Connects the four strategic options (<code>Avoid</code>, <code>Control</code>, <code>Transfer</code>, <strong>or</strong> <code>Retain</code>).</li></ul><ul id="4288ac6a-aab1-80ec-a487-ed2c599c3c2d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>R — Retain (</strong><code><strong>Self-Insurance</strong></code><strong> / Acceptable Risk):</strong> Consciously accept minor or highly improbable risks when the cost of prevention or insurance outweighs the exposure.<ul id="4288ac6a-aab1-8049-a948-f7ce6122cce6" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example:</em> A property manager in a landlocked state declining hurricane insurance because hurricane damage is virtually impossible there.</li></ul><figure id="4288ac6a-aab1-80f7-b528-ef2658da3ce7" class="image" data-notion-image="Chapter%202%20-%20Risk%20Management/image.png" dir="ltr"><a href="Chapter%202%20-%20Risk%20Management/image.png"><img style="width:432px" src="Chapter%202%20-%20Risk%20Management/image.png"/></a></figure></li></ul></li></ul><ul id="4288ac6a-aab1-8014-a7e9-e432bbf6bb5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Transferring Risk Through Insurance: People, Nature, Business &amp; Property Management</strong><ul id="4288ac6a-aab1-8082-bfc6-f35c041372fe" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Within the <strong>ACTOR</strong> risk management model, <strong>Transfer (</strong><code><strong>T</strong></code><strong>)</strong> shifts financial exposure from the property owner, business, or real estate practitioner to an insurance carrier or third party. Different coverage types protect against distinct categories of loss:<table id="4288ac6a-aab1-8072-b8ff-d91818b42e0a" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80bc-b73d-e010d2517ea9" dir="ltr"><td id="i}T?" class=""><strong>Category</strong></td><td id="Dr_{" class=""><strong>Insurance Type</strong></td><td id="=zhr" class=""><strong>What It Covers &amp; Key Rules</strong></td></tr><tr id="4288ac6a-aab1-80ad-8903-ef9936c6d22a" dir="ltr"><td id="i}T?" class=""><strong>People</strong></td><td id="Dr_{" class=""><strong>General (</strong><code><strong>Public</strong></code><strong>) Liability Insurance</strong></td><td id="=zhr" class="">• Protects a business or property owner&#x27;s assets when members of the <strong>public</strong> suffer bodily injury or property damage on the premises (e.g., tripping during a showing or breaking a window).<br/><br/>• Does <strong>not</strong> cover on-the-job employee injuries (covered by Workers&#x27; Compensation) or automobile crashes during property viewings (covered by business auto insurance).</td></tr><tr id="4288ac6a-aab1-80e2-ab2d-fdf5e983d740" dir="ltr"><td id="i}T?" class=""><strong>People</strong></td><td id="Dr_{" class=""><strong>Workers&#x27; Compensation Insurance</strong></td><td id="=zhr" class="">• Provides statutory <strong>medical care and partial lost wages</strong> to employees who suffer a work-related injury or illness, while shielding employers from employee negligence lawsuits.<br/><br/>• Must comply with mandatory state statutory requirements.</td></tr><tr id="4288ac6a-aab1-80b8-ab24-f904463fd73b" dir="ltr"><td id="i}T?" class=""><strong>People / Crime</strong></td><td id="Dr_{" class=""><strong>Casualty Insurance</strong></td><td id="=zhr" class="">• Covers targeted property losses resulting from <strong>theft, burglary, vandalism, or machinery breakdown</strong> (typically written for specific named perils rather than all-risk coverage).</td></tr><tr id="4288ac6a-aab1-8002-832d-ca01e9747b8e" dir="ltr"><td id="i}T?" class=""><strong>People / Dishonesty</strong></td><td id="Dr_{" class=""><strong>Surety Bonds</strong></td><td id="=zhr" class="">• Protects a property owner or client against financial loss caused by an employee&#x27;s <strong>criminal, dishonest, or negligent acts</strong> involving money or property.</td></tr><tr id="4288ac6a-aab1-808d-a4b9-e65ed7520db5" dir="ltr"><td id="i}T?" class=""><strong>Nature</strong></td><td id="Dr_{" class=""><strong>Fire &amp; Extended Coverage Insurance</strong></td><td id="=zhr" class="">• Covers direct physical loss from <strong>fire</strong>, while the <strong>Extended Coverage</strong> endorsement adds perils such as <strong>windstorms, hurricanes, hail, explosions, riots, civil commotion, smoke, and aircraft/vehicle impact</strong>.<br/><br/>• Typically carries an <strong>80% coinsurance requirement</strong> (requiring coverage equal to at least <code>80%</code> of the property&#x27;s replacement cost to avoid partial-loss penalties).</td></tr><tr id="4288ac6a-aab1-8008-8b60-fe21e0d71590" dir="ltr"><td id="i}T?" class=""><strong>Nature</strong></td><td id="Dr_{" class=""><strong>Flood Insurance</strong></td><td id="=zhr" class="">• Separate policy required when a property lies inside a designated floodplain (standard hazard/fire policies exclude flood damage).<br/><br/>• If a buyer asks whether a property is in a flood zone, <strong>never guess</strong>—direct the buyer to obtain an official, up-to-date flood map from <strong>FEMA</strong>.</td></tr><tr id="4288ac6a-aab1-80f0-b645-f6c8b2a828e4" dir="ltr"><td id="i}T?" class=""><strong>Business</strong></td><td id="Dr_{" class=""><strong>Business Interruption (</strong><code><strong>Rent-Loss</strong></code><strong>) Insurance</strong></td><td id="=zhr" class="">• Reimburses lost business profits or lost rental income when a covered peril (such as a fire) renders the premises temporarily unusable during repairs.</td></tr><tr id="4288ac6a-aab1-80e4-9823-fa8704b98ae8" dir="ltr"><td id="i}T?" class=""><strong>Property Management</strong></td><td id="Dr_{" class=""><strong>Renter&#x27;s Insurance</strong></td><td id="=zhr" class="">• Covers a <strong>tenant&#x27;s personal belongings</strong>, personal liability, and temporary living expenses after a covered loss.<br/><br/>• Requiring tenants to carry renter&#x27;s insurance shifts personal-property liability away from the landlord and reduces property-management claims.</td></tr><tr id="4288ac6a-aab1-8053-8ee1-ca2581933021" dir="ltr"><td id="i}T?" class=""><strong>Property Management</strong></td><td id="Dr_{" class=""><strong>Commercial Insurance &amp; Indemnification Provisions</strong></td><td id="=zhr" class="">• Commercial leases commonly include <strong>indemnification clauses</strong> requiring one party (tenant or landlord) to reimburse and hold the other harmless for third-party injury/damage claims occurring on the premises.</td></tr><tr id="4288ac6a-aab1-806c-a1d6-e85b6049be1f" dir="ltr"><td id="i}T?" class=""><strong>Property Management</strong></td><td id="Dr_{" class=""><strong>Hazard Insurance</strong></td><td id="=zhr" class="">• Protects against physical loss or damage to real property improvements; required by virtually all mortgage lenders to protect the loan collateral.</td></tr><tr id="4288ac6a-aab1-80c6-96a2-e149d284d066" dir="ltr"><td id="i}T?" class=""><strong>Property Management</strong></td><td id="Dr_{" class=""><strong>Contents &amp; Personal Property Insurance</strong></td><td id="=zhr" class="">• Covers movable personal property and household contents inside a structure against perils such as burglary or theft, paying funds to replace stolen items.</td></tr></tbody></table></li></ul></li></ul><ul id="4288ac6a-aab1-80e0-8cbc-e8224cfe9c03" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Errors &amp; Omissions (</strong><code><strong>E&amp;O</strong></code><strong>) Insurance &amp; Tennessee Statutory Requirements</strong><ul id="4288ac6a-aab1-8080-b08d-f354ba2b26c7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What </strong><code><strong>E&amp;O</strong></code><strong> Covers (and Excludes):</strong><ul id="4288ac6a-aab1-80d9-9124-e0c42c21a66a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Protects real estate brokers and affiliate brokers against legal defense costs and settlements arising from <strong>accidental errors, mistakes, negligence, or unintentional omissions</strong> in professional real estate practice (e.g., accidentally misquoting square footage or forgetting to disclose that part of a lot lies in a flood zone).</li></ul><ul id="4288ac6a-aab1-80c7-a8e5-de90b24c728a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Strict Exclusion:</strong> E&amp;O insurance <strong>never</strong> covers <strong>intentional wrongdoing, fraud, misrepresentation committed knowingly, or criminal acts</strong>.</li></ul></li></ul><ul id="4288ac6a-aab1-8000-9d43-d92eb209197e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Statutory Mandate (</strong><code><strong>T.C.A. § 62-13-112</strong></code><strong> &amp; </strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-01-.15</strong></code><strong>):</strong><ul id="4288ac6a-aab1-806c-8d80-eb963c9a1573" class="bulleted-list" dir="auto"><li style="list-style-type:square">Every active Tennessee real estate licensee (brokers and affiliate brokers, excluding acquisition agents) <strong>must maintain continuous Errors &amp; Omissions insurance as a mandatory condition of licensure</strong>—either through the <code>TREC</code>contracted group policy or an approved equivalent individual policy.</li></ul><ul id="4288ac6a-aab1-8027-9f12-fb8fb720fbc9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Automatic Suspension &amp; Lapsed-Coverage Penalties (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-01-.16</strong></code><strong>):</strong> Letting E&amp;O coverage lapse triggers <strong>automatic license suspension</strong> (and loss of prior-acts coverage during the gap):<ul id="4288ac6a-aab1-8010-9b23-c80e1c00b5c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reinstated within <code><strong>30</strong></code><strong> days</strong> with proof of coverage: <code>$0</code> penalty fee</li></ul><ul id="4288ac6a-aab1-804a-8045-efec32f9c171" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suspended <code><strong>31</strong></code><strong> to </strong><code><strong>120</strong></code><strong> days</strong>: <code><strong>$200</strong></code> penalty fee</li></ul><ul id="4288ac6a-aab1-80ab-8557-d5d241c07ff5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suspended <strong>more than </strong><code><strong>120</strong></code><strong> days (</strong><code><strong>6</strong></code><strong> months up to </strong><code><strong>1</strong></code><strong> year)</strong>: <code><strong>$500</strong></code> penalty fee plus <code><strong>$100</strong></code><strong> per month</strong> (or portion thereof) for months <code>6</code> through <code>12</code></li></ul><ul id="4288ac6a-aab1-8024-bcc0-c29318068742" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suspended <strong>more than </strong><code><strong>1</strong></code><strong> year</strong>: <strong>License revocation</strong>, requiring full reapplication, fees, education, and exam</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-80d6-873c-e7a22276a0be" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Hierarchy of Standards of Care Evaluated by </strong><code><strong>E&amp;O</strong></code><strong> Carriers (Highest to Lowest):</strong><ol type="1" id="4288ac6a-aab1-802c-8ad5-d813463a0f31" class="numbered-list" start="1" dir="auto"><li><strong>Statutory law</strong> (federal and state statutes)</li></ol><ol type="1" id="4288ac6a-aab1-80f1-97a4-c69dad9f9765" class="numbered-list" start="2" dir="auto"><li><strong>Common law</strong> (judicial precedent and fiduciary agency principles)</li></ol><ol type="1" id="4288ac6a-aab1-8085-8d6a-f31796e35478" class="numbered-list" start="3" dir="auto"><li><strong>Public regulation</strong> (administrative rules such as <code>TREC</code> rules)</li></ol><ol type="1" id="4288ac6a-aab1-8012-8e0a-e52ba6dc761d" class="numbered-list" start="4" dir="auto"><li><strong>Specific promises, representations, or information</strong> exchanged between the parties</li></ol><ol type="1" id="4288ac6a-aab1-809f-9bc2-df5f9c38ad09" class="numbered-list" start="5" dir="auto"><li><strong>Actual experience and skill</strong> of the licensee relative to the client&#x27;s/customer&#x27;s reliance</li></ol><ol type="1" id="4288ac6a-aab1-8033-a81f-fdc5b03bda7a" class="numbered-list" start="6" dir="auto"><li><strong>General industry practice</strong></li></ol><ol type="1" id="4288ac6a-aab1-80f9-8c60-ded762c1a11e" class="numbered-list" start="7" dir="auto"><li><strong>Private trade association standards</strong> (such as the <code>NAR</code> Code of Ethics)</li></ol><ol type="1" id="4288ac6a-aab1-8095-a67c-e4886e36c363" class="numbered-list" start="8" dir="auto"><li><strong>Common sense</strong></li></ol><ol type="1" id="4288ac6a-aab1-80d4-a4bf-d821cfe6eddd" class="numbered-list" start="9" dir="auto"><li><strong>Felt community morals or sense of justice</strong></li></ol><ol type="1" id="4288ac6a-aab1-8027-98a3-c80991893b5e" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><strong>Other areas of influence</strong></li></ol></li></ul><ul id="4288ac6a-aab1-804a-9125-ce4430ffb5a3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Critical Claim-Reporting Rule (</strong><code><strong>Notify Before Litigation Starts</strong></code><strong>):</strong><ul id="4288ac6a-aab1-8076-b8c3-ec0602a3de6b" class="bulleted-list" dir="auto"><li style="list-style-type:square">The moment a client or customer sends a complaint letter, threatens legal action, or calls upset about a potential error, the affiliate broker must <strong>notify their principal broker immediately</strong>—never hide or downplay a dispute.</li></ul><ul id="4288ac6a-aab1-807f-832c-caa203408ad6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Most E&amp;O policies are <strong>claims-made</strong> policies requiring prompt notice of potential claims; if a licensee waits until <strong>after a lawsuit is formally filed</strong> before notifying the E&amp;O carrier, the insurer can deny coverage and refuse to defend the claim.</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-8038-abc3-e84590e3941a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Types of Insurance: Summary</strong><figure id="4288ac6a-aab1-80aa-bbd3-c086c61f8952" class="image" data-notion-image="Chapter%202%20-%20Risk%20Management/image%201.png" dir="ltr"><a href="Chapter%202%20-%20Risk%20Management/image%201.png"><img style="width:480px" src="Chapter%202%20-%20Risk%20Management/image%201.png"/></a></figure></li></ul><p id="4288ac6a-aab1-80e3-8781-fa68b9760e01" class="" dir="auto">
+</p></div><div id="4288ac6a-aab1-8078-ac4c-ce9ec6ce4114" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4288ac6a-aab1-80c8-97c5-d8bef3a296e8" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4288ac6a-aab1-80f4-a844-fc398b725210" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Causes of Liability</strong><ul id="4288ac6a-aab1-80f7-be6d-e40eb3b4dd1b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Money</strong>: When so much money is at stake, people are less likely to &quot;just let it go&quot; if they feel that they have been wronged.</li></ul><ul id="4288ac6a-aab1-8033-88bb-dff1481ed7b4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Details</strong>: We&#x27;re talking multiple clients, calendars full of important dates, and loads of legal documents. Sometimes things fall through the cracks or errors are made.</li></ul><ul id="4288ac6a-aab1-801a-b2f2-e750a452ef59" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Boundaries</strong>: There are many boundaries license holders can&#x27;t cross. That means you should always act according to your fiduciary duties and never give legal advice that you&#x27;re not qualified to give.</li></ul></li></ul><ul id="4288ac6a-aab1-80e4-b239-d25aa2b71ca6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Vicarious Liability</strong><ul id="4288ac6a-aab1-809f-ac65-c983302fb34f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Brokers are vicariously liable for the license holders that are employed under them.</strong> Vicarious liability makes one liable without wrongful intent and even though they did not commit the actual, physical act or omission that directly generated the damage.</li></ul></li></ul><ul id="4288ac6a-aab1-80a1-be76-e5e012fbda13" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Common Pitfalls</strong><ul id="4288ac6a-aab1-80fc-813e-ea746dbdf8b1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A licensee&#x27;s primary areas of risk are:<ul id="4288ac6a-aab1-80d5-ada1-c762d81d177e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Agency</li></ul><ul id="4288ac6a-aab1-803d-ada0-e57699a1d723" class="bulleted-list" dir="auto"><li style="list-style-type:square">Property condition</li></ul><ul id="4288ac6a-aab1-8016-b8ad-d13a95d21a05" class="bulleted-list" dir="auto"><li style="list-style-type:square">Listing and selling</li></ul><ul id="4288ac6a-aab1-802b-b7cd-c98ca4f7cd84" class="bulleted-list" dir="auto"><li style="list-style-type:square">Contracts</li></ul><ul id="4288ac6a-aab1-8018-88bf-fff65c7ca9e7" class="bulleted-list" dir="auto"><li style="list-style-type:square">Fair housing</li></ul><ul id="4288ac6a-aab1-80e1-a12d-f7549c387e25" class="bulleted-list" dir="auto"><li style="list-style-type:square">Antitrust</li></ul><ul id="4288ac6a-aab1-8034-9379-c74aa1026deb" class="bulleted-list" dir="auto"><li style="list-style-type:square">Rules and regulations</li></ul><ul id="4288ac6a-aab1-80c5-8b68-ccd55da1bb19" class="bulleted-list" dir="auto"><li style="list-style-type:square">Misrepresentation</li></ul><ul id="4288ac6a-aab1-80d5-b2dd-cb33b3857619" class="bulleted-list" dir="auto"><li style="list-style-type:square">Recommending providers</li></ul><ul id="4288ac6a-aab1-805a-8db6-da62b6cc4089" class="bulleted-list" dir="auto"><li style="list-style-type:square">Trust fund accounts</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-8017-862c-d43134886d80" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ACTOR</strong><figure id="4288ac6a-aab1-8028-95fe-f4c35d255e90" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/AZREPL_ApproachesToRiskManagement.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/AZREPL_ApproachesToRiskManagement.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/AZREPL_ApproachesToRiskManagement.png"/></a></figure></li></ul><ul id="4288ac6a-aab1-80e5-bd73-ec99b97853f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Insurance<figure id="4288ac6a-aab1-802d-8862-dd23e4f0aefe" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfInsurance_Infotable_21783.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfInsurance_Infotable_21783.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfInsurance_Infotable_21783.png"/></a></figure></li></ul><h4 id="4288ac6a-aab1-804e-84a6-e268ac15f963" class="" dir="auto"></h4></div></div><p id="4288ac6a-aab1-80dc-b2ef-eba68daba101" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

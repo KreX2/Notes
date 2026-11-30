@@ -1,0 +1,799 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 4 - Office Policy and Record Keeping</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-805e-b5ce-fe00d1b73d29" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 4 - <strong>Office Policy and Record Keeping</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4288ac6a-aab1-807c-8b69-cecd97956fb5" class="column-list" data-notion-column-list="" dir="auto"><div id="4288ac6a-aab1-8090-9153-f03ee7b1180a" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4288ac6a-aab1-8022-941d-cabc13b49eab" class="" dir="auto"><strong>Brokerage Office Policy &amp; The Principal Broker–Affiliate Relationship</strong></p><ul id="4288ac6a-aab1-8083-b6f7-cfa988736d17" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>&quot;Your Policy Is My Policy&quot;:</strong> An affiliate broker owes their principal broker the same duties of obedience, loyalty, and compliance that the principal broker owes to clients. The brokerage operates as <strong>one unified entity</strong>, and <strong>only the principal broker</strong> has the authority to establish company agency policies (for example, exclusive seller representation or exclusive buyer representation).</li></ul><ul id="4288ac6a-aab1-8093-9ff9-ea2f842f7985" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Designing &amp; Maintaining a State-Compliant Policy Manual:</strong><ul id="4288ac6a-aab1-806a-b698-d97656b1d535" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Generic national manuals must be customized to comply strictly with <strong>Tennessee license law and </strong><code><strong>TREC</strong></code><strong> rules</strong>.</li></ul><ul id="4288ac6a-aab1-80b2-8eb7-e0337460f255" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Recommended Structure:</strong> Starts with a general statement of agency philosophy (and key definitions), followed by subject-matter sections governing transactions, client/customer/third-party interactions, standardized forms, and disclosure expectations.</li></ul><ul id="4288ac6a-aab1-80bc-9551-f3f6f496306c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Top Priority — Timely Agency Disclosure:</strong> Clear written rules and real-world scenarios covering when and how licensees must disclose agency status to customers, clients, and cooperating licensees prevent the majority of brokerage complaints.</li></ul><ul id="4288ac6a-aab1-80f1-aac1-e1f0c25e3855" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Subjects Covered in a Brokerage Policy Manual:</strong><ul id="4288ac6a-aab1-8049-8add-e4760e3dfb72" class="bulleted-list" dir="auto"><li style="list-style-type:square">Presentation and negotiation of listing agreements, buyer/tenant representation agreements, and standard contracts/leases</li></ul><ul id="4288ac6a-aab1-80d5-853f-cf11d24c8c72" class="bulleted-list" dir="auto"><li style="list-style-type:square">Commissions, listing fees, and referral fee rules (antitrust &amp; <code>RESPA</code> compliance)</li></ul><ul id="4288ac6a-aab1-8042-b587-ca76abf1be22" class="bulleted-list" dir="auto"><li style="list-style-type:square">Handling of earnest money and escrow accounts</li></ul><ul id="4288ac6a-aab1-8097-9527-d9df956f0d3d" class="bulleted-list" dir="auto"><li style="list-style-type:square">Representation models (seller agency, buyer agency, facilitator, designated agency)</li></ul><ul id="4288ac6a-aab1-8086-972d-e515429fceed" class="bulleted-list" dir="auto"><li style="list-style-type:square">Advertising approval procedures, fair housing compliance, open houses, and agent safety</li></ul><ul id="4288ac6a-aab1-80db-be16-cf0cabfc4a4f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Transactions involving friends/family, competing buyers, licensee-owned property, or licensees acting as principals</li></ul><ul id="4288ac6a-aab1-80e6-a3be-de377a041359" class="bulleted-list" dir="auto"><li style="list-style-type:square">Unlicensed assistant duties, independent contractor vs. employee status, data security, anti-harassment policies, insurance (<code>E&amp;O</code>), complaint handling, and internal licensee disputes</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-8010-af9f-f9f6491d7db1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tennessee Recordkeeping Laws &amp; </strong><code><strong>TREC</strong></code><strong> Inspection Rules (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong> &amp; </strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.02</strong></code><strong>)</strong><ul id="4288ac6a-aab1-804a-a569-c65d0a422761" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Use of Standard Attorney-Drafted Forms:</strong> Filling in blanks on standard forms drafted by attorneys (such as Tennessee REALTORS® forms) protects licensees from engaging in the <strong>unauthorized practice of law (</strong><code><strong>UPL</strong></code><strong>)</strong>.</li></ul><ul id="4288ac6a-aab1-8008-8125-efde21f05cc4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory </strong><code><strong>3</strong></code><strong>Year Retention Period:</strong> Under Tennessee law, principal brokers must retain all <strong>transaction documents</strong> and <strong>escrow/trust records</strong> for at least <code><strong>3</strong></code><strong> years</strong> (measured from consummation/closing, termination, or disbursement).</li></ul><ul id="4288ac6a-aab1-803b-b0f8-fba97e7a6360" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code><strong>24</strong></code><strong>Hour </strong><code><strong>TREC</strong></code><strong> Access Rule:</strong> All accounting records, transaction files, and related documents must be made available for <code>TREC</code> inspection and copying within <code><strong>24</strong></code><strong> hours</strong> of a request.</li></ul><ul id="4288ac6a-aab1-80d6-a79c-cbe21d9e1e9b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Electronic Recordkeeping Standards:</strong> Electronic storage is permitted provided the principal broker maintains a <strong>secure, authentic, and accurate</strong> system where records remain readable and producible to <code>TREC</code> within <code><strong>24</strong></code><strong> hours</strong>.<table id="4288ac6a-aab1-802e-8e07-f0e724ae4011" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80bc-ae21-ebfe8fabe978" dir="ltr"><td id="M`VT" class=""><strong>Record Category</strong></td><td id="VNi@" class=""><strong>Required Contents &amp; Handling Rules</strong></td></tr><tr id="4288ac6a-aab1-8094-bb63-f49de1d7ea4d" dir="ltr"><td id="M`VT" class=""><strong>Transaction Documents</strong></td><td id="VNi@" class="">• <strong>What to Keep (</strong><code><strong>3</strong></code><strong> years):</strong> Listing and buyer representation agreements, inspection reports, agency and property condition disclosures, accepted and rejected offers/counteroffers, material correspondence, and property management/lease agreements.<br/><br/>• <strong>Execution &amp; Delivery Rules:</strong> Provide copies to all signatories at execution; include all transaction terms in the written contract; never falsify terms; present written offers/counteroffers promptly; deliver signed copies promptly upon acceptance; if rejected, request that the offeree note the rejection on the offer and promptly deliver a copy to the offeror.<br/><br/>• <strong>Responsibility:</strong> The <strong>principal broker</strong> holds primary statutory responsibility for maintaining records, while affiliated licensees must exercise due diligence to submit and maintain complete transaction files.</td></tr><tr id="4288ac6a-aab1-8084-8f17-d452ce532192" dir="ltr"><td id="M`VT" class=""><strong>Escrow / Trust Account Records</strong></td><td id="VNi@" class="">• <strong>Definition of Trust Money (</strong><code><strong>T.C.A. § 62-13-102</strong></code><strong>):</strong> Money belonging to others received by a licensee acting as an agent or facilitator in a real estate transaction, or held as a temporary custodian.<br/><br/>• <strong>Required Ledger Details (</strong><code><strong>3</strong></code><strong> years):</strong> Name of the <strong>depositor</strong>, <strong>date of deposit</strong>, <strong>date of withdrawal</strong>, <strong>payee</strong>, and all other pertinent <code>TREC</code>-required details.<br/><br/>• <strong>Mandatory Contract Terms:</strong> Any contract authorizing a broker to hold trust money must clearly state the <strong>terms and conditions for disbursement</strong> and the <strong>name and address</strong> of the person or firm holding the funds.<br/><br/>• <strong>Immediate Turnover Rule:</strong> Affiliate brokers must turn over all trust money <strong>immediately upon receipt</strong> to their principal broker. Failing to account for or remit trust money within a reasonable time is a statutory license law violation.</td></tr></tbody></table></li></ul></li></ul><ul id="4288ac6a-aab1-8095-802c-d292b6d5d0de" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Permissible Escrow Disbursements &amp; Trust Fund Prohibitions (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.09</strong></code><strong>)</strong><ul id="4288ac6a-aab1-80c7-aa0d-e969c3290c13" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Seven Lawful Grounds for Disbursing Trust Money:</strong> A principal broker must disburse trust funds without unreasonable delay <strong>only</strong> upon one of the following:<ol type="1" id="4288ac6a-aab1-8095-9e56-ee15795e2729" class="numbered-list" start="1" dir="auto"><li><strong>Reasonable interpretation of the contract</strong> authorizing the broker to hold the trust money</li></ol><ol type="1" id="4288ac6a-aab1-80ef-8317-cd752ab7e93a" class="numbered-list" start="2" dir="auto"><li><strong>Written release agreement</strong> signed by all parties having an interest in the funds (separate from the original contract)</li></ol><ol type="1" id="4288ac6a-aab1-8076-a40a-f5edc99f3b39" class="numbered-list" start="3" dir="auto"><li><strong>Closing</strong> of the transaction</li></ol><ol type="1" id="4288ac6a-aab1-8053-aa0b-d1ebdb610599" class="numbered-list" start="4" dir="auto"><li><strong>Rejection</strong> of an offer to purchase, sell, rent, lease, exchange, or option real estate</li></ol><ol type="1" id="4288ac6a-aab1-8038-923a-d869ecc757b0" class="numbered-list" start="5" dir="auto"><li><strong>Withdrawal</strong> of an unaccepted offer prior to acceptance</li></ol><ol type="1" id="4288ac6a-aab1-80b0-b909-c77485408287" class="numbered-list" start="6" dir="auto"><li><strong>Filing an interpleader action</strong> in a court of competent jurisdiction (depositing disputed funds with the court)</li></ol><ol type="1" id="4288ac6a-aab1-801c-875a-c992324ba9d6" class="numbered-list" start="7" dir="auto"><li><strong>Order of a court</strong> of competent jurisdiction</li></ol></li></ul><ul id="4288ac6a-aab1-801c-82b2-cf9051cbe359" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commingling vs. Conversion (Strictly Prohibited):</strong><ul id="4288ac6a-aab1-8086-9326-edb962f6433b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Commingling:</strong> Mixing client trust/escrow money with the broker&#x27;s or firm&#x27;s personal or operating funds.</li></ul><ul id="4288ac6a-aab1-80eb-82ee-c22f8bc2c2b2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Conversion:</strong> Misappropriating or spending client trust money for personal or business expenses—a severe breach of fiduciary duty, license law violation, and criminal offense.</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-80da-ae36-dd3d123e3f97" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Recording Trust Accounts</strong><figure id="4288ac6a-aab1-8043-b441-e34a41d96793" class="image" data-notion-image="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image.png" dir="ltr"><a href="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image.png"><img style="width:384px" src="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image.png"/></a></figure></li></ul><ul id="4288ac6a-aab1-8012-91c2-f72beff9292d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Trust Accounts Reconciliation</strong><ul id="4288ac6a-aab1-80c2-9a5e-d3f99f259c0d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Principal brokers should practice reconciliation with their trust accounts (doing this on a <strong>monthly basis</strong> is recommended).</li></ul><ul id="4288ac6a-aab1-80ac-a0a5-c06d027d0735" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Reconciliation</strong> means that the broker makes sure that bank and checkbook amounts agree (i.e., they &quot;reconcile&quot; with each other). Furthermore, the amount of trust funds in both locations are the same.</li></ul><ul id="4288ac6a-aab1-8066-b0dc-e1e46c00edea" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The monthly trust account reconciliation needs to confirm that:<ul id="4288ac6a-aab1-8034-aa11-d40f6d1ef45f" class="bulleted-list" dir="auto"><li style="list-style-type:square">The amount of funds on deposit in the trust account is sufficient to pay the amount held in trust for owners and tenants</li></ul><ul id="4288ac6a-aab1-80d3-9bca-fdb12a48f0c2" class="bulleted-list" dir="auto"><li style="list-style-type:square">There are sufficient funds in the trust account to pay all of the owner and tenant liabilities (for property management accounts)</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-80ec-9960-cb0c3a365926" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Receipts and Disbursements Journal</strong><figure id="4288ac6a-aab1-8090-8f94-e33319e583cb" class="image" data-notion-image="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image%201.png" dir="ltr"><a href="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image%201.png"><img style="width:672px" src="Chapter%204%20-%20Office%20Policy%20and%20Record%20Keeping/image%201.png"/></a></figure><ul id="4288ac6a-aab1-80ff-b463-c61c89967223" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Do you see how the daily balance on the right always reflects the newest activity? So, while the amount on January 31 was $53,324.48, this amount changes according to the rents received and owner funds (the money received).</li></ul><ul id="4288ac6a-aab1-80b7-a3e7-fa6c936039b4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The amount changes again according to broker management fees, property owner fees, and bank account fees (the money paid out).</li></ul><ul id="4288ac6a-aab1-80aa-b441-d21bae123106" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Each change is recorded, all the additions and subtractions noted, until we reach the amount on February 28 of $56.279.48.</li></ul></li></ul><ul id="4288ac6a-aab1-8098-ad30-c34f5ad37468" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Trust / Escrow Account Reconciliation (</strong><code><strong>Three-Way Reconciliation</strong></code><strong> &amp; Client Ledgers)</strong><ul id="4288ac6a-aab1-8058-bde8-fc33ce1f86ad" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four-Step Monthly Reconciliation Process:</strong> Principal brokers reconcile trust accounts by tying together three separate records—the <strong>bank statement</strong>, the <strong>trust account journal/register</strong>, and the <strong>individual client ledgers</strong>—so all three agree to the penny:<ol type="1" id="4288ac6a-aab1-80ee-a693-fe0c991f3077" class="numbered-list" start="1" dir="auto"><li><strong>Reconcile the Trust Account Record With the Monthly Bank Statement:</strong> Compare the firm&#x27;s receipts and disbursements journal (or checkbook register) against the bank statement, accounting for deposits in transit, outstanding checks, and any bank errors to determine the <strong>adjusted bank balance</strong> and available funds.</li></ol><ol type="1" id="4288ac6a-aab1-8037-909b-c7cad55e3aef" class="numbered-list" start="2" dir="auto"><li><strong>Reconcile Every Trust Bank Account Separately:</strong> If the brokerage maintains more than one trust/escrow bank account (for example, a sales earnest-money escrow account and a separate property-management rental trust account), each account must undergo its own complete reconciliation.</li></ol><ol type="1" id="4288ac6a-aab1-8018-85ec-edbc90cb7aa0" class="numbered-list" start="3" dir="auto"><li><strong>Calculate Total Funds Held for All Beneficiaries (</strong><code><strong>Client Ledgers</strong></code><strong>):</strong> Sum the balances across every individual <strong>owner ledger</strong> (reserves held, undistributed rental proceeds) and <strong>tenant/buyer ledger</strong> (security deposits, refundable deposits, prepaid rent, earnest money) to determine total fiduciary liabilities.<ul id="4288ac6a-aab1-8093-86e9-de6881b26ddb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Client Ledger Contents:</strong> Each individual client ledger records the <strong>receipt date</strong>, <strong>parties to the transaction</strong>, <strong>deposit date</strong>, and <strong>final disbursement of funds</strong> (alongside depositor, withdrawal date, and payee required under <code>TREC</code> rules).</li></ul></li></ol><ol type="1" id="4288ac6a-aab1-80a3-a91f-c44254f17f07" class="numbered-list" start="4" dir="auto"><li><strong>Verify Three-Way Balance (</strong><code><strong>Adjusted Bank Balance = Trust Journal Balance = Sum of Client Ledgers</strong></code><strong>):</strong> Confirm that all three totals match exactly. If a discrepancy appears—such as the bank account showing <code>$6,000</code> less than the trust journal or client ledgers—the broker must immediately investigate, identify the cause, and correct the shortage before disbursing funds.</li></ol></li></ul><ul id="4288ac6a-aab1-80cc-b528-fcc23cc5f505" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Retention Rule:</strong> Keep all escrow ledgers, deposit/withdrawal records, and monthly reconciliations on file for at least <code><strong>3</strong></code><strong> years</strong> (<code>T.C.A. § 62-13-312</code> &amp; <code>Tenn. Comp. R. &amp; Regs. 1260-02-.09</code>).</li></ul></li></ul><ul id="4288ac6a-aab1-8049-a401-e2763bbe33ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Digital Recordkeeping, Cloud Storage &amp; Document Digitization (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.40</strong></code><strong>)</strong><ul id="4288ac6a-aab1-800b-8d28-db470f640dba" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Electronic Storage Compliance:</strong> Tennessee license law permits electronic storage of transaction and escrow records provided the system keeps records <strong>secure, authentic, accurate, readable</strong>, and producible to <code>TREC</code> within <code><strong>24</strong></code><strong> hours</strong> of a request.</li></ul><ul id="4288ac6a-aab1-8073-bb22-d174ce93b7a1" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Local Hard Drive vs. Cloud Storage:</strong><table id="4288ac6a-aab1-8098-83fa-e00c9bd2004e" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80f8-9551-fb1a4227397a" dir="ltr"><td id="fkvq" class=""><strong>Storage Method</strong></td><td id="syer" class=""><strong>How It Works</strong></td><td id="&lt;}]f" class=""><strong>Risk &amp; Accessibility Profile</strong></td></tr><tr id="4288ac6a-aab1-807b-9710-db88821284bb" dir="ltr"><td id="fkvq" class=""><strong>Local Computer Hard Drive</strong></td><td id="syer" class="">Files exist solely on one physical computer&#x27;s internal drive.</td><td id="&lt;}]f" class="">• Accessible only from that specific machine.<br/><br/>• High risk of permanent data loss if the device fails, is stolen, or suffers physical damage (e.g., a spill).</td></tr><tr id="4288ac6a-aab1-805d-994e-ee571b3b7fd7" dir="ltr"><td id="fkvq" class=""><strong>Cloud Storage (</strong><code><strong>Primary Recommended Method</strong></code><strong>)</strong></td><td id="syer" class="">Files are stored securely on remote internet servers and synced across devices.</td><td id="&lt;}]f" class="">• Accessible anywhere across desktop, tablet, and smartphone with real-time updates.<br/><br/>• Protects transaction files against local hardware failure while still allowing local backup copies (always re-upload edited local copies so the cloud version stays current).</td></tr></tbody></table></li></ul></li></ul><ul id="4288ac6a-aab1-80ff-b1b8-dbb6f9b07554" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Best Practices for Going Paperless &amp; Preserving Records:</strong><ul id="4288ac6a-aab1-8083-90fd-f353b9456555" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Universal </strong><code><strong>PDF</strong></code><strong> Archiving:</strong> Save or export backups of proprietary file formats (<code>.doc</code>, <code>.xls</code>, <code>.pages</code>) into universal <code><strong>.pdf</strong></code><strong> format</strong> so files remain readable and deliverable to <code>TREC</code> or parties years later regardless of software changes.</li></ul><ul id="4288ac6a-aab1-8003-abc5-d2141b497062" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Batch Scanning Paper Documents:</strong> Use a sheet-fed document scanner (with an automatic document feeder) for multi-page paper files, or mobile scanning apps (such as <code>Evernote Scannable</code> or <code>CamScanner</code>) when on the go—saving directly as <code>.pdf</code> and <strong>naming/filing immediately</strong> to avoid double work.</li></ul><ul id="4288ac6a-aab1-80e6-9e56-fdf6eb8e21ba" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Archiving Important Emails as </strong><code><strong>PDF</strong></code><strong>s:</strong> Preserve material email negotiations and disclosures in the transaction folder by opening the email → clicking the dropdown next to Reply → selecting <strong>Print</strong> → changing <strong>Destination</strong> to <strong>Save as PDF</strong> (or <strong>Save to Google Drive</strong>).</li></ul></li></ul><ul id="4288ac6a-aab1-80f4-822b-f21444d428e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Why Thorough Recordkeeping Protects Your License &amp; Business</strong><ul id="4288ac6a-aab1-8054-82c4-ef57dd8af5f2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Regulatory Investigations &amp; Complaint Defense:</strong> Most consumer complaints stem from miscommunication. Complete written correspondence, disclosures, and a <strong>written chronology/timeline of events</strong> allow a licensee to substantiate their account, cooperate smoothly with <code>TREC</code> investigators, and avoid administrative fines, suspension, or license revocation.</li></ul><ul id="4288ac6a-aab1-8047-a37e-fa6e6bd4aaf3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Operational &amp; Business Intelligence:</strong> Organized historical records double as a business database—letting brokers and agents track closed sales, listings taken, lead sources, and prospect conversion rates to refine marketing and business strategy.</li></ul><ul id="4288ac6a-aab1-8067-98e4-cf302d4a0237" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Recordkeeping Maxim:</strong> <em>&quot;It&#x27;s better to have it and not need it than to need it and not have it.&quot;</em> Keeping consistent, well-organized files for at least the mandatory <code><strong>3</strong></code><strong>year retention window</strong> ensures any single disputed transaction can be defended years later.</li></ul></li></ul></div><div id="4288ac6a-aab1-8017-a247-c5d312ed04cb" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4288ac6a-aab1-80f9-b145-edcdd0e0f139" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4288ac6a-aab1-8087-b9a9-ed7f1a9f15d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Principal Broker&#x27;s Policy Is Your Policy</strong><ul id="4288ac6a-aab1-80fa-b0fe-e224ccc92a6a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">If the broker’s agency policy is that “we only represent sellers,” every agent sponsored by the broker can only represent sellers. If the broker’s policy is that “we only represent buyers,” every sponsored agent can only represent buyers.</li></ul><ul id="4288ac6a-aab1-809b-8e17-dbc135c39552" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Whatever form they might take, the principal broker’s policies <em>are</em> the agent’s policies.</li></ul></li></ul><ul id="4288ac6a-aab1-8045-9507-c93b1e1f9673" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Topics in the Policy Manual</strong><ul id="4288ac6a-aab1-80d5-9f32-e2b2af471b3a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The principal broker will establish written policies around certain subjects. These written policies are usually found in the policy manual.</li></ul><ul id="4288ac6a-aab1-80cb-a6b6-fa6c3ff2ae85" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The written policies cover procedures for the broker to review and manage transactions, disclosure forms, contracts, employment agreements, filing systems, trust funds, the use of unlicensed assistants, advertising, marketing, and compliance with state and federal laws.</li></ul></li></ul><ul id="4288ac6a-aab1-800a-be6d-fc5a09e7d02c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Required Records</strong><ul id="4288ac6a-aab1-8089-a6ec-c20014334738" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Under Tennessee law, transaction documents and escrow records must be maintained for <strong>three years</strong>.</li></ul></li></ul><ul id="4288ac6a-aab1-80e4-a32b-edd5db0bf035" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Reconciliation</strong><ul id="4288ac6a-aab1-80f3-87ea-c18fb61e25d3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">When it comes to trust accounts, reconciliation means that bank and checkbook amounts agree (i.e., they &quot;reconcile&quot; with each other). Furthermore, the amount of trust funds in both locations are the same. By the end of the process, the broker hopefully has confirmed that the trust account is in balance with the bank account record.</li></ul></li></ul><ul id="4288ac6a-aab1-8014-8426-ca5ca32d6801" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Electronic Record Keeping</strong><ul id="4288ac6a-aab1-8026-9733-c4196996e603" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Records may be retained electronically. However, the principal broker must develop a system so that the records will be secure, authentic, and accurate. If access is required, the records must be readable and available.</li></ul><ul id="4288ac6a-aab1-80d0-a153-d6949248cca7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Like other records, electronic records must be made available to TREC within 24 hours of a request.</li></ul><p id="4288ac6a-aab1-8051-809f-e8dc385bee77" class="" dir="auto">
+</p></li></ul></div></div><p id="4288ac6a-aab1-80c3-98bc-c78578646204" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

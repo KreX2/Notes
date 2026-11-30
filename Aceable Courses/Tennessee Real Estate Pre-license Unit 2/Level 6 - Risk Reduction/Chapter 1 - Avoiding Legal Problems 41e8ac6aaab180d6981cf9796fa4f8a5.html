@@ -1,0 +1,798 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 1 - Avoiding Legal Problems</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-80d6-981c-f9796fa4f8a5" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 1 - <strong>Avoiding Legal Problems</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4288ac6a-aab1-80d2-a878-f2b298b4ed8a" class="column-list" data-notion-column-list="" dir="auto"><div id="4288ac6a-aab1-801b-b6d4-fedc8a4effdb" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4288ac6a-aab1-809c-964e-d29c99070bfe" class="" dir="auto"><strong>Why Real Estate Is So Litigious (Macro Drivers)</strong></p><ul id="4288ac6a-aab1-8064-90c1-c5c7f9c42d0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Consumer Protection Movement (</strong><code><strong>1960s–Present</strong></code><strong>):</strong> Sparked by activists like Ralph Nader and landmark class-action product liability suits, modern consumers expect full transparency regarding defects, risks, and disclosures—making real estate transactions prime targets when material facts are omitted.</li></ul><ul id="4288ac6a-aab1-8038-89c3-ed06076b7df8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Enhanced Public Information &amp; Awareness:</strong> Instant internet access to property histories, comparable sales, and consumer reviews makes it far harder for practitioners to conceal flaws or exaggerate value.</li></ul><ul id="4288ac6a-aab1-8008-ab07-e69736e52623" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Widespread Attorney Advertising (</strong><em><strong>Bates v. State Bar of Arizona</strong></em><strong>, </strong><code><strong>1977</strong></code><strong>):</strong> Before <code>1977</code>, bar associations prohibited attorney advertising as unethical. In <em>Bates</em>, the U.S. Supreme Court ruled that lawyer advertising is <strong>commercial speech protected by the First Amendment</strong>, leading to ubiquitous legal advertising across print, broadcast, and digital media.</li></ul><ul id="4288ac6a-aab1-8090-8371-e9bf397809e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Lack of Tort Reform:</strong> Efforts to cap civil damages and limit lawsuit remedies have largely stalled, preserving high financial incentives for plaintiffs to pursue civil litigation.</li></ul><ul id="4288ac6a-aab1-804a-9ea5-e98e544d94d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Market Volatility &amp; Consumer Financial Stress:</strong> Sharp price swings, high loan-to-value (<code>LTV</code>) borrowing, and personal financial strain prompt disappointed buyers and sellers to blame lenders and agents and sue to recover financial losses.</li></ul><ul id="4288ac6a-aab1-80dd-abe9-f4dbfaa9add0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Inflated Expectations From Aggressive Marketing:</strong> When brokerage promotions overpromise outcomes that agents fail to match in practice, the resulting expectation gap fuels disputes.</li></ul><ul id="4288ac6a-aab1-809a-a6b3-c1bff1e86604" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Top Consumer Complaints &amp; Prospect Screening</strong><ul id="4288ac6a-aab1-80fa-a929-e5bfd06daf49" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Six Most Common Complaints Against Real Estate Agents:</strong><ol type="1" id="4288ac6a-aab1-8090-aa25-ca3308071a5a" class="numbered-list" start="1" dir="auto"><li><strong>Lack of Communication (</strong><code><strong>#1</strong></code><strong> Complaint):</strong> Leaving clients in the dark creates anxiety; agents must give proactive updates and report problems immediately.</li></ol><ol type="1" id="4288ac6a-aab1-8075-8311-c30e99731a5c" class="numbered-list" start="2" dir="auto"><li><strong>Unrealistic Expectations:</strong> Failing to educate clients upfront on fair market value, timelines, and contract contingencies.</li></ol><ol type="1" id="4288ac6a-aab1-809d-918b-d2d23e290bfc" class="numbered-list" start="3" dir="auto"><li><strong>Failure to Educate:</strong> Assuming clients understand the transaction process instead of asking about their prior experience (<code>&quot;What experiences have you had in previous real estate transactions?&quot;</code>) and guiding them step by step.</li></ol><ol type="1" id="4288ac6a-aab1-8086-b9af-f68e0901904a" class="numbered-list" start="4" dir="auto"><li><strong>Unfulfilled Promises:</strong> Overpromising and underdelivering—instead, adopt the <strong>&quot;under-promise and over-deliver&quot;</strong> rule.</li></ol><ol type="1" id="4288ac6a-aab1-801e-bd6f-d66537529336" class="numbered-list" start="5" dir="auto"><li><strong>Appearing Motivated Only by Commission:</strong> Making clients feel like a paycheck rather than prioritizing their information needs and goals.</li></ol><ol type="1" id="4288ac6a-aab1-8033-9e2b-f2133c60691b" class="numbered-list" start="6" dir="auto"><li><strong>Unethical or Unprofessional Behavior:</strong> Inappropriate attire, sloppy language, or a condescending attitude that ruins trust.</li></ol></li></ul><ul id="4288ac6a-aab1-8017-a595-faae3bcf88dc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Screening Prospective Clients Before Signing:</strong> Provided you never violate <strong>fair housing laws</strong>, you have the legal right to decline prospects who show red flags (such as asking you to cut legal/ethical corners). Evaluate whether a prospect:<ul id="4288ac6a-aab1-8062-aaeb-ef82ac8b27fc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Is willing to cooperate with the other party and respect your professional advice</li></ul><ul id="4288ac6a-aab1-800f-9b59-c1fd6763e280" class="bulleted-list" dir="auto"><li style="list-style-type:square">Has clear, realistic goals and makes decisions based on facts</li></ul><ul id="4288ac6a-aab1-8016-a4b4-dac20e5000f4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Understands the <strong>risk/reward trade-off</strong> in negotiations (offering something to gain a concession)</li></ul><ul id="4288ac6a-aab1-80e4-8131-c647ab7e303a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Is genuinely motivated, trustworthy, and someone you can work with professionally</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-8024-bb4b-eafdf7abb980" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Managing Client Expectations: Sellers vs. Buyers</strong><table id="4288ac6a-aab1-8038-b58a-d92774d0806c" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-8075-a8c1-de3bff730a00" dir="ltr"><td id="isB@" class=""><strong>Core Duty</strong></td><td id="ygV^" class=""><strong>Working With Sellers</strong></td><td id="kO\^" class=""><strong>Working With Buyers</strong></td></tr><tr id="4288ac6a-aab1-8084-a6d0-d72dcd54fef2" dir="ltr"><td id="isB@" class=""><strong>Pricing &amp; Valuation</strong></td><td id="ygV^" class="">Provide <strong>reality-based pricing</strong> grounded in market data to achieve top market value in the shortest time without misleading the seller.</td><td id="kO\^" class="">Educate on fair market value using a <strong>Comparative Market Analysis (</strong><code><strong>CMA</strong></code><strong>)</strong> so the buyer makes competitive, informed offers.</td></tr><tr id="4288ac6a-aab1-80cf-9d49-de9d6ab8b160" dir="ltr"><td id="isB@" class=""><strong>Marketing &amp; Property Search</strong></td><td id="ygV^" class="">Deliver a <strong>transparent, written marketing plan</strong> (MLS, social media, print/digital exposure), give honest <strong>staging recommendations</strong>, and send regular <strong>progress reports</strong>.</td><td id="kO\^" class="">Listen actively to stated needs, know local neighborhoods (without answering prohibited demographic questions), and explain why any imperfect home is worth viewing.</td></tr><tr id="4288ac6a-aab1-8048-8fc7-d397555cbecf" dir="ltr"><td id="isB@" class=""><strong>Communication &amp; Availability</strong></td><td id="ygV^" class="">Provide consistent updates showing active effort and prompt notice of feedback or issues.</td><td id="kO\^" class="">Set clear <strong>communication and showing-schedule ground rules</strong> during the initial buyer consultation.</td></tr><tr id="4288ac6a-aab1-80ab-b7db-d179859fa7fb" dir="ltr"><td id="isB@" class=""><strong>Negotiation &amp; Advocacy</strong></td><td id="ygV^" class="">Advocate strictly for the seller&#x27;s best interests above your own and negotiate terms aligned with the seller&#x27;s goals.</td><td id="kO\^" class="">Advocate for the buyer&#x27;s best interests, minimize necessary compromises, and never pressure them into an unsuitable deal.</td></tr><tr id="4288ac6a-aab1-8035-ba65-f4c24b50d3db" dir="ltr"><td id="isB@" class=""><strong>Vendor Referrals</strong></td><td id="ygV^" class="">Recommend vetted service providers when requested (disclosing any referral relationships).</td><td id="kO\^" class="">Provide multiple neutral recommendations for lenders, title/escrow, inspectors, and warranties—<strong>disclosing any referral fee in advance</strong> (<code>RESPA</code>).</td></tr><tr id="4288ac6a-aab1-8053-b952-eb2703a2af04" dir="ltr"><td id="isB@" class=""><strong>Contingency &amp; Deadline Tracking</strong></td><td id="ygV^" class="">Monitor buyer financing, appraisal, and inspection deadlines to ensure timely removal or action.</td><td id="kO\^" class="">Track inspection, financing, and walkthrough deadlines (e.g., reminding the buyer before a <code>10</code>-day inspection period expires).</td></tr><tr id="4288ac6a-aab1-802b-9e9a-d61a955ae387" dir="ltr"><td id="isB@" class=""><strong>Closing, Post-Closing &amp; Legal Compliance</strong></td><td id="ygV^" class="">Attend closing to protect the seller&#x27;s interests, stay in touch afterward for post-closing issues and referrals, and maintain continuing education on <strong>Fair Housing, TREC license law, and Antitrust</strong>.</td><td id="kO\^" class="">Attend closing to verify settlement accuracy, follow up on anniversaries/holidays for referrals, and stay current on <strong>Fair Housing, TREC license law, and Antitrust</strong>.</td></tr></tbody></table></li></ul><ul id="4288ac6a-aab1-80cf-b05f-c8c5534c39f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Managing Expectations: Summary</strong><figure id="4288ac6a-aab1-804e-8c63-e15b08029edf" class="image" data-notion-image="Chapter%201%20-%20Avoiding%20Legal%20Problems/image.png" dir="ltr"><a href="Chapter%201%20-%20Avoiding%20Legal%20Problems/image.png"><img style="width:480px" src="Chapter%201%20-%20Avoiding%20Legal%20Problems/image.png"/></a></figure></li></ul><ul id="4288ac6a-aab1-800f-a5cb-e61576a18fd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Paper Trail: Building Probative Evidence Against Misrepresentation Claims</strong><ul id="4288ac6a-aab1-8092-8f18-ee25e4ca74c1" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why a Paper Trail Matters:</strong> If a transaction goes wrong and a lawsuit becomes the agent&#x27;s word against the client&#x27;s, written documentation provides <strong>probative evidence</strong> (evidence tending to prove a fact) that the licensee exercised due diligence, communicated material facts, and recommended appropriate professional inspections.</li></ul><ul id="4288ac6a-aab1-8043-9bfe-f62184b9bb53" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Acceptable Formats:</strong> Maintain complete records in both digital (timestamped emails, text logs, electronic signatures) and physical transaction files (signed disclosures, letters, and inspection/warranty waivers).</li></ul></li></ul><ul id="4288ac6a-aab1-80ca-8d52-e2cc2639bc3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Four-Step Risk-Management &amp; Disclosure Workflow</strong><table id="4288ac6a-aab1-80a7-a005-ded98f433e3e" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80ba-90c6-d6d77b8b6303" dir="ltr"><td id="A^_t" class=""><strong>Step</strong></td><td id="Bpr;" class=""><strong>Action Required</strong></td><td id="cyBo" class=""><strong>Key Legal &amp; Practical Rules</strong></td></tr><tr id="4288ac6a-aab1-80f6-9e89-e87abb5bd344" dir="ltr"><td id="A^_t" class=""><strong>1. Push for the Seller&#x27;s Disclosure</strong></td><td id="Bpr;" class="">Have the seller complete a written property condition disclosure <strong>before listing</strong> the home on the MLS or online.</td><td id="cyBo" class="">• Protects both seller and listing agent with proof of timely disclosure.<br/><br/>• <strong>Red Flag:</strong> An owner-occupied seller who refuses to complete a disclosure may be hiding defects—consider declining the listing.<br/><br/>• <strong>Mandatory Duty:</strong> If a seller instructs you to conceal a known material defect, <strong>refuse</strong> (concealing material defects is illegal), contact your principal/sponsoring broker immediately, and terminate the listing if necessary.<br/><br/>• <strong>Unseen Properties (Executors / Lenders):</strong> If an executor or lender has never occupied or seen the property, have them note that fact on the last page of the disclosure.<br/><br/>• Functions as a roadmap for home inspectors to focus on known problem areas.</td></tr><tr id="4288ac6a-aab1-80d7-9032-d4a1fb0c29c5" dir="ltr"><td id="A^_t" class=""><strong>2. Be Observant (</strong><code><strong>&quot;Tool and Tuxedo&quot;</strong></code><strong> Rule)</strong></td><td id="Bpr;" class="">Visually note obvious red flags during walkthroughs (ceiling water stains, wall/floor cracks, wood-destroying insect tunnels, uneven floors, pool algae) while encouraging seller honesty.</td><td id="cyBo" class="">• You are <strong>not</strong> conducting a licensed home inspection.<br/><br/>• <strong>The </strong><code><strong>&quot;Tool and Tuxedo&quot;</strong></code><strong> Rule:</strong> If inspecting an area requires using a <strong>tool</strong> (ladder, screwdriver, flashlight probe) or would soil a <strong>tuxedo or evening gown</strong> (crawling under decks, entering cramped attics/crawlspaces), do <strong>not</strong> enter—treat that area as <strong>&quot;inaccessible for observation.&quot;</strong></td></tr><tr id="4288ac6a-aab1-80d5-8ca9-cdf6c7652164" dir="ltr"><td id="A^_t" class=""><strong>3. Tell Your Client</strong></td><td id="Bpr;" class="">Promptly report any observed red flags to your client in writing.</td><td id="cyBo" class="">• Clarify that your observations come from a <strong>casual visual walkthrough</strong>, not a technical inspection.<br/><br/>• Explicitly warn the client that additional hidden defects may exist and that certain areas were inaccessible under the <code>&quot;Tool and Tuxedo&quot;</code> standard.</td></tr><tr id="4288ac6a-aab1-8086-b75c-da18f72a6573" dir="ltr"><td id="A^_t" class=""><strong>4. Make Recommendations</strong></td><td id="Bpr;" class="">Put written recommendations on record advising the client to hire qualified specialists and consider risk-mitigation tools.</td><td id="cyBo" class="">• <strong>For Buyers:</strong> Recommend a licensed home inspection before the inspection/option deadline expires, plus a <strong>home warranty</strong> (covering HVAC, water heaters, and major appliances) and obtain a <strong>signed waiver</strong> if the buyer declines either.<br/><br/>• <strong>For Sellers:</strong> Advise that repairing defects upfront usually costs less than buyer repair concessions, recommend offering a home warranty for marketability, warn that a general inspector may trigger <strong>multiple specialist inspections</strong> (e.g., licensed HVAC technician), and explain that selling <strong>&quot;as is&quot;</strong> typically requires lower pricing or buyer concessions. Always document your recommendations even if the seller declines them.</td></tr></tbody></table></li></ul><ul id="4288ac6a-aab1-80e8-84a7-da6366cb84c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Checklist</strong><figure id="4288ac6a-aab1-80e9-aafa-ce59a040f8fd" class="image" data-notion-image="Chapter%201%20-%20Avoiding%20Legal%20Problems/image%201.png" dir="ltr"><a href="Chapter%201%20-%20Avoiding%20Legal%20Problems/image%201.png"><img style="width:480px" src="Chapter%201%20-%20Avoiding%20Legal%20Problems/image%201.png"/></a></figure></li></ul><p id="4288ac6a-aab1-8021-8fc6-f86bb6f53e94" class="" dir="auto">
+</p></div><div id="4288ac6a-aab1-8059-aed5-e046d699be61" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4288ac6a-aab1-8061-b97c-c367ff7bca6c" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4288ac6a-aab1-80b0-8596-c462c00352ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Why Is Real Estate So Litigious?</strong><ul id="4288ac6a-aab1-8095-91cf-eb191eef2b05" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The Consumer Protection movement raised awareness of consumer rights.</li></ul><ul id="4288ac6a-aab1-8020-bf68-c6c070de5ca5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The proliferation of media means that clients can research products more easily.</li></ul><ul id="4288ac6a-aab1-80d2-a00e-dbf0968dab6c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Attorneys advertise more than ever.</li></ul><ul id="4288ac6a-aab1-801a-ae0e-e82dba66f306" class="bulleted-list" dir="auto"><li style="list-style-type:circle">There is a lack of tort reform.</li></ul><ul id="4288ac6a-aab1-8049-8877-cb89da00ced4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Dramatic changes in the market have caused consumer financial stress.</li></ul><ul id="4288ac6a-aab1-802f-989a-c7d4a5a72523" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Aggressive marketing has raised public expectations.</li></ul></li></ul><ul id="4288ac6a-aab1-80a8-bd36-f266215a8c50" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Common Complaints of Customers</strong><figure id="4288ac6a-aab1-80b1-ae00-ea1f3e75454b" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_BestPracticesRiskManagement_Infotable_21780.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_BestPracticesRiskManagement_Infotable_21780.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_BestPracticesRiskManagement_Infotable_21780.png"/></a></figure></li></ul><ul id="4288ac6a-aab1-80a7-a6cd-f311479fe403" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Importance of the Paper Trail</strong><ul id="4288ac6a-aab1-8011-ac6b-fa1d212c525a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A paper trail becomes essential if an agent has to defend themselves against an accusation of misrepresentation.</li></ul><ul id="4288ac6a-aab1-80bc-a4a3-d903febc3dd9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Consider a lawsuit where it&#x27;s the agent’s word against the client&#x27;s. In those circumstances, the agent needs to have <strong>probative evidence</strong> (evidence that tends to provide proof) of their due diligence.</li></ul><ul id="4288ac6a-aab1-80a8-8825-f4cfc91d2cb3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Here are the steps to take:<ul id="4288ac6a-aab1-80cb-a572-f355712a9574" class="bulleted-list" dir="auto"><li style="list-style-type:square">Push for the seller&#x27;s disclosure.</li></ul><ul id="4288ac6a-aab1-80e7-812d-e5ddf6f1d5d4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Be observant and look for red flags on a property.</li></ul><ul id="4288ac6a-aab1-8005-9bb4-ef6e879ece7a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Tell your client about any red flags.</li></ul><ul id="4288ac6a-aab1-80c3-959d-fc945e10fc2d" class="bulleted-list" dir="auto"><li style="list-style-type:square">Make recommendations.</li></ul></li></ul><ul id="4288ac6a-aab1-80d2-9b6b-e8779b9d338b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Keep records every step of the way!</li></ul></li></ul><ul id="4288ac6a-aab1-80e7-8be4-c4e5aca39f51" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Be Transparent</strong><ul id="4288ac6a-aab1-80fb-b6a8-de6ec4b5078f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Communicate, communicate, communicate! Remember our checklist?</li></ul><figure id="4288ac6a-aab1-8082-bd31-da9c1a790492" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_DisclosureChecklist_21481.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_DisclosureChecklist_21481.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_DisclosureChecklist_21481.png"/></a></figure></li></ul></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,798 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 3 - The Importance of Disclosure</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-80a2-a493-d59940a4e07b" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 3 - <strong>The Importance of Disclosure</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4288ac6a-aab1-8014-9690-df970e929638" class="column-list" data-notion-column-list="" dir="auto"><div id="4288ac6a-aab1-803e-b05b-c999c7d1c238" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4288ac6a-aab1-80d5-b8ad-efc100de9ba0" class="" dir="auto"><strong>Core Areas of Risk-Management Disclosure in Real Estate</strong></p><ul id="4288ac6a-aab1-8003-b9b1-cc1ad12418ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Licensees reduce legal exposure by consistently documenting and delivering disclosures across six essential categories:<ol type="1" id="4288ac6a-aab1-805b-9a96-d573586c3932" class="numbered-list" start="1" dir="auto"><li><strong>Agency relationships</strong> (timely written confirmation of who represents whom)</li></ol><ol type="1" id="4288ac6a-aab1-806c-b6d3-e3dbd0edfe10" class="numbered-list" start="2" dir="auto"><li><strong>Property condition</strong> (known material facts and statutory adverse facts)</li></ol><ol type="1" id="4288ac6a-aab1-80a0-b74f-d12027f20000" class="numbered-list" start="3" dir="auto"><li><strong>Fiduciary and statutory duties</strong> (statutory duties owed to clients and customers)</li></ol><ol type="1" id="4288ac6a-aab1-80a8-995e-d54f1e68b57f" class="numbered-list" start="4" dir="auto"><li><strong>Personal interest</strong> in buying, selling, or leasing a property (licensee ownership/family/business interest)</li></ol><ol type="1" id="4288ac6a-aab1-8047-8561-c24ba6acfffe" class="numbered-list" start="5" dir="auto"><li><strong>Documentation and recordkeeping</strong> (complete transaction files and written communication logs)</li></ol><ol type="1" id="4288ac6a-aab1-8075-bf36-ccc2df99921f" class="numbered-list" start="6" dir="auto"><li><strong>Evidence of compliance</strong> throughout the transaction</li></ol></li></ul><ul id="4288ac6a-aab1-8097-b5b8-fc0e473d4e95" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tennessee Residential Property Disclosure Act (</strong><code><strong>T.C.A. § 66-5-201 et seq.</strong></code><strong>) — Full Disclosure Rules</strong><ul id="4288ac6a-aab1-8080-be35-ca77e7e70f0d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Is a Full Disclosure State (</strong><code><strong>1–4</strong></code><strong> Residential Units):</strong> Unlike <em>caveat emptor</em> (&quot;buyer beware&quot;) jurisdictions, Tennessee law requires sellers of residential real property consisting of <code><strong>1</strong></code><strong> to </strong><code><strong>4</strong></code><strong> dwelling units</strong> to provide buyers with written disclosures of known property conditions <strong>before acceptance of a purchase contract</strong>.</li></ul><ul id="4288ac6a-aab1-8061-8ab6-e5314959d54a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Material Facts vs. Adverse Facts (</strong><code><strong>T.C.A. § 62-13-102</strong></code><strong>):</strong><ul id="4288ac6a-aab1-8005-948d-c983bb4c067b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Material Fact:</strong> Any significant or essential fact that could affect a buyer&#x27;s decision to purchase the property or the terms offered.</li></ul><ul id="4288ac6a-aab1-8008-9f83-f4ad1a0271c2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Adverse Fact (Tennessee Statutory Definition):</strong> <em>&quot;Conditions or occurrences generally recognized by competent licensees that significantly reduce the structural integrity of improvements to real property, or present a significant health risk to occupants of the property.&quot;</em></li></ul></li></ul><ul id="4288ac6a-aab1-80d6-8c96-e4ebe279c778" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Licensee Disclosure Duties:</strong><ul id="4288ac6a-aab1-801d-b19b-cee14d34a887" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Listing Agents:</strong> Must inform sellers of their statutory disclosure obligations—and independently disclose any known <strong>adverse facts</strong> even if the seller fails or refuses to do so.</li></ul><ul id="4288ac6a-aab1-8088-9183-f1680e80ef34" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Buyer&#x27;s Agents:</strong> Must inform buyers of their statutory right to receive property condition disclosures prior to contract acceptance.</li></ul></li></ul><ul id="4288ac6a-aab1-8012-8785-ee1eef7b7a9d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Ongoing Duty Before Closing (</strong><code><strong>T.C.A. § 66-5-205</strong></code><strong>):</strong> If any material change or inaccuracy arises after the initial disclosure is delivered, the seller must notify the buyer in writing (or certify no changes) at or before closing.</li></ul></li></ul><ul id="4288ac6a-aab1-8049-bb73-de6255c0d3e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Statutory Exemptions From Property Condition Disclosure (</strong><code><strong>T.C.A. § 66-5-209</strong></code><strong>)</strong><ul id="4288ac6a-aab1-8045-9c87-f7382b8ea9da" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Certain transfers are exempt from completing the full property condition disclosure statement:<ol type="1" id="4288ac6a-aab1-8094-9189-fb2a91670f9a" class="numbered-list" start="1" dir="auto"><li><strong>Commercial / non-residential properties</strong> (and residential properties with <strong>more than </strong><code><strong>4</strong></code><strong> dwelling units</strong>, such as apartment complexes)</li></ol><ol type="1" id="4288ac6a-aab1-8014-ab10-c6aff7d34ed3" class="numbered-list" start="2" dir="auto"><li><strong>Court-ordered transfers</strong> (such as probate administration, eminent domain, or judicial foreclosure sales)</li></ol><ol type="1" id="4288ac6a-aab1-8075-86a4-ea0207dc9758" class="numbered-list" start="3" dir="auto"><li><strong>Foreclosure / deed-of-trust transfers</strong> (transfers to or by a beneficiary of a deed of trust or mortgagee who acquired title via foreclosure or deed in lieu of foreclosure)</li></ol><ol type="1" id="4288ac6a-aab1-80cb-8969-cca405428c8c" class="numbered-list" start="4" dir="auto"><li><strong>Fiduciary transfers</strong> (decedent&#x27;s estate, guardianship, conservatorship, or trust administration)</li></ol><ol type="1" id="4288ac6a-aab1-8002-be3b-ebf88ee12b1a" class="numbered-list" start="5" dir="auto"><li><strong>Transfers between spouses or lineal family members</strong> (divorce decrees, property settlements, or transfers solely to a spouse or lineal relatives by consanguinity)</li></ol><ol type="1" id="4288ac6a-aab1-80f5-b40f-c98bff4e4c40" class="numbered-list" start="6" dir="auto"><li><strong>Seller non-occupancy for the past </strong><code><strong>3</strong></code><strong> years</strong> (transfers where the owner has <strong>not resided on the property at any time within the </strong><code><strong>3</strong></code><strong> years</strong> immediately preceding the transfer date)</li></ol><ol type="1" id="4288ac6a-aab1-8025-abfe-f31d2f5a98e7" class="numbered-list" start="7" dir="auto"><li><strong>Co-owner transfers</strong> (transfers from one or more co-owners solely to one or more other co-owners)</li></ol><ol type="1" id="4288ac6a-aab1-808e-bfbf-e641f94173a7" class="numbered-list" start="8" dir="auto"><li><strong>Properties sold at public auction</strong></li></ol><ol type="1" id="4288ac6a-aab1-80ba-b382-cb640fb573c3" class="numbered-list" start="9" dir="auto"><li><strong>Bankruptcy transfers</strong> (from a debtor in bankruptcy to a creditor)</li></ol><ol type="1" id="4288ac6a-aab1-80c8-945d-dfbd4ddda6d9" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><strong>First sale of newly constructed dwellings</strong>, provided the <strong>builder offers a written warranty</strong></li></ol><ol type="1" id="4288ac6a-aab1-80db-a122-c72d3fdc5431" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li><strong>Transfers to or from a governmental entity or public/quasi-public housing authority</strong></li></ol><ol type="1" id="4288ac6a-aab1-8065-919b-ee888a5ac91a" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li><strong>Tax-sale transfers</strong> (resulting from the record owner&#x27;s failure to pay federal, state, or local taxes)</li></ol></li></ul><ul id="4288ac6a-aab1-80d6-aee3-c1bab851e7c0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Important Caveat (</strong><code><strong>Exempt ≠ Immune</strong></code><strong>):</strong> Even when a transfer is exempt from the disclosure form under <code>T.C.A. § 66-5-209</code>, neither the seller nor the licensee may commit common-law fraudulent concealment—and certain statutory disclosures (such as known sinkholes, exterior injection wells, relocated foundations, or TDEC percolation tests under <code>T.C.A. § 66-5-212</code>) still apply.</li></ul></li></ul><ul id="4288ac6a-aab1-8009-b2a0-fef1b71c3259" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Three Categories of Tennessee Property Condition Forms (</strong><code><strong>Tennessee REALTORS®</strong></code><strong> Suite)</strong><ul id="4288ac6a-aab1-80e4-840b-e9dbfd114f6b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">While the statute prescribes required content rather than mandating one exclusive proprietary form, Tennessee REALTORS® provides standardized forms matching the three statutory pathways:<table id="4288ac6a-aab1-80d2-adba-e5757495c85d" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80d6-ba41-d455ed5f9d21" dir="ltr"><td id="BgQH" class=""><strong>Form Category</strong></td><td id="ViwT" class=""><strong>Tennessee REALTORS® Form</strong></td><td id="pmCh" class=""><strong>When It Is Used &amp; Legal Effect</strong></td></tr><tr id="4288ac6a-aab1-8012-a349-c23872e84237" dir="ltr"><td id="BgQH" class=""><strong>1. Disclosure Statement</strong></td><td id="ViwT" class=""><code><strong>Form RF201</strong></code> <em>(Tennessee Residential Property Condition Disclosure)</em></td><td id="pmCh" class="">• The <strong>default form</strong> for non-exempt <code>1–4</code> unit residential sales.<br/><br/>• Completed by the seller in good faith to the best of the seller&#x27;s actual knowledge, detailing system conditions and known material defects prior to offer acceptance.</td></tr><tr id="4288ac6a-aab1-80d8-b15a-cfbfba0575ea" dir="ltr"><td id="BgQH" class=""><strong>2. Exemption Notification</strong></td><td id="ViwT" class=""><code><strong>Form RF203</strong></code> <em>(Tennessee Residential Property Condition Exemption Notification)</em></td><td id="pmCh" class="">• Used when the transaction qualifies for one of the statutory exemptions under <code><strong>T.C.A. § 66-5-209</strong></code> (e.g., <code>3</code>-year non-occupancy, estate/fiduciary transfer, new construction with written builder warranty).<br/><br/>• Identifies the exact exemption and still requires statutory disclosures under <code>T.C.A. § 66-5-212</code> (sinkholes, injection wells, perc tests, moved foundations).</td></tr><tr id="4288ac6a-aab1-8030-9039-ff6d38352756" dir="ltr"><td id="BgQH" class=""><strong>3. Disclaimer Statement</strong></td><td id="ViwT" class=""><code><strong>Form RF204</strong></code> <em>(Tennessee Residential Property Condition Disclaimer Statement)</em></td><td id="pmCh" class="">• Permitted <strong>only if the buyer voluntarily agrees to waive</strong> the right to receive a completed Disclosure Statement (<code>T.C.A. § 66-5-202</code>).<br/><br/>• States that the seller makes no representations or warranties as to property condition and the buyer takes the property <strong>&quot;as is&quot;</strong> <em>(while </em><em><code>Form RF205</code></em><em> combines exemption and disclaimer provisions)</em>.</td></tr></tbody></table><figure id="4288ac6a-aab1-806d-816b-ea7b06c1b9f3" class="image" data-notion-image="Chapter%203%20-%20The%20Importance%20of%20Disclosure/image.png" dir="ltr"><a href="Chapter%203%20-%20The%20Importance%20of%20Disclosure/image.png"><img style="width:672px" src="Chapter%203%20-%20The%20Importance%20of%20Disclosure/image.png"/></a></figure></li></ul></li></ul><ul id="4288ac6a-aab1-80b0-8243-d8351749e0fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Anatomy of a Tennessee Property Condition Disclosure Form (</strong><code><strong>Form RF201</strong></code><strong>)</strong><ul id="4288ac6a-aab1-80ea-a7bf-c4c6fb51b091" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A standard Tennessee Residential Property Condition Disclosure covers eight core sections:<ol type="1" id="4288ac6a-aab1-80ca-b8b8-ef8d310e8a53" class="numbered-list" start="1" dir="auto"><li><strong>Property and Ownership:</strong> Street location, legal ownership, and current occupancy status.</li></ol><ol type="1" id="4288ac6a-aab1-8014-837a-dbf5985252c6" class="numbered-list" start="2" dir="auto"><li><strong>Tennessee Residential Property Disclosure Act Statement:</strong> Statutory notice outlining legal disclosure mandates.</li></ol><ol type="1" id="4288ac6a-aab1-8074-9b89-ee333ad7cab7" class="numbered-list" start="3" dir="auto"><li><strong>Seller Requirements and Buyer&#x27;s Rights:</strong> Summarizes seller disclosure duties, advises buyers to obtain independent home inspections, and notes statutory remedies for misrepresentation or non-disclosure.</li></ol><ol type="1" id="4288ac6a-aab1-808f-9b81-c8b9ef2c1fb4" class="numbered-list" start="4" dir="auto"><li><strong>Limitations of the Form:</strong> Clarifies that disclosures are the <strong>representations of the seller</strong> (not the real estate licensee), that the form is <strong>not a substitute for a professional inspection</strong>, and that the terms of the <strong>Purchase and Sale Agreement override</strong> the disclosure form.</li></ol><ol type="1" id="4288ac6a-aab1-80d8-a155-cccbf8ba3ec1" class="numbered-list" start="5" dir="auto"><li><strong>Property Includes (</strong><code><strong>Section A</strong></code><strong>):</strong> Checklist of fixtures and included systems (ovens, dishwashers, rain gutters, central HVAC, etc.).</li></ol><ol type="1" id="4288ac6a-aab1-8015-a86c-c427e723c830" class="numbered-list" start="6" dir="auto"><li><strong>Defects / Malfunctions (</strong><code><strong>Section B</strong></code><strong>):</strong> Seller checks <code>Yes</code>, <code>No</code>, or <code>Unknown</code> regarding known defects across structural and mechanical systems (ceilings, floors, roof, plumbing, electrical, foundation, etc.).</li></ol><ol type="1" id="4288ac6a-aab1-80ff-a243-c5a31232f175" class="numbered-list" start="7" dir="auto"><li><strong>Other Conditions and Factors (</strong><code><strong>Section C</strong></code><strong>):</strong> Space for additional material facts—environmental hazards, unpermitted/structural modifications, HOA restrictions, boundary/drainage issues, and neighborhood conditions.</li></ol><ol type="1" id="4288ac6a-aab1-80d2-9025-d9d959cb9d80" class="numbered-list" start="8" dir="auto"><li><strong>Certification &amp; Signatures:</strong> Seller and buyer signatures certifying delivery and receipt.</li></ol></li></ul></li></ul><ul id="4288ac6a-aab1-80e0-896a-ec2d3f61ce6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Stigmatized Properties, Protected Information &amp; Megan&#x27;s Law</strong><ul id="4288ac6a-aab1-809a-9c02-f8efb10b1062" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What Is a Stigmatized Property?</strong> A property psychologically impacted by a non-physical event (murder, suicide, violent crime, or alleged haunting) rather than a physical defect.</li></ul><ul id="4288ac6a-aab1-800d-9e66-eae4bb6bfde5" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Law on Psychological Stigma (</strong><code><strong>T.C.A. § 66-5-207</strong></code><strong>):</strong><ul id="4288ac6a-aab1-80f3-b9f3-c85546501300" class="bulleted-list" dir="auto"><li style="list-style-type:square">Licensees and sellers are <strong>not required</strong> to disclose homicides, suicides, felonies, or alleged hauntings that occurred on the property—<strong>unless</strong> the physical condition of the property itself caused the death or injury (e.g., carbon monoxide leak or structural collapse), which makes it a physical material fact.</li></ul><ul id="4288ac6a-aab1-8001-a3f3-d6e44812e935" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>No Lying Allowed:</strong> If a buyer directly asks about a stigma, you may <strong>never intentionally misrepresent</strong> the facts; your lawful choices are to answer truthfully (with seller permission) or decline to answer (<code>&quot;That is not a fact required to be disclosed under Tennessee law as it does not affect the physical condition of the property&quot;</code>).</li></ul></li></ul><ul id="4288ac6a-aab1-8074-9482-cbc9e857b03a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Information Licensees Are Legally PROHIBITED From Disclosing:</strong><ul id="4288ac6a-aab1-8047-b5ac-c08d58e58c4a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>HIV/AIDS &amp; Medical Disabilities:</strong> Protected as a disability under the <strong>Fair Housing Act</strong> and <strong>ADA</strong>; never disclose whether a current or former occupant had HIV/AIDS or any medical condition.</li></ul><ul id="4288ac6a-aab1-8033-b598-e989dc0c2595" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Protected-Class Status of Prior Occupants:</strong> Never answer questions about the race, color, religion, sex, national origin, familial status, or disability of former or neighboring residents (<code>&quot;Legally, I am not allowed to answer that question&quot;</code>).</li></ul></li></ul><ul id="4288ac6a-aab1-8028-ab71-f5a0ea727fbc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Megan&#x27;s Law (</strong><code><strong>1994</strong></code><strong> — Registered Sex Offenders):</strong><ul id="4288ac6a-aab1-80fa-b2e1-e141fdf2c063" class="bulleted-list" dir="auto"><li style="list-style-type:square">Licensees have <strong>no statutory duty</strong> to investigate or disclose the presence of nearby registered sex offenders. If asked, refer the buyer directly to <strong>local law enforcement</strong> or the public state sex offender registry.</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-806f-a302-c6f664eba8cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Lead-Based Paint Disclosure Mandate (</strong><code><strong>Residential Lead-Based Paint Hazard Reduction Act of 1992 — Section 1018</strong></code><strong>)</strong><ul id="4288ac6a-aab1-8030-b1f8-e9a65530c437" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Applies to the sale or lease of most residential housing built <strong>before </strong><code><strong>1978</strong></code> (private, public, and federally assisted housing).</li></ul><ul id="4288ac6a-aab1-8050-bb34-ecab3f60c4c6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Mandatory Pre-Ratification Steps:</strong><ol type="1" id="4288ac6a-aab1-80e1-9df0-e9506257fb50" class="numbered-list" start="1" dir="auto"><li><strong>EPA Pamphlet:</strong> Deliver the EPA-approved pamphlet <em>&quot;Protect Your Family From Lead in Your Home&quot;</em> (available in English and multiple foreign languages).</li></ol><ol type="1" id="4288ac6a-aab1-80cc-9a47-faf1303c8072" class="numbered-list" start="2" dir="auto"><li><strong>Disclose Known Hazards &amp; Records:</strong> Disclose all known lead-based paint or lead hazards and provide all available inspection/risk-assessment reports.</li></ol><ol type="1" id="4288ac6a-aab1-80a1-8cbc-fb998dde0107" class="numbered-list" start="3" dir="auto"><li><strong>Signed Lead Warning Attachment:</strong> Attach a <strong>Lead Warning Statement</strong> (in the same language as the contract/lease) signed and dated by the seller/landlord, buyer/tenant, and involved agents confirming statutory compliance.</li></ol><ol type="1" id="4288ac6a-aab1-8077-8e65-f85833be3974" class="numbered-list" start="4" dir="auto"><li><code><strong>10</strong></code><strong>Day Inspection Opportunity:</strong> Grant homebuyers a <code><strong>10</strong></code><strong>day period</strong> to conduct a lead-based paint inspection or risk assessment (unless the parties mutually agree in writing to shorten, lengthen, or waive the inspection window).</li></ol></li></ul><ul id="4288ac6a-aab1-805f-ae45-fd45fca2ef42" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Recordkeeping Rule:</strong> Sellers, landlords, and Tennessee brokers must retain signed lead-based paint disclosure records for at least <code><strong>3</strong></code><strong> years</strong> from the date of sale or lease commencement (<code>T.C.A. § 62-13-312</code> &amp; <code>24 C.F.R. § 35.92</code>).</li></ul></li></ul><ul id="4288ac6a-aab1-8018-b61f-e33e2c7d46a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>From </strong><em><strong>Caveat Emptor</strong></em><strong> to </strong><em><strong>Caveat Vendor</strong></em><strong> — Five Landmark Disclosure Court Cases</strong><ul id="4288ac6a-aab1-8069-a1a0-e0ff648ae067" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Real estate shifted from <em><strong>caveat emptor</strong></em> (<code>&quot;let the buyer beware&quot;</code>) to <em><strong>caveat vendor / caveat broker</strong></em> (<code>&quot;let the seller and broker beware&quot;</code>), imposing affirmative duties to disclose known material defects and visible red flags:<table id="4288ac6a-aab1-80c1-80be-e89e58bcd01b" class="simple-table" dir="ltr"><tbody><tr id="4288ac6a-aab1-80a8-b0e2-f4f9c96361c9" dir="ltr"><td id="LI&gt;V" class=""><strong>Case Name &amp; Year</strong></td><td id="JxSV" class=""><strong>Core Facts &amp; Issue</strong></td><td id="cOts" class=""><strong>Holding &amp; Key Lesson for Licensees</strong></td></tr><tr id="4288ac6a-aab1-80a4-af9e-fd7842b442db" dir="ltr"><td id="LI&gt;V" class=""><strong>1. </strong><em><strong>McGonigle v. Astle Realty</strong></em><strong> (</strong><code><strong>2013</strong></code><strong>, KS)</strong></td><td id="JxSV" class="">Seller Dan Rich had a recorded agreement requiring the property owner to maintain an earthen dam and remove trees, and received noncompliance notices. Listing agent Karen disclosed the dam and agreement to buyer&#x27;s agent Terry (same brokerage), but Terry failed to tell buyers Jerry and Georgia McGonigle.</td><td id="cOts" class="">• <strong>Listing agent dismissed:</strong> Fulfilled her duty by passing known material facts to the buyer&#x27;s agent.<br/><br/>• <strong>Buyer&#x27;s agent &amp; brokerage liable (</strong><code><strong>$202,500</strong></code><strong> damages):</strong> Breached the exclusive buyer agency contract by failing to disclose known adverse material facts to their own buyer client.</td></tr><tr id="4288ac6a-aab1-8087-8794-dd8d36ca8da7" dir="ltr"><td id="LI&gt;V" class=""><strong>2. </strong><em><strong>Stambovsky v. Ackley</strong></em><strong> (</strong><code><strong>1991</strong></code><strong>, NY — </strong><code><strong>&quot;Ghostbusters Ruling&quot;</strong></code><strong>)</strong></td><td id="JxSV" class="">Sellers Helen and George Ackley publicized stories of ghosts haunting their Nyack, NY Victorian home in local newspapers and <em>Reader&#x27;s Digest</em>, but concealed the reputation from out-of-town buyer Jeffrey Stambovsky.</td><td id="cOts" class="">• Allowed the buyer to rescind the contract and recover his <code>$32,500</code> down payment.<br/><br/>• Where a seller creates and publicizes a reputational condition to the public at large that impairs market value, they cannot conceal it from an uninformed buyer. <em>(Note: NY, NJ, MA, and MN address paranormal disclosure specifically; Tennessee does not.)</em></td></tr><tr id="4288ac6a-aab1-80fc-b937-e0478295f462" dir="ltr"><td id="LI&gt;V" class=""><strong>3. </strong><em><strong>Guerrero v. Sanchez</strong></em><strong> (</strong><code><strong>1993</strong></code><strong>, TX)</strong></td><td id="JxSV" class="">Broker Angel Sanchez and agent Rosalinda Ruiz sold a VA-owned El Paso home to the Guerreros without disclosing that the prior resident had been tried (though acquitted) for molesting children inside the home—a widely publicized local case.</td><td id="cOts" class="">• Jury awarded <code><strong>$120,000</strong></code> (<code>$20,000</code> closing costs + <code>$100,000</code> mental anguish) against <strong>broker Sanchez</strong> under deceptive trade practices laws.<br/><br/>• Demonstrates that severe, notorious neighborhood stigma known to a broker can trigger liability if withheld—and highlights principal broker liability.</td></tr><tr id="4288ac6a-aab1-804f-bb80-ce9141a1306a" dir="ltr"><td id="LI&gt;V" class=""><strong>4. </strong><em><strong>Godfrey v. Steinpress</strong></em><strong> (</strong><code><strong>1982</strong></code><strong>, CA)</strong></td><td id="JxSV" class="">Listing brokerage Steinpress Realty advised sellers to obtain two termite reports, then instructed the sellers to show buyers <strong>only the lower first report</strong> and conceal the second, higher report.</td><td id="cOts" class="">• Awarded <code><strong>$25,000</strong></code><strong> compensatory + </strong><code><strong>$60,000</strong></code><strong> punitive damages</strong> (exceeding the <code>$40,000</code> home price).<br/><br/>• <strong>Never cherry-pick or conceal inspection reports</strong>—all existing inspection reports are material facts that must be disclosed.</td></tr><tr id="4288ac6a-aab1-8036-843e-d118f420996a" dir="ltr"><td id="LI&gt;V" class=""><strong>5. </strong><em><strong>Easton v. Strassberger</strong></em><strong> (</strong><code><strong>1984</strong></code><strong>, CA)</strong></td><td id="JxSV" class="">Buyer Leticia Easton suffered severe hillside soil erosion shortly after purchase. Testimony showed the listing agent saw red retaining netting on adjacent lots and the buyer&#x27;s agent noticed an uneven guest-house floor, yet neither flagged them.</td><td id="cOts" class="">• Awarded <code><strong>$197,000</strong></code> under <strong>joint and several liability</strong> (forcing the brokerage, assigned just <code>5%</code> fault, to pay the entire judgment when co-defendants went insolvent).<br/><br/>• <strong>Landmark Rule:</strong> Licensees must conduct a reasonably competent visual inspection and disclose <strong>red flags</strong> of potential material defects—prompting statutory seller disclosure laws nationwide.</td></tr></tbody></table></li></ul></li></ul></div><div id="4288ac6a-aab1-807d-bfa7-c6861b2616fa" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4288ac6a-aab1-8018-8744-e3f1d411ed5b" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4288ac6a-aab1-8074-8e12-d25da00e76d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Disclosure in Tennessee</strong><ul id="4288ac6a-aab1-8052-828f-f92894d279ac" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Although there are many ways to disclose information, including word of mouth, the main form of disclosure is usually going to be within a <strong>disclosure statement.</strong></li></ul><ul id="4288ac6a-aab1-80d2-8fae-d4584bea2923" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Some states place the burden of understanding a property&#x27;s condition on the <em>buyer</em>, but not Tennessee. Tennessee is a <strong>full disclosure</strong> state, which means that <em>sellers</em> are required by law to provide detailed information about the condition of their property to buyers.</li></ul></li></ul><ul id="4288ac6a-aab1-8080-8268-f9f0e690e6d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tennessee Disclosure Forms</strong><ul id="4288ac6a-aab1-8020-b402-ed28b2f97831" class="bulleted-list" dir="auto"><li style="list-style-type:circle">While the disclosure of a property&#x27;s condition is required, a specific disclosure form is not. <strong>Sellers will present a form that falls into one of these categories:</strong><ul id="4288ac6a-aab1-8049-913a-c629624504b2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Exemption statement: </strong>This is given if the property is exempt from disclosure under the law because it falls under certain categories.</li></ul><ul id="4288ac6a-aab1-806a-bfb7-c832ded8e76f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Disclosure statement:</strong> This is a written statement that the seller provides to the buyer detailing the condition of the property and any material defects.</li></ul><ul id="4288ac6a-aab1-80cb-a368-e703580d213a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Disclaimer statement:</strong> This is only permitted if the buyer waives the disclosure. It states that the seller makes no representations or warranties about the condition of the property and the buyer will receive the property &quot;as is.&quot;</li></ul></li></ul></li></ul><ul id="4288ac6a-aab1-8047-82eb-d3ec384cdbe6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Stigmatized Property</strong><ul id="4288ac6a-aab1-805a-bbf3-fc0443bb210b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">It is common for buyers to not buy a property because of something that happened there, rather than the property condition. These are known as stigmatized properties.</li></ul><ul id="4288ac6a-aab1-8059-b6b5-e9f42ca15790" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A buyer might be creeped out knowing that something tragic or violent occurred on the property in the past. And some states <em>do</em> have laws requiring such disclosure. However, Tennessee is NOT one of them.</li></ul><ul id="4288ac6a-aab1-809d-a006-f84b13af12c2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">License holders are not obligated to disclose the psychological stigma of a property so long as it has no material effect on the condition of the property.</li></ul></li></ul><ul id="4288ac6a-aab1-80d2-b9c6-cf7be2e35561" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Federal Law and Disclosure</strong><ul id="4288ac6a-aab1-8056-8c9e-ec1242a77a44" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Stigma can also result from peoples&#x27; prejudice or misunderstanding of illnesses. Real estate licensees are <strong>NOT allowed</strong> to disclose whether or not a property&#x27;s previous occupants had any kind of infectious disease, including HIV/AIDS.</li></ul><ul id="4288ac6a-aab1-806c-9b8e-d97640ad8c23" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The<strong> federal Fair Housing Act</strong> protects people from housing discrimination based on race, color, religion, sex, national origin, familial status, and disability. Agents are legally prohibited from disclosing information related to the status of federally protected classes.</li></ul><ul id="4288ac6a-aab1-800c-bc63-c2a06231d949" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Megan&#x27;s Law</strong> is the 1994 federal law (and later, subsequent state laws) that requires authorities to make information available to the public regarding registered sex offenders. The federal law allows individual states to decide what info will be made available and how it should be disseminated.</li></ul><ul id="4288ac6a-aab1-8088-bce0-efd75ec647e8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">As a licensee, you are NOT required by law to disclose or investigate the presence of sex offenders. You will <strong>not be held liable</strong> for failing to disclose info on the Sex Offenders Registry.</li></ul></li></ul><ul id="4288ac6a-aab1-8060-bf49-dd95de46caa5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Caveat Emptor vs. Caveat Vendor</strong><ul id="4288ac6a-aab1-80d5-a1c9-ffaa3fbaacfc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Prior to the 1970s, there was a prevailing belief that was embraced by the industry called<strong> </strong><em><strong>caveat emptor</strong></em> which means, “let the buyer beware.”</li></ul><ul id="4288ac6a-aab1-809e-ba98-dc4c9d86fdcc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The validity of this belief started to erode in the 1970s with court cases and has now evolved the real estate world into a <em><strong>caveat vendor</strong></em> or <em>caveat broker</em> system of justice that license holders must adhere to and practice.</li></ul><ul id="4288ac6a-aab1-80a0-bf0c-f6c07f38c0e0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Over the past thirty years or so, the business has become much more consumer-protection oriented than it ever has before.</li></ul></li></ul><p id="4288ac6a-aab1-80a3-852f-d413f7b6984e" class="" dir="auto">
+</p></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

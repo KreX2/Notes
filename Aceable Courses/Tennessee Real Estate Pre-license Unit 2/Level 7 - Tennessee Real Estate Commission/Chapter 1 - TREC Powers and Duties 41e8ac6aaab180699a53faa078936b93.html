@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 1 - TREC Powers and Duties</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8069-9a53-faa078936b93" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 1 - <strong>TREC Powers and Duties</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4298ac6a-aab1-800e-9715-ca9cf86af7e4" class="column-list" data-notion-column-list="" dir="auto"><div id="4298ac6a-aab1-802b-a1f1-e28093f959a9" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4298ac6a-aab1-8074-b38c-f5c3e5afd549" class="" dir="auto"><strong>The Tennessee Real Estate Broker License Act of </strong><code><strong>1973</strong></code><strong> (</strong><code><strong>TREBLA</strong></code><strong>)</strong></p><ul id="4298ac6a-aab1-8087-9a5d-e9df783af48f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Statutory Citation:</strong> Codified in <strong>Title </strong><code><strong>62</strong></code><strong>, Chapter </strong><code><strong>13</strong></code><strong> of the Tennessee Code Annotated (</strong><code><strong>T.C.A. § 62-13-101 et seq.</strong></code><strong>)</strong>, supplemented by administrative regulations in <code><strong>TREC</strong></code><strong> Rules Chapter </strong><code><strong>1260</strong></code>.</li></ul><ul id="4298ac6a-aab1-80b3-8469-f0ead6dcc1d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Primary Purpose:</strong> To protect the public (buyers, sellers, tenants, and property owners) in real estate transactions by establishing clear standards and regulatory oversight.</li></ul><ul id="4298ac6a-aab1-80fb-9555-fd95b6744217" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Six Core Areas Governed by the Act:</strong><ol type="1" id="4298ac6a-aab1-800c-b829-fd4c2ef3562b" class="numbered-list" start="1" dir="auto"><li>Basic requirements for obtaining, renewing, and maintaining an active real estate license</li></ol><ol type="1" id="4298ac6a-aab1-805f-87e8-f30d1fa2befa" class="numbered-list" start="2" dir="auto"><li>Distinctions between brokerage activities that require a license and statutory exemptions that do not</li></ol><ol type="1" id="4298ac6a-aab1-80b6-ab09-cb5b3206bd73" class="numbered-list" start="3" dir="auto"><li>Professional standards of conduct and brokerage practice</li></ol><ol type="1" id="4298ac6a-aab1-8065-9116-ce72f2531ce8" class="numbered-list" start="4" dir="auto"><li>Disciplinary penalties and legal consequences for violating statutory or regulatory standards</li></ol><ol type="1" id="4298ac6a-aab1-80cd-9d00-cfe2bb600800" class="numbered-list" start="5" dir="auto"><li>Approval and regulation of pre-licensing, post-licensing, and continuing education providers and instructors</li></ol><ol type="1" id="4298ac6a-aab1-802a-b9ce-f2723b4845cf" class="numbered-list" start="6" dir="auto"><li>Creation, authority, and duties of the <strong>Tennessee Real Estate Commission (</strong><code><strong>TREC</strong></code><strong>)</strong></li></ol></li></ul><ul id="4298ac6a-aab1-80ca-8691-f3257f9c8436" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Tennessee Real Estate Commission (</strong><code><strong>TREC</strong></code><strong>) — Purpose, History &amp; Composition (</strong><code><strong>T.C.A. § 62-13-201</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8071-b917-de2cae008288" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>History &amp; Administrative Placement:</strong> Originally established in <code><strong>1951</strong></code> (expanding to statewide jurisdiction in <code>1963</code> and operating under the modern <code>1973</code> License Act framework). TREC sits administratively within the <strong>Division of Regulatory Boards of the Tennessee Department of Commerce and Insurance (</strong><code><strong>TDCI</strong></code><strong>)</strong>, while making independent licensing and disciplinary rulings.</li></ul><ul id="4298ac6a-aab1-80a9-9193-d9c503d01c83" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Primary Goals of </strong><code><strong>TREC</strong></code><strong>:</strong><ol type="1" id="4298ac6a-aab1-808a-8d28-fb241f2b2e3c" class="numbered-list" start="1" dir="auto"><li><strong>Regulate</strong> the real estate industry to safeguard the public interest in real estate transactions</li></ol><ol type="1" id="4298ac6a-aab1-8026-91eb-e8f43a09f1df" class="numbered-list" start="2" dir="auto"><li><strong>Establish educational standards</strong> for pre-licensing, post-licensing, and continuing education</li></ol><ol type="1" id="4298ac6a-aab1-8064-9272-f69d553f4684" class="numbered-list" start="3" dir="auto"><li><strong>Enforce</strong> Tennessee&#x27;s Broker License Act and <code>TREC</code> administrative rules (investigating complaints, auditing escrow accounts, and disciplining violators)</li></ol></li></ul></li></ul><ul id="4298ac6a-aab1-801c-abf4-d89939b74f3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Commission Membership Rules (</strong><code><strong>9</strong></code><strong> Governor-Appointed Members, </strong><code><strong>5</strong></code><strong>Year Terms)</strong><table id="4298ac6a-aab1-80a5-b0bd-c0d5db9634bf" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-80c6-91f3-f3cb39e6574d" dir="ltr"><td id="G\F}" class=""><strong>Membership Requirement</strong></td><td id="s_da" class=""><strong>Statutory Rule (T.C.A. § 62-13-201)</strong></td></tr><tr id="4298ac6a-aab1-8036-a408-e3e87b90c759" dir="ltr"><td id="G\F}" class=""><strong>Total Size &amp; Appointment</strong></td><td id="s_da" class=""><code><strong>9</strong></code><strong> members</strong> appointed by the <strong>Governor of Tennessee</strong>, each serving <code><strong>5</strong></code><strong>-year terms</strong>.</td></tr><tr id="4298ac6a-aab1-80a1-b3e3-d4aa6ec0edf9" dir="ltr"><td id="G\F}" class=""><strong>Residency &amp; Character</strong></td><td id="s_da" class="">Every member must be a <strong>resident of Tennessee</strong> and possess <strong>good moral character</strong>.</td></tr><tr id="4298ac6a-aab1-8076-8a06-c88fd0c2324c" dir="ltr"><td id="G\F}" class=""><strong>Industry Members (</strong><code><strong>7</strong></code><strong>)</strong></td><td id="s_da" class=""><code><strong>7</strong></code><strong> members</strong> must have been principally engaged as a licensed <strong>broker or affiliate broker in Tennessee for at least </strong><code><strong>5</strong></code><strong> years</strong> prior to appointment and be of recognized business standing.</td></tr><tr id="4298ac6a-aab1-8096-a3cd-d96bcee632b1" dir="ltr"><td id="G\F}" class=""><strong>Public (</strong><code><strong>Consumer</strong></code><strong>) Members (</strong><code><strong>2</strong></code><strong>)</strong></td><td id="s_da" class=""><code><strong>2</strong></code><strong> members</strong> must be members of the general public who are <strong>not</strong> licensed as real estate brokers/affiliate brokers and <strong>not</strong> engaged in real estate financing or development—and they <strong>cannot reside in the same Grand Division</strong>.</td></tr><tr id="4298ac6a-aab1-8009-9503-dbc2b6f18227" dir="ltr"><td id="G\F}" class=""><strong>Geographic Balance (</strong><code><strong>Grand Divisions</strong></code><strong>)</strong></td><td id="s_da" class=""><code><strong>3</strong></code><strong> members from each of Tennessee&#x27;s three Grand Divisions</strong> (<code>3</code> from <strong>East Tennessee</strong>, <code>3</code> from <strong>Middle Tennessee</strong>, and <code>3</code> from <strong>West Tennessee</strong>).</td></tr><tr id="4298ac6a-aab1-8045-acf5-d331928132de" dir="ltr"><td id="G\F}" class=""><strong>Demographic Representation</strong></td><td id="s_da" class="">At least <code><strong>1</strong></code><strong> member must be </strong><code><strong>60</strong></code><strong> years of age or older</strong>, and at least <code><strong>1</strong></code><strong> member must be a person of color</strong>.</td></tr></tbody></table><figure id="4298ac6a-aab1-80cd-a1a7-d0dc56fec813" class="image" data-notion-image="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image.png" dir="ltr"><a href="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image.png"><img style="width:528px" src="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-804f-b99f-c85e6a622ee4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Statutory Powers &amp; Structure of </strong><code><strong>TREC</strong></code><strong> (</strong><code><strong>T.C.A. §§ 62-13-202</strong></code><strong> through </strong><code><strong>62-13-209</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8001-b0b0-e167be99bd64" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Tennessee license law grants the Tennessee Real Estate Commission (<code>TREC</code>) specific quasi-judicial, rulemaking, administrative, and consumer-protection authorities:</li></ul><table id="4298ac6a-aab1-8086-ab3a-ede705cdbec9" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-8057-9d67-ddc7420c09fd" dir="ltr"><td id="RxaF" class=""><strong>Statutory Section</strong></td><td id="pAyU" class=""><strong>Core Power / Authority</strong></td><td id="hKpZ" class=""><strong>Key Details &amp; Requirements</strong></td></tr><tr id="4298ac6a-aab1-80ac-8f11-cf0fe650ea69" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-202</strong></code></td><td id="pAyU" class=""><strong>Judicial Body &amp; Civil Immunity</strong></td><td id="hKpZ" class="">• Declares TREC a <strong>judicial body</strong> authorized to determine whether license law violations occurred.<br/><br/>• Grants commission members and employees <strong>civil liability immunity</strong> when acting in <strong>good faith</strong> (fairly, honestly, diligently) in performing their official duties.<br/><br/>• Entitles members sued over official acts to defense by the <strong>Tennessee Attorney General and Reporter</strong>.</td></tr><tr id="4298ac6a-aab1-80e2-af3e-e2adf9c99458" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-203</strong></code></td><td id="pAyU" class=""><strong>Organization, Rulemaking &amp; Legal Representation</strong></td><td id="hKpZ" class="">• <strong>Self-organization:</strong> Members elect a <strong>chairperson</strong> and <strong>vice chairperson</strong> from among their ranks to lead the Commission and preside over meetings.<br/><br/>• <strong>Rulemaking:</strong> Empowers TREC to adopt bylaws, administrative rules, regulations, codes of ethics, and standards of best practice—provided they do not conflict with Tennessee statutes.<br/><br/>• <strong>Attorney General representation:</strong> Authorizes TREC and its members to utilize the services of the state&#x27;s Attorney General.</td></tr><tr id="4298ac6a-aab1-803b-bca0-f612b4c923d5" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-205</strong></code></td><td id="pAyU" class=""><strong>Official Seal &amp; Record of Proceedings</strong></td><td id="hKpZ" class="">• Authorizes TREC to adopt an <strong>official seal</strong> used to authenticate official Commission records, documents, and proceedings.</td></tr><tr id="4298ac6a-aab1-8026-9f0c-f0b89ce188b1" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-206</strong></code></td><td id="pAyU" class=""><strong>Commission Meetings</strong></td><td id="hKpZ" class="">• Authorizes TREC to meet as needed upon advance notice of time and location to all members.<br/><br/>• <strong>Mandatory Grand Division Rule:</strong> TREC must hold <strong>at least </strong><code><strong>1</strong></code><strong> meeting per year in each of Tennessee&#x27;s three Grand Divisions</strong> (East, Middle, and West Tennessee).</td></tr><tr id="4298ac6a-aab1-8072-b0ea-de876b137f7d" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-207</strong></code></td><td id="pAyU" class=""><strong>Executive Director &amp; Director of Education</strong></td><td id="hKpZ" class="">• <strong>Executive Director:</strong> Appointed by TREC for a <code><strong>4</strong></code><strong>-year term</strong>; must be approved by the Commissioner of Human Resources/Personnel, have <strong>passed the Tennessee broker&#x27;s exam</strong>, and meet TREC qualifications.<br/><br/>• <strong>Director of Education:</strong> Full-time staff position requiring a <strong>college degree from an accredited university</strong>.<br/><br/>• TREC sets staff compensation subject to state rules and law.</td></tr><tr id="4298ac6a-aab1-80c3-a078-ec366db67927" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-208</strong></code></td><td id="pAyU" class=""><strong>Real Estate Education and Recovery Account</strong></td><td id="hKpZ" class="">• Administers the consumer restitution and real estate education fund <em>(detailed below)</em>.</td></tr><tr id="4298ac6a-aab1-80a9-9727-c4b67053ddca" dir="ltr"><td id="RxaF" class=""><code><strong>§ 62-13-209</strong></code></td><td id="pAyU" class=""><strong>Full-Time General Counsel</strong></td><td id="hKpZ" class="">• Requires TREC to have a <strong>full-time general counsel</strong> who is a <strong>graduate of an accredited law school</strong> and <strong>admitted to practice law in Tennessee</strong>.</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-807e-beb6-c0b7647f4787" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Deep Dive: The Real Estate Education and Recovery Account (</strong><code><strong>T.C.A. § 62-13-208</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80c6-82f9-c2b942ffe9eb" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Purpose &amp; Funding:</strong><ul id="4298ac6a-aab1-807f-bffa-ed5f544fd83e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Protects consumers who obtain a court judgment against a Tennessee real estate licensee for damages caused by a license law violation (such as fraud or misrepresentation) but are unable to collect from the licensee.</li></ul><ul id="4298ac6a-aab1-800d-aae6-ed69d69b0945" class="bulleted-list" dir="auto"><li style="list-style-type:square">Funded by initial licensing fees (for brokers, affiliate brokers, and timeshare salespersons), renewal fees, and late-renewal penalties.</li></ul><ul id="4298ac6a-aab1-80e8-b4d6-e5905801ba4a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Minimum Balance Requirement:</strong> The account must maintain a minimum balance of <code><strong>$500,000</strong></code> (excess funds above <code>$500,000</code> may be used by TREC for real estate education initiatives).</li></ul></li></ul><ul id="4298ac6a-aab1-80a3-9460-f478e78e5676" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Statutory Payout Caps (</strong><code><strong>Per Transaction</strong></code><strong> vs. </strong><code><strong>Per Licensee</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8021-85da-f8a202c2afc4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Single Transaction Cap:</strong> Maximum payout of <code><strong>$15,000</strong></code> for any single transaction (upon court judgment and proper notice to TREC).</li></ul><ul id="4298ac6a-aab1-8095-96e8-ecd4ba1bc4f3" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Single Licensee Lifetime/Aggregate Cap:</strong> Maximum total payout of <code><strong>$30,000</strong></code> on behalf of any one licensee—regardless of how many consumers file claims or how many transactions are involved.</li></ul></li></ul><ul id="4298ac6a-aab1-8009-9c2f-cff3483eb70f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Example Payout Math (</strong><code><strong>Bob &amp; Hilary</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80a6-a9c3-f8d24af7eaa6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Hilary wins a <code>$40,000</code> judgment (<code>$30,000</code> repairs + <code>$10,000</code> attorney&#x27;s fees) against licensee Bob, who cannot pay.</li></ul><ul id="4298ac6a-aab1-806f-bd4f-fef1264029c4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Hilary&#x27;s recovery from the account: <code><strong>$15,000</strong></code> (capped by the single-transaction limit).</li></ul><ul id="4298ac6a-aab1-8039-b237-e76c6c58e56e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Remaining pool available for all future claimants against Bob: <code>$30,000 - $15,000 = $15,000</code>.</li></ul></li></ul><ul id="4298ac6a-aab1-8027-a01a-e6c61ae9b2e1" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>License Consequence for the Licensee:</strong> If any payout is made from the Recovery Account on a licensee&#x27;s behalf, TREC may <strong>suspend or revoke</strong> the individual&#x27;s license (and the licensee cannot be reinstated until repaying the account in full with interest).</li></ul></li></ul><ul id="4298ac6a-aab1-80f6-a1d7-c0a79328ad8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>TREC&#x27;s Powers: A Summary</strong><figure id="4298ac6a-aab1-80c0-926e-d0bb4a07e1a7" class="image" data-notion-image="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image%201.png" dir="ltr"><a href="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image%201.png"><img style="width:432px" src="Chapter%201%20-%20TREC%20Powers%20and%20Duties/image%201.png"/></a></figure><ul id="4298ac6a-aab1-80d4-aa72-c2400e09ee9c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What Does This Look Like in Practice?</strong><ul id="4298ac6a-aab1-8047-b8cc-cf92e4d94919" class="bulleted-list" dir="auto"><li style="list-style-type:square">Review, approve, and deny license applications</li></ul><ul id="4298ac6a-aab1-80a3-a64a-e054d4f81968" class="bulleted-list" dir="auto"><li style="list-style-type:square">Renew, suspend, and revoke licenses</li></ul><ul id="4298ac6a-aab1-808c-8c15-f0eb90e8fa09" class="bulleted-list" dir="auto"><li style="list-style-type:square">Increase licensing fees as necessary</li></ul><ul id="4298ac6a-aab1-80d1-a549-f9372dd656cf" class="bulleted-list" dir="auto"><li style="list-style-type:square">Approve real estate schools</li></ul><ul id="4298ac6a-aab1-80a5-b59c-e627bf669aa6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Approve test vendors for licensing examinations</li></ul><ul id="4298ac6a-aab1-802d-8677-fe6bf7e2e9e3" class="bulleted-list" dir="auto"><li style="list-style-type:square">Promulgate rules and regulations for real estate courses and continuing education</li></ul><ul id="4298ac6a-aab1-8066-a630-da46c9a4ec28" class="bulleted-list" dir="auto"><li style="list-style-type:square">Waive examination or education requirements</li></ul><ul id="4298ac6a-aab1-80f3-b6a5-e13d8cbe37f4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Conduct or assist in real estate clinics, meetings, courses, and institutes</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8086-8022-e5ca5c441faf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What the Tennessee Real Estate Commission (</strong><code><strong>TREC</strong></code><strong>) Cannot Do (</strong><code><strong>T.C.A. § 62-13-204</strong></code><strong> &amp; </strong><code><strong>TREC</strong></code><strong> Rules)</strong><ul id="4298ac6a-aab1-80b9-b33b-ea50f14bfcd8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Just as Tennessee law defines TREC&#x27;s regulatory powers, it strictly prohibits TREC from interfering in private pricing or private financial disputes:</li></ul><table id="4298ac6a-aab1-8023-995b-fa0afbe79ec5" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-807d-bd3e-c705b48f9ba5" dir="ltr"><td id="b@sg" class=""><strong>Prohibited Action</strong></td><td id="SzxI" class=""><strong>Statutory / Regulatory Rule</strong></td><td id="ljRV" class=""><strong>Legal Consequence / Proper Forum</strong></td></tr><tr id="4298ac6a-aab1-80ef-aab4-fea3d16d69c7" dir="ltr"><td id="b@sg" class=""><strong>1. Regulate or Set Fees or Commissions (</strong><code><strong>T.C.A. § 62-13-204</strong></code><strong>)</strong></td><td id="SzxI" class="">• Nothing in the Broker License Act permits TREC to set, fix, or regulate fees or commissions for real estate contracts or transactions.<br/><br/>• Commission rates are always independently negotiated between a brokerage and its client—setting rates by regulatory fiat would mirror illegal <strong>price fixing</strong>.</td><td id="ljRV" class="">• <strong>Severe Statutory Penalty:</strong> If fee or commission setting is found in actual practice in the field as a result of TREC action, <strong>every member of the Commission forfeits their real estate license</strong>.</td></tr><tr id="4298ac6a-aab1-80e1-a1f8-f439cd208c91" dir="ltr"><td id="b@sg" class=""><strong>2. Intervene in Commission Disputes or Debts (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.02(8)</strong></code><strong>)</strong></td><td id="SzxI" class="">• TREC will <strong>not</strong> accept or adjudicate complaints involving the settlement of debts, loans, draws, or commission disputes between firms, principal brokers, and/or affiliate brokers.</td><td id="ljRV" class="">• Must be resolved through <strong>REALTOR® mediation/arbitration</strong> (via Tennessee REALTORS® / local REALTOR® association under Article 17 of the Code of Ethics) or through a <strong>civil lawsuit</strong> in court.</td></tr><tr id="4298ac6a-aab1-8064-be3c-d5b264ad36c2" dir="ltr"><td id="b@sg" class=""><strong>3. Order Direct Money Refunds or Property Recovery</strong></td><td id="SzxI" class="">• TREC is a licensing and regulatory body, not a civil collection court.</td><td id="ljRV" class="">• While TREC can fine, suspend, or revoke a license for statutory violations, a consumer seeking monetary restitution or property recovery must file a <strong>civil lawsuit</strong> (and, if unable to collect a final judgment, apply to the <strong>Real Estate Education and Recovery Account</strong>).</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-80fb-8c3d-ee79568adead" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Avoiding Commission &amp; Procuring Cause Disputes</strong><ul id="4298ac6a-aab1-808d-886f-e9053bdfa492" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why Open Listings Create Disputes (</strong><code><strong>Procuring Cause</strong></code><strong>):</strong> Under an <strong>open listing</strong>, a seller authorizes multiple competing brokerages to market the property, and only the broker who proves they were the <strong>procuring cause</strong>—the uninterrupted chain of events that directly resulted in the sale—earns the commission.<ul id="4298ac6a-aab1-80ec-85c2-cf4029e1e703" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example (</em><em><code>Tomás &amp; Bella</code></em><em>):</em> If affiliate broker Tomás shows a home to Bella and Bella buys it days later directly through listing agent Greg, Tomás may have a procuring-cause claim, but proving procuring cause is complex, expensive, and uncertain.</li></ul></li></ul><ul id="4298ac6a-aab1-80bd-ba1e-ebbfb745b9da" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Best Practices to Prevent Commission Disputes:</strong><ol type="1" id="4298ac6a-aab1-8034-bb5d-ec322ca4b1ec" class="numbered-list" start="1" dir="auto"><li><strong>Use Exclusive Representation Agreements:</strong> Encourage sellers to sign an <strong>Exclusive Right-to-Sell Listing Agreement</strong> (guaranteeing the listing firm&#x27;s commission regardless of who finds the buyer during the listing term) and buyers to sign an <strong>Exclusive Buyer Representation Agreement</strong> (mandatory before touring homes for MLS participants).</li></ol><ol type="1" id="4298ac6a-aab1-80c9-bd7a-e888d45588e3" class="numbered-list" start="2" dir="auto"><li><strong>Screen for Existing Representation First:</strong> Always ask every prospective buyer or seller upfront whether they are already under an active representation agreement with another brokerage before showing property or giving advice.</li></ol></li></ul></li></ul></div><div id="4298ac6a-aab1-804a-ae27-c126dfeb0691" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4298ac6a-aab1-80bf-91b6-c15dc0a13e5c" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4298ac6a-aab1-8043-b1ca-fec83ace59ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Tennessee Real Estate Broker License Act of 1973</strong><ul id="4298ac6a-aab1-80dc-a655-cd0fc0156e89" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The license law which real estate professionals must follow in Tennessee is contained in <strong>Chapter 13, Title 62 of the Tennessee Code Annotated</strong>. This law standardizes processes and expectations within the real estate industry, including:<ul id="4298ac6a-aab1-8029-ba26-dee692bdbd91" class="bulleted-list" dir="auto"><li style="list-style-type:square">Basic requirements for licensure and maintaining a license</li></ul><ul id="4298ac6a-aab1-80ca-aa9f-eddfb0c40f84" class="bulleted-list" dir="auto"><li style="list-style-type:square">Distinctions between acts that require a license and acts that do not</li></ul><ul id="4298ac6a-aab1-8002-a7d9-dd1614b97d08" class="bulleted-list" dir="auto"><li style="list-style-type:square">Standards of conduct and practice</li></ul><ul id="4298ac6a-aab1-8057-a46f-d0a368fad028" class="bulleted-list" dir="auto"><li style="list-style-type:square">Consequences for violating those standards</li></ul><ul id="4298ac6a-aab1-80f3-aa52-d222b51055ce" class="bulleted-list" dir="auto"><li style="list-style-type:square">Regulations for education providers (like Aceable!)</li></ul><ul id="4298ac6a-aab1-809d-9d9e-e77e6ba7ca94" class="bulleted-list" dir="auto"><li style="list-style-type:square">Creation of the Tennessee Real Estate Commission (TREC)</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8065-8f50-c0c71ce2aa4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Tennessee Real Estate Commission (TREC)</strong><ul id="4298ac6a-aab1-804e-a2ef-c5eaec15e624" class="bulleted-list" dir="auto"><li style="list-style-type:circle">TREC is made up of nine members who are appointed by the governor. All members must be residents of Tennessee and must be of good, moral character. Each member serves in five-year terms.</li></ul><figure id="4298ac6a-aab1-8099-915e-fc2a6edf2600" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_MembersOfTREC_Infographic_23893.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_MembersOfTREC_Infographic_23893.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_MembersOfTREC_Infographic_23893.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8072-9cf2-d1db8c4b6d64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The <strong>Tennessee Real Estate Commission</strong> has three main goals:<ul id="4298ac6a-aab1-80cf-84f7-c679006a30a7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">To regulate the real estate industry in order to protect the public&#x27;s interest when involved in real estate transactions</li></ul><ul id="4298ac6a-aab1-8081-887a-c69fa6e4988e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">To establish standards for the education of licensees</li></ul><ul id="4298ac6a-aab1-8042-8b38-da06ba134f53" class="bulleted-list" dir="auto"><li style="list-style-type:circle">To enforce Tennessee&#x27;s license law</li></ul></li></ul><ul id="4298ac6a-aab1-80c1-9a90-cf8c421cc154" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>TREC&#x27;s Powers</strong><ul id="4298ac6a-aab1-80f4-b960-e41f5184f537" class="bulleted-list" dir="auto"><li style="list-style-type:circle">According to Tennessee license law, TREC has the power to:</li></ul><ul id="4298ac6a-aab1-8067-95e6-dc9941debc4e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Act as a judicial body</li></ul><ul id="4298ac6a-aab1-8016-a339-dfe9522a6834" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Organize itself</li></ul><ul id="4298ac6a-aab1-8069-b5e9-df6844734dbc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Adopt bylaws, rules, and regulations</li></ul><ul id="4298ac6a-aab1-80ba-a6d5-ff3fc5c7d704" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Be represented by the state&#x27;s attorney general</li></ul><ul id="4298ac6a-aab1-80e0-9ed5-ce9c6df29a38" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Have an official seal</li></ul><ul id="4298ac6a-aab1-804a-a2cb-d34fcd4b5aad" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Hold meetings</li></ul><ul id="4298ac6a-aab1-8027-841d-e24a91b2dd55" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Appoint an executive director and have a director of education</li></ul><ul id="4298ac6a-aab1-80a6-9ddd-cf961503e6bb" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Administer the real estate education and recovery account</li></ul></li></ul><ul id="4298ac6a-aab1-8032-9079-ea24d49905f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Have a full-time general counsel</li></ul><ul id="4298ac6a-aab1-802e-8422-e8ab41e596ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What TREC CANNOT Do</strong><ul id="4298ac6a-aab1-80a0-b0ef-d32fd85d3fc4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">TREC is <strong>NOT allowed </strong>to set fees or commissions for licensees!</li></ul><p id="4298ac6a-aab1-8019-bff4-e9bf0842ed00" class="" dir="auto">
+</p></li></ul></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

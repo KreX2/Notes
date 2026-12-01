@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 3 - Brokerage Firm Requirements</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-807d-8bec-d26465ad6763" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 3 - <strong>Brokerage Firm Requirements</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4298ac6a-aab1-8086-8376-ed51a6c2091c" class="column-list" data-notion-column-list="" dir="auto"><div id="4298ac6a-aab1-8061-bf40-d2c83988d876" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4298ac6a-aab1-8068-aa51-ce07102d6603" class="" dir="auto"><strong>The Five Real Estate License Categories in Tennessee (</strong><code><strong>T.C.A. Title 62, Chapter 13</strong></code><strong>)</strong></p><ul id="4298ac6a-aab1-80e0-9848-e671561ecc3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tennessee issues five distinct individual real estate license types, each with its own supervision rules, contract authority, and insurance requirements:<table id="4298ac6a-aab1-80db-8205-ce4c7d802c9e" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-804a-b6b3-e11bd2066450" dir="ltr"><td id="bDwe" class=""><strong>License Type</strong></td><td id="x~Gt" class=""><strong>Supervision &amp; Affiliation</strong></td><td id="nnO}" class=""><strong>Contract &amp; Compensation Authority</strong></td><td id="iLPE" class=""><strong>E&amp;O Insurance &amp; Key Rules</strong></td></tr><tr id="4298ac6a-aab1-808e-a734-e0b98726016f" dir="ltr"><td id="bDwe" class=""><strong>1. Affiliate Broker</strong></td><td id="x~Gt" class="">• Must work under the <strong>full-time guidance and supervision</strong> of a sponsoring <strong>principal broker</strong>.<br/><br/>• Acts as an agent of the sponsoring broker and a subagent of the broker&#x27;s clients.</td><td id="nnO}" class="">• All listing and buyer-representation agreements are contracts between the <strong>client and the principal broker</strong> (not the affiliate broker).<br/><br/>• May receive compensation <strong>only through their sponsoring principal broker</strong>.</td><td id="iLPE" class="">• <strong>Mandatory </strong><code><strong>E&amp;O</strong></code><strong> insurance</strong> required at all times.<br/><br/>• Benefits of remaining affiliated include shared/reduced liability, training, office space, administrative support, brand recognition, and shared marketing costs.</td></tr><tr id="4298ac6a-aab1-80ce-8107-ecdf685b0818" dir="ltr"><td id="bDwe" class=""><strong>2. Broker / Principal Broker</strong></td><td id="x~Gt" class="">• A <strong>broker</strong> may work independently without sponsorship; a <strong>principal broker</strong> sponsors and supervises affiliate brokers and firm staff.</td><td id="nnO}" class="">• Holds all agency agreements and transaction contracts for the firm and assumes legal responsibility for contract performance.<br/><br/>• <strong>Only the principal broker</strong> may disburse commissions to affiliated licensees.</td><td id="iLPE" class="">• <strong>Mandatory </strong><code><strong>E&amp;O</strong></code><strong> insurance</strong> for the firm and all active affiliates.<br/><br/>• Must remain available during business hours, provide legal/ethical training, review/approve contracts, and maintain/train staff on the brokerage <strong>policies and procedures manual</strong>.</td></tr><tr id="4298ac6a-aab1-809c-9374-f684f8ae3c14" dir="ltr"><td id="bDwe" class=""><strong>3. Timeshare Salesperson</strong></td><td id="x~Gt" class="">• Must be affiliated with a brokerage firm operating a <strong>registered timeshare program</strong> (<code>T.C.A. § 62-13-303</code>).</td><td id="nnO}" class="">• Authorized to sell timeshare intervals (requires <code>30</code>-hour timeshare training + exam, or an active broker/affiliate broker license).</td><td id="iLPE" class="">• <strong>Mandatory </strong><code><strong>E&amp;O</strong></code><strong> insurance</strong>.<br/><br/>• <strong>Cannot</strong> hold an active Acquisition Agent license simultaneously.</td></tr><tr id="4298ac6a-aab1-8010-b36f-cd548bd93107" dir="ltr"><td id="bDwe" class=""><strong>4. Acquisition Agent</strong></td><td id="x~Gt" class="">• Works for a registered timeshare program to solicit and induce prospects to attend timeshare sales presentations (<code>T.C.A. § 62-13-102(1)</code>).</td><td id="nnO}" class="">• Restricted strictly to lead generation/solicitation (does <strong>not</strong> include employees working solely on-site at a hotel, motel, private resort, or lodging rental office, or phone/mail solicitation businesses).</td><td id="iLPE" class="">• <strong>Not required</strong> to carry <code>E&amp;O</code> insurance.<br/><br/>• <strong>Cannot</strong> hold an active Timeshare Salesperson license simultaneously.</td></tr><tr id="4298ac6a-aab1-8088-a22e-d665604cff05" dir="ltr"><td id="bDwe" class=""><strong>5. Vacation Lodging Services (</strong><code><strong>VLS</strong></code><strong>) Designated Agent</strong></td><td id="x~Gt" class="">• Must be an <strong>owner, principal, officer, or upper-level manager</strong> of a licensed <code>VLS</code> firm (<code>T.C.A. § 62-13-104(b)</code>).<br/><br/>• <strong>Only employee</strong> at a <code>VLS</code> required to hold a license (no real estate broker supervision needed).</td><td id="nnO}" class="">• Supervises all <code>VLS</code> employees, remains available during regular business hours, and manages the <code>VLS</code> escrow account for short-term rentals (<code>14</code> days or less).</td><td id="iLPE" class="">• <strong>No state licensing exam required</strong>—obtained by application after completing <code>8</code> hours of pre-license education (<code>$90</code> application fee via <code>CORE</code>, renewed every <code>2</code> years with <code>8</code> hours of CE).</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-80e5-9fc4-eed01ba6776f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Principal Broker Vicarious Liability vs. Client Liability (</strong><code><strong>T.C.A. § 62-13-406</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80ae-ba66-e8297489fe69" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Principal Broker Vicarious Liability:</strong> A principal broker is <strong>vicariously liable</strong> for the acts, errors, and omissions of all affiliated licensees, employees, independent contractors, unlicensed personal assistants, and administrative staff acting within the firm—even if the principal broker had no wrongful intent and did not commit the act personally.</li></ul><ul id="4298ac6a-aab1-805a-8e92-f91547df71d8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Statutory Protection for Innocent Clients (</strong><code><strong>T.C.A. § 62-13-406</strong></code><strong>):</strong> Under Tennessee license law, a client or other party receiving real estate services <strong>cannot be held liable for the misrepresentations of a licensee</strong> unless the client or party <strong>knew or had reason to know</strong> of the misrepresentation.<ul id="4298ac6a-aab1-8097-a8dc-c82322b1c9bd" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example (</em><em><code>Licensee Lisa</code></em><em>):</em> If Lisa misrepresents the age and capacity of a home&#x27;s central air conditioner without the seller&#x27;s knowledge, the innocent seller is <strong>not liable</strong> to the buyer—instead, <strong>Lisa and her principal broker</strong> bear full legal liability.</li></ul></li></ul><figure id="4298ac6a-aab1-804d-ac67-c134144c7399" class="image" data-notion-image="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image.png" dir="ltr"><a href="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image.png"><img style="width:624px" src="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8056-b66e-ea2c33af8a57" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Recap: License Types</strong><figure id="4298ac6a-aab1-8035-9d3c-da1598d26b36" class="image" data-notion-image="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%201.png" dir="ltr"><a href="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%201.png"><img style="width:624px" src="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%201.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8086-9b75-c76f54d133ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>License Fees</strong><figure id="4298ac6a-aab1-80a1-864f-c673bfb37e22" class="image" data-notion-image="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%202.png" dir="ltr"><a href="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%202.png"><img style="width:624px" src="Chapter%203%20-%20Brokerage%20Firm%20Requirements/image%202.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8099-882c-ff9519a5a22e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Statutory Exemptions From Tennessee Real Estate Licensing (</strong><code><strong>T.C.A. § 62-13-104(a)(1)</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80d9-96d5-d2589eced049" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Under Tennessee Code Annotated <code>§ 62-13-104(a)(1)</code>, six categories of persons or entities are exempt from holding a real estate license when performing specified acts:<ol type="1" id="4298ac6a-aab1-80c0-bf77-eeb8acbefc82" class="numbered-list" start="1" dir="auto"><li><strong>Property Owners (</strong><code><strong>FSBO</strong></code><strong> &amp; Lessors):</strong> Anyone selling, buying, or leasing real estate <strong>on their own behalf</strong> (including natural persons as well as business entities such as LLCs, partnerships, or corporations dealing solely with property they own or lease).</li></ol><ol type="1" id="4298ac6a-aab1-8004-9087-d871ccfe49fb" class="numbered-list" start="2" dir="auto"><li><strong>Attorney-in-Fact:</strong> A person acting under a <strong>duly executed and recorded Power of Attorney (</strong><code><strong>POA</strong></code><strong>)</strong> granted by the property owner or lessor.</li></ol><ol type="1" id="4298ac6a-aab1-8026-bf95-cb3ddb5267e9" class="numbered-list" start="3" dir="auto"><li><strong>Attorney-at-Law:</strong> A licensed attorney performing legal duties <strong>in the ordinary course of practicing law</strong> (such as drafting or reviewing contracts—not acting as a real estate broker for a commission).</li></ol><ol type="1" id="4298ac6a-aab1-807d-b226-e5d3198ea0da" class="numbered-list" start="4" dir="auto"><li><strong>Court-Appointed Fiduciaries &amp; Deed-of-Trust Trustees:</strong> Any person acting as a <strong>receiver, trustee in bankruptcy, administrator, executor, or guardian</strong>, a trustee acting under a <strong>trust agreement, deed of trust (including conducting a non-judicial foreclosure sale under a power-of-sale clause), or will</strong>, or anyone acting under a <strong>court order</strong>.</li></ol><ol type="1" id="4298ac6a-aab1-801f-9e0c-f6c501fcb4f2" class="numbered-list" start="5" dir="auto"><li><strong>Resident Managers &amp; On-Site Rental Employees:</strong> A resident manager for an owner or broker (or employee of a broker) managing an apartment building, duplex, or residential complex whose duties are strictly limited to <strong>supervision, showing residential units, leasing, or collecting security deposits and rents</strong>—they <strong>cannot negotiate</strong> rent amounts, security deposit amounts, or lease terms on behalf of a broker.</li></ol><ol type="1" id="4298ac6a-aab1-805c-93fa-c60706ff92c2" class="numbered-list" start="6" dir="auto"><li><strong>Authorized Corporate Officers:</strong> A domestic or foreign corporation acting through a duly authorized officer when the real estate transaction is <strong>incidental</strong> to the management, lease, sale, or disposition of property owned by the corporation—provided the officer is <strong>not</strong> performing real estate acts as a vocation or receiving compensation tied to the value of the real estate.</li></ol></li></ul></li></ul><ul id="4298ac6a-aab1-8082-8c30-cad9c8ddce22" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Unlicensed Brokerage Employees &amp; Assistants: Allowed vs. Prohibited Duties</strong><ul id="4298ac6a-aab1-80ed-a0a1-d7bb37c20d61" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Unlicensed assistants, secretaries, and administrative staff may handle clerical, bookkeeping, and support functions, but may <strong>never</strong> perform licensed brokerage activities or receive transaction-based commissions.<table id="4298ac6a-aab1-8024-a3e8-f38e71ef66d3" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-8088-88e5-d792d026aa87" dir="ltr"><td id="IyH=" class=""><strong>Allowed Clerical &amp; Support Activities (Unlicensed Staff)</strong></td><td id="i?Q@" class=""><strong>Prohibited Activities (Requires an Active License)</strong></td></tr><tr id="4298ac6a-aab1-8006-9816-f033262747a5" dir="ltr"><td id="IyH=" class="">• Answer/forward phones and give factual info stated on the listing agreement (as limited by the broker)<br/><br/>• Enter and update listings in the MLS<br/><br/>• Follow up on loan commitments and check loan status after contract execution<br/><br/>• Assemble closing documents and gather public courthouse/utility records<br/><br/>• Have keys made, place broker-approved ads/flyers, and install yard signs<br/><br/>• Receive, record, and deposit earnest money, security deposits, and advance rents under direct principal broker supervision<br/><br/>• Type contract forms for principal broker approval and monitor licensee/personnel files<br/><br/>• Calculate, print, or distribute commission checks<br/><br/>• Order repairs as directed by a licensee, deliver documents, and pick up keys<br/><br/>• Make routine calls on late rent payments, gather raw data for a CMA, unlock properties at a licensee&#x27;s direction, and state current listing status</td><td id="i?Q@" class="">• Make cold calls (by phone or in person) to solicit potential clients<br/><br/>• Show properties for sale or lease to prospective buyers/tenants<br/><br/>• Host open houses, home shows, booths, or real estate fairs<br/><br/>• Discuss or explain listings, offers, contracts, or terms with anyone outside the firm<br/><br/>• Negotiate any terms of a real estate transaction<br/><br/>• Negotiate or agree to commission splits or referral fees on behalf of a licensee<br/><br/>• Receive any compensation contingent upon or tied to a real estate transaction (commissions/bonuses)<br/><br/>• Sell timeshares</td></tr></tbody></table></li></ul></li></ul><ul id="4298ac6a-aab1-8027-b140-f7d8d733c4d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Penalties for Practicing Without a License (</strong><code><strong>T.C.A. § 62-13-110</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80f4-ba84-f17d8e666390" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Acting as a broker, affiliate broker, or timeshare salesperson—or advertising as one—without a license is a <strong>Class B misdemeanor</strong> (punishable by fines and/or imprisonment).</li></ul><ul id="4298ac6a-aab1-80b8-ad17-c1b4a36de8cd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">In addition, the unlicensed individual is liable for a civil penalty of <strong>at least </strong><code><strong>1</strong></code><strong> time (</strong><code><strong>100%</strong></code><strong>) and up to </strong><code><strong>3</strong></code><strong> times (</strong><code><strong>300%</strong></code><strong>)</strong> the total compensation received, plus a court injunction prohibiting further unlicensed activity.</li></ul></li></ul><ul id="4298ac6a-aab1-8067-aab3-d30d3fc52072" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Brokerage Service Models &amp; Specializations</strong><ul id="4298ac6a-aab1-8006-b3c7-cd4a042d0807" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Service Models:</strong><ul id="4298ac6a-aab1-80d2-ac98-ed26385b4524" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Full-Service Brokerage:</strong> Handles every stage of the transaction from listing appointments, CMAs, marketing, and open houses to offer presentation, negotiation, advocacy, and contract/compliance management (excluding legal advice).</li></ul><ul id="4298ac6a-aab1-804a-98da-ea4584ad9011" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Discount / Limited-Service Brokerage:</strong> Offers reduced-cost, unbundled services—such as a <strong>flat-fee MLS listing</strong> as a base package with optional add-ons (yard signs, flyers, lockbox, contract review) for separate fees.</li></ul></li></ul><ul id="4298ac6a-aab1-80ba-9ca6-c93c3a87d520" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Ways Firms Specialize:</strong><ol type="1" id="4298ac6a-aab1-8053-9d78-d33fa97b36b7" class="numbered-list" start="1" dir="auto"><li><strong>Property Type:</strong> Residential (single-family, condos, townhomes, multifamily, manufactured homes), Commercial (office, retail), Industrial (factories, warehouses, distribution), or Land (undeveloped, timberland, farms, ranches).</li></ol><ol type="1" id="4298ac6a-aab1-8076-a56b-d90dcb1350a1" class="numbered-list" start="2" dir="auto"><li><strong>Geographical Area:</strong> Focusing on specific neighborhoods or local submarkets <em>(lawful only when chosen independently—never by dividing territories with competing firms, which is illegal market allocation)</em>.</li></ol><ol type="1" id="4298ac6a-aab1-8013-84f4-c64339633e70" class="numbered-list" start="3" dir="auto"><li><strong>Transaction Type:</strong> Sales, leases, subleases, exchanges, or options.</li></ol><ol type="1" id="4298ac6a-aab1-8031-9fff-e226c9eb2054" class="numbered-list" start="4" dir="auto"><li><strong>Client Type:</strong> Exclusive buyer representation or exclusive seller representation (eliminating dual-agency conflicts).</li></ol></li></ul></li></ul><ul id="4298ac6a-aab1-8079-94be-e70356d54908" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Brokerage Firm, Branch Office &amp; Vacation Lodging Service (</strong><code><strong>VLS</strong></code><strong>) Firm Requirements</strong><table id="4298ac6a-aab1-80b4-8c8a-e2bd562ae55e" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-8034-a251-ee205515bea0" dir="ltr"><td id="eqB\" class=""><strong>Requirement Area</strong></td><td id="l?ey" class=""><strong>Principal Brokerage Office (T.C.A. § 62-13-309 &amp; Rule 1260-02)</strong></td><td id="sK\W" class=""><strong>Branch Office (T.C.A. § 62-13-309)</strong></td><td id="kgoV" class=""><strong>Vacation Lodging Services (VLS) Firm (T.C.A. § 62-13-104(b))</strong></td></tr><tr id="4298ac6a-aab1-80da-acc6-f5324bbe6305" dir="ltr"><td id="eqB\" class=""><strong>Licensing &amp; Supervision</strong></td><td id="l?ey" class="">• Requires a <strong>real estate firm license</strong> (<code>$90</code> fee) and a <strong>principal broker</strong> licensed at the firm.<br/><br/>• Licenses of the principal broker and all affiliate brokers must be <strong>clearly displayed</strong> at the office.</td><td id="sK\W" class="">• Any business location other than the principal office requires its own <strong>branch office firm license</strong> (<code>$90</code> fee) and a <strong>principal broker</strong> licensed at that branch address <em>(a principal broker may manage two firms only if both share the exact same physical address)</em>.</td><td id="kgoV" class="">• Requires <strong>two licenses</strong>: a <code><strong>VLS</strong></code><strong> firm license</strong> (<code>$90</code> fee, no exam required) and a <code><strong>VLS</strong></code><strong> Designated Agent license</strong> (<code>$90</code> fee).<br/><br/>• Both licenses run concurrently and expire every <code><strong>2</strong></code><strong> years</strong>.</td></tr><tr id="4298ac6a-aab1-806c-ab38-f46a0d97fd7e" dir="ltr"><td id="eqB\" class=""><strong>Application &amp; Facility Rules</strong></td><td id="l?ey" class="">• Must have <strong>adequate facilities</strong> (space, electricity, plumbing, water) and comply with <strong>local zoning laws/ordinances</strong>.<br/><br/>• Unlicensed office practice carries discipline plus a <code><strong>1</strong></code><strong>-year licensing bar</strong> after conviction.</td><td id="sK\W" class="">• Requires notarized application (<code>$90</code> fee), <strong>local zoning letter</strong>, <strong>proof of </strong><code><strong>E&amp;O</strong></code><strong> insurance</strong>, and <strong>proof of escrow account</strong>.<br/><br/>• Same <code><strong>1</strong></code><strong>-year licensing bar</strong> for unlicensed operation.</td><td id="kgoV" class="">• One Designated Agent may supervise multiple branch offices of the <strong>same</strong> <code>VLS</code> firm within a <code><strong>50</strong></code><strong>-mile radius</strong> of the main office (all offices must be registered with <code>TREC</code>).</td></tr><tr id="4298ac6a-aab1-8014-97af-f3dd78d96e3c" dir="ltr"><td id="eqB\" class=""><strong>Signage &amp; Notifications</strong></td><td id="l?ey" class="">• Must display exterior signage showing the <strong>registered firm name</strong> and signs identifying each licensed broker (signs are not required for affiliate brokers).<br/><br/>• <strong>Address change:</strong> Notify <code>TREC</code> in writing within <code><strong>10</strong></code><strong> days</strong> (no fee).</td><td id="sK\W" class="">• Exterior signage must match principal office rules and include the designation <code><strong>&quot;Branch Office&quot;</strong></code>.<br/><br/>• <strong>Loss of principal broker:</strong> Notify <code>TREC</code> within <code><strong>10</strong></code><strong> days</strong> of death, resignation, termination, or incapacity (or within a reasonable time for extended absence) with a <strong>continuation-of-operations plan</strong>.</td><td id="kgoV" class="">• Must maintain an escrow account (or submit annual proof of an irrevocable letter of credit by <strong>April </strong><code><strong>1</strong></code>) and keep trust records for <code><strong>3</strong></code><strong> years</strong>.</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-80b4-b801-ded88c3f7e18" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Broker Compensation, Commission Structures &amp; Out-of-State Referrals</strong><ul id="4298ac6a-aab1-8011-9bfc-fc5885c4894e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Antitrust &amp; Negotiability:</strong> Under the <strong>Sherman Antitrust Act (</strong><code><strong>1890</strong></code><strong>)</strong>, commission rates are always negotiable between broker and client. Each firm independently sets its own internal commission policies; competing firms may never discuss or fix rates.</li></ul><ul id="4298ac6a-aab1-8063-b856-c148bc9be8d2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Common Fee Structures:</strong><ol type="1" id="4298ac6a-aab1-80d3-8d75-e8e6fd357328" class="numbered-list" start="1" dir="auto"><li><strong>Percentage of Sales Price</strong> (most common—paid out of seller&#x27;s closing proceeds per the listing or buyer representation agreement)</li></ol><ol type="1" id="4298ac6a-aab1-805f-80ef-f0e9d8ad24aa" class="numbered-list" start="2" dir="auto"><li><strong>Flat Fee</strong> (a fixed dollar amount per closed transaction)</li></ol><ol type="1" id="4298ac6a-aab1-805e-bd3d-ebd2543c19f2" class="numbered-list" start="3" dir="auto"><li><strong>Fee-for-Service</strong> (an à la carte menu of individual services)</li></ol></li></ul><ul id="4298ac6a-aab1-80ce-9a8b-c96822b8f766" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Payment &amp; Out-of-State Referral Rules:</strong><ul id="4298ac6a-aab1-8055-81f2-db0488fbdd86" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Through Principal Broker Only:</strong> An affiliate broker may <strong>never</strong> accept direct compensation from a client or third party—all commissions must be paid exclusively through their sponsoring principal broker.</li></ul><ul id="4298ac6a-aab1-8048-932f-dabbdf7543b1" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Out-of-State Brokers (</strong><code><strong>T.C.A. § 62-13-302</strong></code><strong>):</strong> A licensed Tennessee broker may pay a referral fee or commission split to a licensed broker in another state, <strong>provided the non-resident broker conducts no negotiations</strong> in Tennessee.</li></ul></li></ul></li></ul><p id="4298ac6a-aab1-802b-8f29-ede963a6e5c7" class="" dir="auto">
+</p><p id="4298ac6a-aab1-806e-9d6a-ca5fef719455" class="" dir="auto">
+</p></div><div id="4298ac6a-aab1-8038-aa3d-de0026800214" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4298ac6a-aab1-8057-bd4f-f1f15d648c99" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4298ac6a-aab1-80b0-bc09-ec03ae56aec4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>License Types</strong><ul id="4298ac6a-aab1-8098-838e-da7c334d1872" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Affiliate brokers:</strong> They are licensed to engage in the business of real estate <strong>only under the guidance and supervision of their</strong> <strong>sponsoring broker</strong>.</li></ul><ul id="4298ac6a-aab1-8077-9399-ef0241211031" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Brokers:</strong> They can work independently, meaning without sponsorship or supervision of another license holder. A broker&#x27;s license is also required to become a <strong>principal broker</strong> and sponsor a team of affiliate brokers.</li></ul><p id="4298ac6a-aab1-801b-826c-d04fffd745fd" class="" dir="auto">
+</p><ul id="4298ac6a-aab1-8026-9608-e51fc69f4a41" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Timeshare salespersons: </strong>They sell timeshares and either complete the timeshare salesperson exam or have a broker or affiliate broker license.</li></ul><ul id="4298ac6a-aab1-8039-bacc-def4eed63726" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Acquisition agents:</strong> They work for a timeshare program to find folks who are interested in purchasing timeshares, usually by encouraging them to attend sales pitches for the timeshare program. A license is required to work as an acquisition agent.</li></ul><ul id="4298ac6a-aab1-8081-a694-f2887c439316" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Vacation lodging services - designated agent: </strong>They help an owner manage, market, and provide booking and short-term rental services of their property for travelers seeking sleeping accommodations. They are required to have a license.</li></ul><figure id="4298ac6a-aab1-8025-b889-f0d53a1e6cef" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLicenses_Infotable_24014.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLicenses_Infotable_24014.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLicenses_Infotable_24014.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-80b9-b7f1-fc020dffde4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Principal Broker Responsibilities</strong><ul id="4298ac6a-aab1-8076-a474-dbaf7af6dfaa" class="bulleted-list" dir="auto"><li style="list-style-type:circle">It&#x27;s the principal broker&#x27;s duty to properly supervise each affiliate. Principal brokers are liable for the activities of all associated firm members and for supervising and training affiliated licensees.</li></ul><ul id="4298ac6a-aab1-80f0-be05-fc9f629ec050" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The broker’s responsibility includes ensuring that all affiliates are properly licensed and that they maintain errors and omissions insurance coverage at all times.</li></ul><ul id="4298ac6a-aab1-80f0-a88f-fc61a020c42b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Only the broker </strong>may pay licensees affiliated with the broker.</li></ul></li></ul><ul id="4298ac6a-aab1-80ca-acf6-ff51b0bef4c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Vacation Lodging Service Designated Agent Responsibilities</strong><ul id="4298ac6a-aab1-8089-8fdd-fd3ce76bfcec" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The designated agent is either an owner, principal, officer, or upper-level manager of the service.</li></ul><ul id="4298ac6a-aab1-8066-bedf-c585a37ecc40" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Their responsibilities include:</li></ul><ul id="4298ac6a-aab1-80c4-8693-daccd85cec35" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Managing and supervising all the employees at the vacation lodging service</li></ul><ul id="4298ac6a-aab1-8009-abff-e3ef62d7fbb7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Being available to employees during business hours</li></ul></li></ul><ul id="4298ac6a-aab1-80b6-8075-c172a966cbde" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Brokerage Firm Requirements</strong><ul id="4298ac6a-aab1-8067-833e-ca11784c3865" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Brokerage firm locations must:</li></ul><ul id="4298ac6a-aab1-805b-9a72-f7375644fedf" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Have adequate facilities for affiliate brokers – meaning there&#x27;s enough space, electricity, plumbing, water, etc. for affiliate brokers to successfully complete their work</li></ul><ul id="4298ac6a-aab1-805a-ac47-e9b09eb8c1f1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Comply with zoning laws and ordinances</li></ul><ul id="4298ac6a-aab1-80c3-a24a-d23dc7057af2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Display signs for each licensed broker in the firm that make it clear the broker works in real estate (signs do <strong>not</strong> have to be displayed for affiliate brokers)</li></ul><ul id="4298ac6a-aab1-8067-8389-cc9b2f243246" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Notify TREC in writing and within <strong>10 days</strong> of the brokerage firm changing location, should a change of location occur</li></ul><ul id="4298ac6a-aab1-807f-bf02-feca1cfc265c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Have a real estate firm license</li></ul><ul id="4298ac6a-aab1-8033-b1e9-d38a8875d9db" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Have a principal broker licensed at the firm</li></ul><ul id="4298ac6a-aab1-807a-beca-db503d87e657" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Clearly display the licenses of the principal broker and affiliate brokers at the office</li></ul></li></ul><p id="4298ac6a-aab1-801a-a1df-c606fd9a062a" class="" dir="auto">
+</p></div></div><p id="4298ac6a-aab1-80ba-a6f2-e180a6b296ef" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 2 - Real Estate Rules in Tennessee</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8023-8ac7-d51897de472b" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 2 - <strong>Real Estate Rules in Tennessee</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4298ac6a-aab1-808e-a1ae-eafe43101761" class="column-list" data-notion-column-list="" dir="auto"><div id="4298ac6a-aab1-809f-89b7-de405631903b" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4298ac6a-aab1-804d-b20f-fc7479c65656" class="" dir="auto"><strong>Overview of </strong><code><strong>TREC</strong></code><strong> Administrative Rules (</strong><code><strong>Tenn. Comp. R. &amp; Regs. Chapter 1260</strong></code><strong>)</strong></p><ul id="4298ac6a-aab1-80fa-b639-d8997801acc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Under <code>T.C.A. § 62-13-203</code>, the Tennessee Real Estate Commission promulgates administrative rules in <strong>Chapter </strong><code><strong>1260</strong></code> covering seven core regulatory divisions:<ol type="1" id="4298ac6a-aab1-80e2-a9be-d27e20c1dd9f" class="numbered-list" start="1" dir="auto"><li><strong>Licensing (</strong><code><strong>1260-01</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-80f6-9f03-d3932268fc86" class="numbered-list" start="2" dir="auto"><li><strong>Rules of Conduct (</strong><code><strong>1260-02</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-8013-814d-fb3640854eb9" class="numbered-list" start="3" dir="auto"><li><strong>Rental Location Agents (</strong><code><strong>1260-03</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-8022-b1e2-fe1d5f5db93f" class="numbered-list" start="4" dir="auto"><li><strong>Procedures for Hearing Contested Cases (</strong><code><strong>1260-04</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-8056-8fe4-e136ff10cf5c" class="numbered-list" start="5" dir="auto"><li><strong>Educational Requirements (</strong><code><strong>1260-05</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-8067-808c-f15af3df3b83" class="numbered-list" start="6" dir="auto"><li><strong>Time-Share Programs (</strong><code><strong>1260-06</strong></code><strong>)</strong></li></ol><ol type="1" id="4298ac6a-aab1-800a-853a-eac86fe01132" class="numbered-list" start="7" dir="auto"><li><strong>Vacation Lodging Services (</strong><code><strong>1260-07</strong></code><strong>)</strong></li></ol></li></ul><ul id="4298ac6a-aab1-807d-97b2-c3f8745d0d16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Licensing &amp; Eligibility Rules (</strong><code><strong>Tenn. Comp. R. &amp; Regs. Chapter 1260-01</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8056-b89e-e80a2c007e08" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Testing Vendor Compliance:</strong> Applicants for the affiliate broker or broker exam must follow all registration, application, and deadline procedures established by TREC-approved testing vendors.</li></ul><ul id="4298ac6a-aab1-80b5-965b-d632db6c83ad" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Passing the Exam Does Not Guarantee Licensure:</strong> Applicants must also satisfy statutory and regulatory qualifications, including:<ul id="4298ac6a-aab1-80a7-9d1d-c5e4bad40796" class="bulleted-list" dir="auto"><li style="list-style-type:square">Demonstrating <strong>good moral character</strong> and a commitment to acting in the public&#x27;s best interest</li></ul><ul id="4298ac6a-aab1-809c-a250-cdf4e5f627d2" class="bulleted-list" dir="auto"><li style="list-style-type:square">Completing required pre-licensing coursework through a <strong>TREC-approved education provider</strong></li></ul><ul id="4298ac6a-aab1-80b3-a460-c5e5f08e88db" class="bulleted-list" dir="auto"><li style="list-style-type:square">Submitting electronic <strong>fingerprints</strong> for a criminal background check and proof of a <strong>high school diploma or GED</strong></li></ul></li></ul><ul id="4298ac6a-aab1-80e5-8ecb-c3d440e80ac3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Past Criminal Convictions (</strong><code><strong>T.C.A. § 62-13-303</strong></code><strong> &amp; </strong><code><strong>1260-01</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8036-9d36-c46415aa3c99" class="bulleted-list" dir="auto"><li style="list-style-type:square">Applicants convicted of—or who pled guilty or <em>nolo contendere</em> to—any <strong>felony</strong> or any <strong>misdemeanor involving the theft of money, services, or property</strong> are <strong>ineligible to take the licensing exam until </strong><code><strong>2</strong></code><strong> years have elapsed</strong> after the expiration of probation, parole, or conviction, or release from confinement—<strong>whichever date is later</strong>.</li></ul><ul id="4298ac6a-aab1-8030-bf10-db95e1359e11" class="bulleted-list" dir="auto"><li style="list-style-type:square">Such applicants must submit certified <strong>court documents</strong> to TREC and <strong>appear before the Commission</strong> for an eligibility determination before a license can be issued.</li></ul></li></ul><ul id="4298ac6a-aab1-80e4-8676-ceb683f97ce2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Education &amp; Recovery Account Earnings (</strong><code><strong>Educational Uses</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8092-8193-ce9a3291044a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Under TREC&#x27;s rules, earnings from the Real Estate Education and Recovery Account fund educational initiatives—including <strong>training Commission members</strong> to advise licensees, <strong>holding educational seminars</strong>, <strong>evaluating post-license real estate courses</strong>, and <strong>publishing newsletters</strong>.</li></ul><ul id="4298ac6a-aab1-80f0-9515-f57820fa9313" class="bulleted-list" dir="auto"><li style="list-style-type:square">Only <strong>TREC-approved continuing education (</strong><code><strong>CE</strong></code><strong>) courses</strong> (<code>16</code> hours per <code>2</code>year cycle, including the <code>6</code>hour <code>TREC Core</code> course) count toward license renewal.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-803b-b952-f7933ac89e4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Errors &amp; Omissions (</strong><code><strong>E&amp;O</strong></code><strong>) Insurance &amp; License Renewal Penalties (</strong><code><strong>T.C.A. § 62-13-307</strong></code><strong> &amp; </strong><code><strong>1260-01-.21</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8091-89a5-d594e05e9e16" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Active Status Prerequisites:</strong> Brokers, affiliate brokers, and timeshare salespersons may <strong>never</strong> perform licensed real estate activities without both an <strong>active license</strong> and continuous <strong>Errors &amp; Omissions (</strong><code><strong>E&amp;O</strong></code><strong>) insurance</strong> (minimum limits of <code>$100,000</code> per claim / <code>$300,000</code> aggregate). E&amp;O covers accidental errors, negligence, and omissions—<strong>never intentional acts</strong>.</li></ul><ul id="4298ac6a-aab1-80ab-9fc5-e564add459a2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Two-Year License Renewal Cycle (</strong><code><strong>T.C.A. § 62-13-307</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8033-b62d-c3bf4fb97763" class="bulleted-list" dir="auto"><li style="list-style-type:square">Licenses must be renewed <strong>every </strong><code><strong>2</strong></code><strong> years</strong> by completing required continuing education (<code>16</code> hours), maintaining active <code>E&amp;O</code> insurance, and paying the <code><strong>$75</strong></code> renewal fee prior to expiration.</li></ul><ul id="4298ac6a-aab1-80b5-8d5e-ce24d5592796" class="bulleted-list" dir="auto"><li style="list-style-type:square">Note that under Tennessee rules taking effect <strong>January 1, 2026</strong>, supervising principal brokers are no longer grandfathered out of continuing education and must also complete the full <code>16</code> hours (<code>6</code>hour <code>TREC Core</code> + <code>10</code> elective hours) every <code>2</code>year cycle.</li></ul><ul id="4298ac6a-aab1-80c4-b4a2-df1281e8d492" class="bulleted-list" dir="auto"><li style="list-style-type:square">It&#x27;s important to note that TREC may make an exception for licensees who fail to renew their license within 60 days of expiration due to personal or family medical or health needs. However, the licensee will have to provide proof, such as a doctor&#x27;s statement, to the committee.</li></ul><table id="4298ac6a-aab1-80d8-90c3-d0c5193a5df8" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-806f-8fad-c1da55c48963" dir="ltr"><td id="KUtr" class=""><strong>Expiration Window (Tenn. Comp. R. &amp; Regs. 1260-01-.21)</strong></td><td id="mGiY" class=""><strong>Late Renewal / Reinstatement Consequence</strong></td></tr><tr id="4298ac6a-aab1-8057-888b-cdbfc4037996" dir="ltr"><td id="KUtr" class=""><strong>Up to </strong><code><strong>60</strong></code><strong> Days Past Expiration</strong></td><td id="mGiY" class="">Renew by completing all prerequisites (<code>CE</code>, <code>E&amp;O</code>, and <code>$75</code> renewal fee) without the escalating <code>60+</code> day monthly penalty schedule <em>(note: you still cannot practice while expired)</em>.</td></tr><tr id="4298ac6a-aab1-800d-95dc-eca0fa26bca2" dir="ltr"><td id="KUtr" class=""><code><strong>60</strong></code><strong> Days to </strong><code><strong>120</strong></code><strong> Days Past Expiration</strong></td><td id="mGiY" class="">Must satisfy all prerequisites plus pay a penalty fee of <code><strong>$50</strong></code><strong> per </strong><code><strong>30</strong></code><strong>-day period</strong> (or portion thereof) the license is expired.</td></tr><tr id="4298ac6a-aab1-8093-b446-e809e54a8f6c" dir="ltr"><td id="KUtr" class=""><strong>More Than </strong><code><strong>120</strong></code><strong> Days up to </strong><code><strong>1</strong></code><strong> Year Past Expiration</strong></td><td id="mGiY" class="">Must satisfy all prerequisites plus pay a heftier penalty fee of <code><strong>$100</strong></code><strong> per </strong><code><strong>30</strong></code><strong>-day period</strong> (or portion thereof) calculated from the original expiration date.</td></tr><tr id="4298ac6a-aab1-80b4-a5d9-d75af9843438" dir="ltr"><td id="KUtr" class=""><strong>More Than </strong><code><strong>1</strong></code><strong> Year Past Expiration</strong></td><td id="mGiY" class=""><strong>License cannot be reinstated</strong>—the individual must <strong>reapply as a new applicant</strong>, satisfy current education requirements, and <strong>retake and pass all required licensing exams</strong>.</td></tr></tbody></table><figure id="4298ac6a-aab1-802e-9969-f71c83897c73" class="image" data-notion-image="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image.png" dir="ltr"><a href="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image.png"><img style="width:480px" src="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image.png"/></a></figure></li></ul></li></ul><ul id="4298ac6a-aab1-80f4-9beb-cf2132186acc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Overview of </strong><code><strong>TREC</strong></code><strong> Rules of Conduct (</strong><code><strong>Tenn. Comp. R. &amp; Regs. Chapter 1260-02</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8051-8bf7-cb06c643e8a5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Chapter <code>1260-02</code> establishes binding day-to-day operational rules for Tennessee licensees across eight primary areas: <strong>broker supervision and affiliation</strong>, <strong>presenting offers</strong>, <strong>management of escrow/trustee accounts</strong>, <strong>disclosing personal interest</strong>, <strong>advertising</strong>, <strong>gifts and prizes</strong>, <strong>recordkeeping</strong>, and <strong>teams and groups</strong>.</li></ul></li></ul><ul id="4298ac6a-aab1-8028-8965-de923a784560" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Broker Supervision &amp; Firm Affiliation (</strong><code><strong>Rules 1260-02-.01</strong></code><strong> &amp; </strong><code><strong>1260-02-.02</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80c2-81a3-c05b39a30707" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Full-Time Principal Broker Supervision (</strong><code><strong>1260-02-.01</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8017-9415-d839a798e0b4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Affiliate brokers may only engage in real estate activity under the full-time supervision of a principal broker who is <strong>engaged primarily in the real estate business</strong> and <strong>accessible during normal daytime working hours</strong>.</li></ul></li></ul><ul id="4298ac6a-aab1-8036-bc87-c781a64e39de" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Transfer, Release &amp; Change of Affiliation (</strong><code><strong>1260-02-.02</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80fe-8602-ffa3b8caed92" class="bulleted-list" dir="auto"><li style="list-style-type:square">To terminate an affiliation, the licensee or principal broker must submit <code><strong>TREC Form 1</strong></code> <em>(Transfer, Release, and Change of Status Form)</em> or complete the online release submission; the principal broker&#x27;s supervisory responsibility for future acts ends upon <code>TREC</code>&#x27;s receipt of the release.</li></ul><ul id="4298ac6a-aab1-8098-a382-da7f9124e7c6" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code><strong>10</strong></code><strong>Day Rule:</strong> Within <code><strong>10</strong></code><strong> days</strong> after the date of release, the licensee must complete the administrative steps to either affiliate with a new brokerage firm or place their license in <strong>retired</strong> status.</li></ul><ul id="4298ac6a-aab1-80b9-bd54-ca2ca666a6fa" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>No Practice Between Affiliations:</strong> A licensee is strictly prohibited from performing any licensed real estate activity during the gap after release until <code>TREC</code> receives and processes the new affiliation.</li></ul><ul id="4298ac6a-aab1-8072-b001-e055c97840b0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Listings &amp; Representation Agreements Belong to the Firm:</strong> A departing licensee may <strong>not</strong> take or use any listing agreements or buyer representation agreements obtained through the former firm unless the principal broker grants <strong>written permission</strong>.</li></ul></li></ul><ul id="4298ac6a-aab1-807d-b9f1-d5783cdb41de" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Special Release Scenarios &amp; Commission Disputes:</strong><ul id="4298ac6a-aab1-800e-ad26-c9c941c4a8d8" class="bulleted-list" dir="auto"><li style="list-style-type:square">If a principal broker is deceased, physically unable to sign, or refuses to sign a release, the licensee must submit a notarized <code><strong>Affidavit for Release</strong></code> directly to <code>TREC</code>.</li></ul><ul id="4298ac6a-aab1-80f1-b6dc-d0b69d63e82e" class="bulleted-list" dir="auto"><li style="list-style-type:square">If a licensee cannot sign a release or terminate online, the principal broker must submit <code>TREC Form 1</code> to the Commission.</li></ul><ul id="4298ac6a-aab1-80a0-b5e8-eafb50445cd8" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>TREC</code> will <strong>not</strong> intervene in the settlement of debts, loans, draws, or commission disputes between firms, brokers, or affiliates.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8052-b7f4-f04379e7dc04" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Presenting Offers &amp; Client Decision-Making (</strong><code><strong>Rule 1260-02-.08</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8025-8c07-ea8c9d3bdc88" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Offer Submission &amp; Delivery Rules:</strong><ul id="4298ac6a-aab1-8047-8762-ca8c2ab28112" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Promptly tender every written offer</strong> to purchase or sell received on a property until a contract is signed by all parties.</li></ul><ul id="4298ac6a-aab1-8026-ad11-fe33ccc487c9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Include all terms and conditions</strong> of the transaction inside the written contract—never leave material terms off the contract.</li></ul><ul id="4298ac6a-aab1-805e-9f88-c2f102f0c4b0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Provide copies to all parties:</strong> Deliver copies of signed offers and counteroffers promptly to both parties (or their agents); if an offer is rejected, ask the offeree to <strong>note the rejection on the offer</strong> and promptly return a copy to the offeror or offeror&#x27;s agent.</li></ul></li></ul><ul id="4298ac6a-aab1-8015-9467-efce6572f677" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Guidance &amp; Boundaries When Advising Clients on Offers:</strong><ul id="4298ac6a-aab1-805d-a9f6-f3700476a87d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Only the client decides:</strong> A licensee may never choose a response on the client&#x27;s behalf or sign/initial contract documents for the client.</li></ul><ul id="4298ac6a-aab1-8030-a519-cac059c393bd" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Evaluate full terms, not just price:</strong> Help clients weigh closing-date flexibility, contingencies, and buyer financial strength alongside offer price.</li></ul><ul id="4298ac6a-aab1-80f7-aa0d-d0468e89bab5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Present all four client options:</strong> Ensure the client understands they may <strong>accept</strong>, <strong>reject</strong>, <strong>counter</strong>, or <strong>ignore</strong> an offer.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-800d-9c72-e4775cdcf302" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Management of Escrow or Trustee Accounts (</strong><code><strong>Rule 1260-02-.09</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8005-a608-ec04ca1c3b6f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Definitions &amp; Turnover Duty:</strong><ul id="4298ac6a-aab1-8079-83f0-cd6c4c7e2ac5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Trust Money:</strong> Money belonging to others received by a licensee acting as an agent or facilitator in a real estate transaction, or held as a temporary custodian.</li></ul><ul id="4298ac6a-aab1-8025-8d88-f96258718472" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Immediate Turnover:</strong> An affiliate broker must turn over all trust money <strong>immediately upon receipt</strong> to their principal broker.</li></ul><ul id="4298ac6a-aab1-8047-844c-de471c893b9d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Separate Account &amp; No Commingling:</strong> Principal brokers are responsible at all times for trust money accepted by them or their affiliates and must deposit it into a <strong>separate escrow or trustee account</strong>—mixing client funds with personal or operating funds constitutes illegal <strong>commingling</strong>.</li></ul></li></ul><ul id="4298ac6a-aab1-8045-a2d4-df8bf061adc2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Contract Disclosures for Escrow:</strong><ul id="4298ac6a-aab1-80c4-b535-f98035a5e1cc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Whenever a contract authorizes a principal broker to hold trust money, the contract must explicitly specify:<ol type="1" id="4298ac6a-aab1-8004-90ad-c7c510212526" class="numbered-list" start="1" dir="auto"><li>The <strong>terms and conditions for disbursing</strong> the trust money to the proper parties; and</li></ol><ol type="1" id="4298ac6a-aab1-806a-a5f4-d0a577c54fb5" class="numbered-list" start="2" dir="auto"><li>The <strong>name and address</strong> of the person or firm holding the trust money.</li></ol></li></ul></li></ul><ul id="4298ac6a-aab1-807e-8700-e757e2afe382" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Timely Accounting &amp; Disbursement:</strong> Failing within a reasonable time to account for or remit money belonging to others—or failing to disburse trust money properly without unreasonable delay—is a statutory license law violation.</li></ul></li></ul><ul id="4298ac6a-aab1-80d5-888b-f3552dd78c6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Disclosing Personal Interest &amp; Conflicts of Interest (</strong><code><strong>Rule 1260-02-.11</strong></code><strong> &amp; </strong><code><strong>T.C.A. § 62-13-312</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8065-861b-ebc44f278bc7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Self-Identification:</strong> Every licensee must disclose in writing that they hold a real estate license whenever buying, selling, or acquiring an interest in property for themselves (directly or indirectly).</li></ul><ul id="4298ac6a-aab1-80bd-b53d-d1cf7a9e1b82" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Full Scope of Conflicts Requiring Immediate Disclosure:</strong><ul id="4298ac6a-aab1-80f5-bef4-fc218b421dc1" class="bulleted-list" dir="auto"><li style="list-style-type:square">Any <strong>current or desired future ownership interest</strong> in the subject property</li></ul><ul id="4298ac6a-aab1-807c-a86f-e87e38a4f502" class="bulleted-list" dir="auto"><li style="list-style-type:square">Any <strong>relationship to either principal</strong> in the transaction—including <strong>family members, friends, or affiliated organizations/business entities</strong></li></ul><ul id="4298ac6a-aab1-80dc-9a5e-fd4a67a6f8dc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Receipt of any <strong>referral fees, rebates, or undisclosed compensation</strong> (<code>T.C.A. § 62-13-312(b)(17)</code> &amp; <code>RESPA</code>)</li></ul><ul id="4298ac6a-aab1-8086-89b0-c3a4dd345a52" class="bulleted-list" dir="auto"><li style="list-style-type:square">Any other <strong>material fact</strong> that could impair the licensee&#x27;s ability to fulfill statutory or fiduciary duties to the parties</li></ul></li></ul><ul id="4298ac6a-aab1-807e-8660-f592be3a7884" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Penalty:</strong> Disclose conflicts of interest to both clients and customers <strong>as soon as you become aware of them</strong>; failing to disclose personal interest can result in <strong>license suspension or revocation</strong>.</li></ul></li></ul><ul id="4298ac6a-aab1-8051-bc59-fd8985d12c12" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>There&#x27;s a Form for That</strong><ul id="4298ac6a-aab1-80d7-a515-ff8a6cecdfde" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A licensee that needs to disclose a personal interest should do so in writing. This ensures that a record exists that <strong>all parties</strong> have been made aware of the personal interest disclosure. To make things even easier, the Tennessee REALTORS® association have a form for just this purpose.</li></ul><figure id="4298ac6a-aab1-8019-9f90-d57dbda1f2cd" class="image" data-notion-image="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%201.png" dir="ltr"><a href="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%201.png"><img style="width:528px" src="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%201.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-805b-bfde-e55cba1fc408" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Advertising Rules (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.12</strong></code><strong> &amp; </strong><code><strong>T.C.A. § 62-13-310(b)</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80ac-b617-f961af788cc5" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What Counts as Advertising:</strong> Encompasses all public communications—regardless of medium—that promote either a licensee or the sale/lease of real estate, including print ads, yard signs, flyers, letterheads, recordings, radio, TV, text messages, email signatures, websites, social media posts, and streaming audio/video.<ul id="4298ac6a-aab1-802e-9a2c-c14843a9c9f1" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Statutory Exclusions:</strong> Promotional merchandise advertising only the licensee (hats, pens, notepads, t-shirts, name tags, business cards, and charitable/community event sponsorships) is excluded from the definition of advertising.</li></ul></li></ul><ul id="4298ac6a-aab1-808c-853b-d63c5d5b4a97" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Supervision, Written Permission &amp; Mandatory Identification:</strong><ul id="4298ac6a-aab1-80df-aa2b-d113558aa516" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Principal Broker Oversight:</strong> All advertising must be conducted under the principal broker&#x27;s direct supervision.</li></ul><ul id="4298ac6a-aab1-80f7-98a7-e5cc4508b13b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Written Consent:</strong> You must have written authorization from the property owner (or owner&#x27;s agent) before placing a sign, and written authorization from the listing agent or listing broker before advertising another licensee&#x27;s listing.</li></ul><ul id="4298ac6a-aab1-80ef-8f43-cd92af98c078" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Firm Name &amp; Phone Number (</strong><code><strong>Prominence Rule</strong></code><strong>):</strong> Every ad must display the <strong>firm&#x27;s registered name (or registered </strong><code><strong>DBA</strong></code><strong>)</strong> and <strong>firm&#x27;s registered telephone number</strong>, and the <strong>firm name must be the most prominent name</strong> in letters <strong>equal to or larger than</strong> the individual licensee&#x27;s or team&#x27;s name.</li></ul><ul id="4298ac6a-aab1-807c-8bf5-d5caf6641bc9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Licensee Name:</strong> Any reference to an individual licensee must use the <strong>exact name appearing on their license</strong> (no unregistered nicknames).</li></ul><ul id="4298ac6a-aab1-80dd-b5d4-dba263717a3f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Exterior Office Signage:</strong> Every licensed brokerage office must conspicuously display an exterior sign bearing the firm name registered with <code>TREC</code>.</li></ul></li></ul><ul id="4298ac6a-aab1-80b2-9d69-c96dbe4800c2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Prohibited Advertising Practices:</strong><ul id="4298ac6a-aab1-80e1-95df-c67ada08c97f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Using only a franchise name without the registered firm name.</li></ul><ul id="4298ac6a-aab1-80aa-aff6-f61eab5ef9de" class="bulleted-list" dir="auto"><li style="list-style-type:square">Implying a team or individual is an independent brokerage by using terms such as <code>&quot;Realty&quot;</code>, <code>&quot;Real Estate&quot;</code>, <code>&quot;Real Estate Brokerage&quot;</code>, <code>&quot;Company&quot;</code>, <code>&quot;Corporation&quot;</code>, <code>&quot;LLC&quot;</code>, <code>&quot;Inc.&quot;</code>, or <code>&quot;Associates&quot;</code>.</li></ul><ul id="4298ac6a-aab1-804d-a434-d9d6aad84f3f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Blind/undisclosed ads that conceal your licensed status when buying, selling, renting, or exchanging property.</li></ul><ul id="4298ac6a-aab1-80b2-8970-e7fa8fc61b6f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Linking to—or allowing links from—an unlicensed entity&#x27;s website engaged in activities requiring a real estate license.</li></ul><ul id="4298ac6a-aab1-8031-a735-e38bcfd39f5f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Unsubstantiated selling claims, false promises, or intentional misrepresentations (punishable by reprimand, suspension, or revocation).</li></ul></li></ul><ul id="4298ac6a-aab1-802f-a9cc-c4e865ade0a8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Internet &amp; Social Media Advertising Rules (</strong><code><strong>Rules 1260-02-.12(5)</strong></code><strong> &amp; </strong><code><strong>(6)</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8022-94be-d09792ced288" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Websites:</strong> Must conspicuously show the registered firm name and telephone number on <strong>every page</strong>, include a disclaimer whenever displaying listings from an outside database stating that some or all listings may not belong to the brokerage, and keep <strong>&quot;first-generation&quot; (licensee-placed) ads</strong> current and accurate (licensees are not liable for third-party syndicated/aggregated ads outside their control).</li></ul><ul id="4298ac6a-aab1-80cc-9ef7-eca70f5707dc" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Social Media (</strong><code><strong>&quot;One-Click&quot; Rule</strong></code><strong>):</strong> The registered firm name and phone number must be <strong>no more than one click away</strong> from the viewable page (and on platforms like X/Twitter, prominently displayed on the profile page and accessible via a clickable, linked image).</li></ul><ul id="4298ac6a-aab1-80e9-b6bd-fadd972cdbee" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Social Media Security Precautions:</strong> Never post photos of clients&#x27; high-value belongings, avoid words like <code>&quot;secluded&quot;</code> or <code>&quot;private&quot;</code> that attract burglars, limit personal details online, and decline unknown friend requests.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-800f-b5ab-ce6cfbbe92f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gifts &amp; Prizes, Recordkeeping &amp; Teams/Groups (</strong><code><strong>Chapter 1260-02</strong></code><strong>)</strong><ul id="4298ac6a-aab1-807a-8114-c47698c0db75" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Gifts &amp; Prizes as Incentives (</strong><code><strong>Rule 1260-02-.12(7)</strong></code><strong>):</strong> Permitted only when offered:<ol type="1" id="4298ac6a-aab1-800b-aadb-d84eda38f1d1" class="numbered-list" start="1" dir="auto"><li>With the <strong>affiliated firm&#x27;s approval</strong> and under its sponsorship;</li></ol><ol type="1" id="4298ac6a-aab1-806e-bf34-c644bbe8cf93" class="numbered-list" start="2" dir="auto"><li><strong>In writing and signed</strong> by the licensee; and</li></ol><ol type="1" id="4298ac6a-aab1-802d-ab6d-e448c42194e1" class="numbered-list" start="3" dir="auto"><li>Clearly disclosing on the face of the offer: accurate details of the item, <strong>fair market value</strong>, <strong>time and place of delivery</strong>, and all conditions/requirements the consumer must satisfy.</li></ol></li></ul><ul id="4298ac6a-aab1-80df-8cb4-d057d9698fc1" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Recordkeeping Recap (</strong><code><strong>3</strong></code><strong>Year &amp; </strong><code><strong>24</strong></code><strong>Hour Rules):</strong> Transaction and escrow records must be maintained by the principal broker (with due diligence by affiliates) for <code><strong>3</strong></code><strong> years</strong>, stored securely/readably if electronic, and produced to <code>TREC</code> within <code><strong>24</strong></code><strong> hours</strong> of a request.</li></ul><ul id="4298ac6a-aab1-803b-9d60-f022505ce1b2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Teams &amp; Groups Within a Brokerage:</strong><ul id="4298ac6a-aab1-801a-8df9-d4ffb040c674" class="bulleted-list" dir="auto"><li style="list-style-type:square">All members of a team or group must be <strong>affiliated with the exact same brokerage firm</strong>.</li></ul><ul id="4298ac6a-aab1-80a3-9119-f112dfba8e15" class="bulleted-list" dir="auto"><li style="list-style-type:square">Teams and groups <strong>cannot</strong>: (1) operate out of an office outside the firm&#x27;s registered office location, (2) represent themselves as an entity separate from the brokerage, (3) appoint members as <strong>designated agents</strong> (only the principal broker may designate), or (4) assume delegated principal broker supervisory duties.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-80f5-9251-c20d17f38306" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Rental Location Agents (</strong><code><strong>Rental Location Agent Act of 1978</strong></code><strong> — </strong><code><strong>T.C.A. Title 62, Chapter 25</strong></code><strong> &amp; </strong><code><strong>Rule 1260-03</strong></code><strong>)</strong><ul id="4298ac6a-aab1-809a-8874-fd49a82c27ea" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Definition &amp; Licensing:</strong> Anyone employed in locating or furnishing availability information on residential rentals in exchange for a fee/consideration from a prospective tenant must obtain a <strong>special Rental Location Agency/Agent license</strong> for every individual and office location (requiring a background check and possible appearance before <code>TREC</code>).</li></ul><ul id="4298ac6a-aab1-80f4-8ccc-c100d6138074" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Client Contract &amp; Refund Disclosures:</strong> Must execute a written contract disclosing the services provided, the customer&#x27;s <strong>refund rights</strong>, and blank fields for: <strong>maximum monthly rent</strong>, <strong>number of bedrooms</strong>, <strong>number of children</strong>, <strong>pets</strong>, and <strong>general location</strong>.</li></ul><ul id="4298ac6a-aab1-80cc-8aa4-c3becfc234f8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Daily Verification &amp; Required Listing Disclosures:</strong> Agencies must <strong>verify rental availability every day</strong> and promptly cancel ads once unavailable. Every advertised rental must disclose:<ul id="4298ac6a-aab1-803d-a126-ca81fe520f04" class="bulleted-list" dir="auto"><li style="list-style-type:square">Date of availability and property location</li></ul><ul id="4298ac6a-aab1-8044-80f4-d6329f3e7141" class="bulleted-list" dir="auto"><li style="list-style-type:square">Monthly rent and all required deposits (security, damage, etc.)</li></ul><ul id="4298ac6a-aab1-8071-9b88-cc4056c4b2c6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Number of bedrooms and property type (single-family, duplex, etc.)</li></ul><ul id="4298ac6a-aab1-8000-ae91-db3973676f3f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Lease requirements, restrictions, tenant-paid utilities, and <strong>landlord&#x27;s phone number</strong></li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-80f0-88d7-f4dcf38b9078" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Contested Case Hearings, Unlicensed Activity &amp; Education Standards (</strong><code><strong>Chapters 1260-04</strong></code><strong> &amp; </strong><code><strong>1260-05</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8080-aa43-f5a74e8a7c21" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Disciplinary Hearings (</strong><code><strong>10</strong></code><strong>Day Response Window):</strong> Before imposing a reprimand, suspension, or revocation, <code>TREC</code> must serve formal notice; the licensee has <code><strong>10</strong></code><strong> days</strong> to file a written answer/objection (challenging jurisdiction, notice sufficiency/service, failure to join an indispensable party, or admitting/denying allegations and raising defenses).</li></ul><ul id="4298ac6a-aab1-80d7-a967-e0eead3a911c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Unlicensed Practice Penalties (</strong><code><strong>T.C.A. § 62-13-110</strong></code><strong>):</strong> Anyone acting as a broker, affiliate broker, timeshare salesperson, or acquisition agent without a license and accepting compensation faces a civil penalty of <code><strong>1</strong></code><strong> to </strong><code><strong>3</strong></code><strong> times</strong> the compensation received (<code>1x</code> to <code>3x</code>), plus a court injunction.</li></ul><ul id="4298ac6a-aab1-8040-b39a-eb533443b70c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Approved Education Courses, Instructors &amp; Brokerage Restrictions (</strong><code><strong>Chapter 1260-05</strong></code><strong>):</strong><ul id="4298ac6a-aab1-804c-b9a4-eb1f437aec2a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Course Standards:</strong> Relevant, advanced subject matter; adequate classroom space/seating/equipment; <strong>minimum </strong><code><strong>2</strong></code><strong> hours</strong> of instructional time; verifiable attendance/grading standards; and coverage of <code>TREC</code>mandated topics.</li></ul><ul id="4298ac6a-aab1-804f-968c-f869b50b720d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Instructor Qualifications:</strong> Must complete a <code>TREC</code>approved instructor training course, hold a high school diploma/GED, have <strong>no complaints filed against them</strong>, and satisfy subject-specific credentials:<ul id="4298ac6a-aab1-80b3-a48e-e5d7eaf981e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Principles of real estate:</em> Broker&#x27;s license + <code><strong>5</strong></code><strong> years</strong> of experience</li></ul><ul id="4298ac6a-aab1-80e0-8348-cefc8fddf9e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Real estate law:</em> <strong>Law degree</strong></li></ul><ul id="4298ac6a-aab1-809a-ae02-f7cbf4578684" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>College/university credit courses:</em> <strong>Master&#x27;s degree + </strong><code><strong>3</strong></code><strong> years</strong> of experience</li></ul><ul id="4298ac6a-aab1-808b-b35a-d8a7c322b245" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Other degree fields:</em> Degree in that field + <code><strong>5</strong></code><strong> years</strong> of experience</li></ul></li></ul><ul id="4298ac6a-aab1-807e-8a08-d9717ab41676" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Brokerage Separation Rules:</strong> Credit-bearing licensing/CE courses <strong>cannot</strong> be held in a location used as a brokerage office, advertised alongside a specific broker/firm, or used to recruit/induce brokerage affiliation.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8055-ba96-e58a54a8fe5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Timeshare Programs &amp; Consumer Protections (</strong><code><strong>Tennessee Time-Share Act of 1981</strong></code><strong> — </strong><code><strong>T.C.A. Title 66, Chapter 32</strong></code><strong> &amp; </strong><code><strong>Chapter 1260-06</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8085-b0e4-cfd0297fb567" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Statutory Definitions:</strong><ul id="4298ac6a-aab1-80f0-98e7-e2f469bf7f38" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Timeshare Estate:</strong> Real property ownership or leasehold estate (fee, tenancy in common, time-span/interval ownership, or timeshare lease).</li></ul><ul id="4298ac6a-aab1-8013-84f1-db1ddd57103c" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Timeshare Use:</strong> Contractual right of exclusive occupancy without a real property estate (vacation license, prepaid hotel reservation, club membership, vacation bond).</li></ul><ul id="4298ac6a-aab1-80b6-b9b4-f65bbb551e67" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Timeshare Interval / Project / Program:</strong> Either a timeshare estate or timeshare use (<code>interval</code>) circulating occupancy among purchasers on a fixed or floating periodic schedule annually for <strong>more than </strong><code><strong>1</strong></code><strong> year</strong> (<code>program</code>) at a designated property (<code>project</code>).</li></ul></li></ul><ul id="4298ac6a-aab1-803a-814e-e1a91fbfb545" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Licensing, Telemarketing &amp; Promotional Rules:</strong><ul id="4298ac6a-aab1-80df-ae14-ea1211672e85" class="bulleted-list" dir="auto"><li style="list-style-type:square">Selling timeshares requires either an active <strong>affiliate broker/broker license</strong> or a <strong>Timeshare Salesperson license</strong> (<code>30</code> hours of pre-license classroom training + exam). Unlicensed telemarketers may only generate leads and set appointments.</li></ul><ul id="4298ac6a-aab1-8000-a2f6-deed770cf750" class="bulleted-list" dir="auto"><li style="list-style-type:square">Promotional gift/prize rules prohibit telling prospects they have won or been <code>&quot;specially selected&quot;</code> for a prize if untrue or ineligible.</li></ul></li></ul><ul id="4298ac6a-aab1-8049-a4a1-f82636825ce0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Non-Waivable Right of Rescission &amp; </strong><code><strong>4</strong></code><strong>Year Statute of Limitations (</strong><code><strong>T.C.A. §§ 66-32-114</strong></code><strong> &amp; </strong><code><strong>66-32-119</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8029-b742-dcd35f8159c9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Rescission Deadlines (</strong><code><strong>Midnight</strong></code><strong> Cutoff):</strong> A timeshare buyer may cancel a purchase contract without penalty by sending written notice (hand-delivered, postmarked mail, or time-stamped email) by <strong>midnight</strong> of:<ul id="4298ac6a-aab1-80fb-87cd-fa2118ec2eb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The <code><strong>10</strong></code><strong>th calendar day</strong> after signing if the buyer made an <strong>on-site inspection</strong> prior to signing; or</li></ul><ul id="4298ac6a-aab1-8045-9646-d61dd001d53b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The <code><strong>15</strong></code><strong>th calendar day</strong> after signing if the buyer <strong>did not</strong> make an on-site inspection prior to signing.</li></ul></li></ul><ul id="4298ac6a-aab1-807d-9dd7-c4f4c3214ec2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Refund Deadline:</strong> Developers must refund all payments in full without penalty within <code><strong>30</strong></code><strong> days</strong> after receiving the cancellation notice (and rescission rights cannot be waived).</li></ul><ul id="4298ac6a-aab1-80d6-a4c0-f8065bb6479a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Statute of Limitations:</strong> Lawsuits for timeshare violations must be filed within <code><strong>4</strong></code><strong> years</strong> after the date of purchase.</li></ul></li></ul><figure id="4298ac6a-aab1-80a2-983f-caf77d0a4cae" class="image" data-notion-image="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%202.png" dir="ltr"><a href="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%202.png"><img style="width:528px" src="Chapter%202%20-%20Real%20Estate%20Rules%20in%20Tennessee/image%202.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8000-8838-c6157d9ce25b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Vacation Lodging Services (</strong><code><strong>VLS</strong></code><strong>) — Statutory Definition &amp; Authority (</strong><code><strong>T.C.A. § 62-13-104(b)</strong></code><strong> &amp; </strong><code><strong>Tenn. Comp. R. &amp; Regs. Chapter 1260-07</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8013-8ee6-d65bf611c998" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Statutory Definition (</strong><code><strong>14</strong></code><strong>Day Threshold):</strong> A <strong>vacation lodging service (</strong><code><strong>VLS</strong></code><strong>)</strong> is any person or entity engaged in managing, marketing, booking, and renting residential units owned by others as sleeping accommodations furnished for pay to transients or travelers staying <strong>no more than </strong><code><strong>14</strong></code><strong> days</strong> (<code>14</code> days or less).</li></ul><ul id="4298ac6a-aab1-8031-822e-d284bf33a5b8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Dual Licensing Structure (No Exam Required for Firm License):</strong><ul id="4298ac6a-aab1-8003-929b-c4ca666cedfe" class="bulleted-list" dir="auto"><li style="list-style-type:square">A vacation lodging service firm must hold a <strong>Vacation Lodging Service Firm License</strong> (no examination is required for the firm license) and have a licensed <strong>Designated Agent</strong> in charge.</li></ul><ul id="4298ac6a-aab1-8041-8753-c8a2a6365c08" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Multi-Office Radius Rule:</strong> One Designated Agent may supervise multiple offices of the <strong>same</strong> VLS firm within a <code><strong>50</strong></code><strong>mile radius</strong> of the firm&#x27;s principal office, but <strong>may not</strong> serve as the designated agent for multiple separate firms.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8064-87df-d9fd80c21c44" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Designated Agent Qualifications &amp; Responsibilities (</strong><code><strong>Rules 1260-07-.02</strong></code><strong> &amp; </strong><code><strong>1260-07-.03</strong></code><strong>)</strong><table id="4298ac6a-aab1-8085-ba11-f29b9c3e40ed" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-8026-9416-dd9729fc821c" dir="ltr"><td id="eGwH" class=""><strong>Category</strong></td><td id="Zedx" class=""><strong>Statutory &amp; Regulatory Requirements (T.C.A. § 62-13-104(b) &amp; Chapter 1260-07)</strong></td></tr><tr id="4298ac6a-aab1-802c-9f9c-f2f01fece946" dir="ltr"><td id="eGwH" class=""><strong>Who Serves as Designated Agent</strong></td><td id="Zedx" class="">An <strong>owner, principal, officer, or upper-level manager</strong> of a vacation lodging service firm.</td></tr><tr id="4298ac6a-aab1-8054-8dd9-f8c7fb1f0314" dir="ltr"><td id="eGwH" class=""><strong>Qualifications (</strong><code><strong>Rule 1260-07-.02</strong></code><strong>)</strong></td><td id="Zedx" class="">• Hold a <strong>high school diploma or </strong><code><strong>GED</strong></code>.<br/><br/>• Complete <code><strong>8</strong></code><strong> hours of pre-licensing education</strong> (<code>VLS</code> course).<br/><br/>• <strong>Clean Criminal Record (</strong><code><strong>2</strong></code><strong>-Year Waiting Period):</strong> Must not have been found guilty of—or pled guilty/<em>nolo contendere</em> to—any <strong>felony</strong> or any <strong>misdemeanor involving the theft of money, services, or property</strong>; if convicted, at least <code><strong>2</strong></code><strong> years</strong> must have elapsed after the expiration of probation, parole, or conviction, or release from jail/prison (<strong>whichever date is later</strong>) before applying. <em>(Applicants denied after appearing before TREC must wait </em><em><code>6</code></em><em> months before reapplying.)</em></td></tr><tr id="4298ac6a-aab1-8018-bb7a-fd206e8fcec6" dir="ltr"><td id="eGwH" class=""><strong>Core Responsibilities (</strong><code><strong>Rule 1260-07-.03</strong></code><strong>)</strong></td><td id="Zedx" class="">• <strong>Supervise all employees</strong> of the vacation lodging service firm.<br/><br/>• Remain <strong>reasonably available during regular business hours</strong> to manage and supervise each VLS office.<br/><br/>• <strong>Maintain the VLS escrow account</strong> (or approved irrevocable letter of credit, with annual proof submitted by <strong>April </strong><code><strong>1</strong></code>) and retain accurate trust records—depositor, date of deposit, and payee—for at least <code><strong>3</strong></code><strong> years</strong>.</td></tr><tr id="4298ac6a-aab1-809d-80d3-e83ecb502732" dir="ltr"><td id="eGwH" class=""><strong>Renewal &amp; Penalties (</strong><code><strong>Rules 1260-07-.04</strong></code><strong> &amp; </strong><code><strong>1260-07-.06</strong></code><strong>)</strong></td><td id="Zedx" class="">• <strong>Continuing Education:</strong> Designated agents complete <code><strong>8</strong></code><strong> hours of continuing education</strong> per <code>2</code>-year renewal cycle.<br/><br/>• <strong>Disciplinary Fines:</strong> TREC may assess civil penalties of <code><strong>$50</strong></code><strong> to </strong><code><strong>$1,000</strong></code><strong> per violation</strong> (with each day of a continued violation counting as a separate violation), plus license suspension or revocation.</td></tr></tbody></table></li></ul></div><div id="4298ac6a-aab1-8000-afb3-e35e8e007677" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4298ac6a-aab1-80bc-a92e-fb3ccb87fc5c" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4298ac6a-aab1-80db-8522-f1b405bf3b79" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Rules of TREC</strong><ul id="4298ac6a-aab1-8071-b088-f28161e8a8b2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The rules we discussed in this chapter can be found in <strong>Chapter 1260 of the Tennessee Real Estate Commission License Law Manual</strong>.</li></ul><ul id="4298ac6a-aab1-8020-ab73-e84a25c651a6" class="bulleted-list" dir="auto"><li style="list-style-type:circle">TREC&#x27;s rules apply to the following areas: licensing, conduct, rental location agents, hearings, educational requirements, timeshare programs, and vacation lodging services. See below for a convenient summary!</li></ul><figure id="4298ac6a-aab1-80ad-ab34-fcf8610207fe" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_RulesofTRECSummary_Table_24009.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_RulesofTRECSummary_Table_24009.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_RulesofTRECSummary_Table_24009.png"/></a></figure><p id="4298ac6a-aab1-80c0-b60e-d7da9595a2a2" class="" dir="auto">
+</p></li></ul></div></div><p id="4298ac6a-aab1-801b-9553-e6d6c8e6b554" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

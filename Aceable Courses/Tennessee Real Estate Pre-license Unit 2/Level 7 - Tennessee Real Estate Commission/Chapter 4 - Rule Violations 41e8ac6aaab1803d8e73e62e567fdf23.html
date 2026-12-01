@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 4 - Rule Violations</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-803d-8e73-e62e567fdf23" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 4 - <strong>Rule Violations</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="4298ac6a-aab1-807a-8388-fff7ff818c4d" class="column-list" data-notion-column-list="" dir="auto"><div id="4298ac6a-aab1-8047-a070-c93f4fd38b82" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="4298ac6a-aab1-8086-b332-cb428661a74b" class="" dir="auto"><strong>The </strong><code><strong>TREC</strong></code><strong> Complaint, Investigation &amp; Hearing Process (</strong><code><strong>T.C.A. §§ 62-13-312</strong></code><strong> &amp; </strong><code><strong>62-13-313</strong></code><strong>)</strong></p><ul id="4298ac6a-aab1-808a-9876-c01cceb8c534" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The Tennessee Real Estate Commission (<code>TREC</code>) follows a structured quasi-judicial procedure when investigating potential violations of the Broker License Act or administrative rules:<table id="4298ac6a-aab1-80a9-920c-ffab2b26bb49" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-80de-a1c1-c59b8e4b1b06" dir="ltr"><td id="F=ve" class=""><strong>Stage</strong></td><td id="CCK|" class=""><strong>Statutory &amp; Procedural Rule (T.C.A. § 62-13-313 &amp; Chapter 1260-04)</strong></td><td id="XAk&lt;" class=""><strong>Key Timelines &amp; Voting Thresholds</strong></td></tr><tr id="4298ac6a-aab1-80d7-8d27-f4783ee8278b" dir="ltr"><td id="F=ve" class=""><strong>1. Complaint Initiation</strong></td><td id="CCK|" class="">• <strong>Written Complaints:</strong> TREC must investigate any written complaint received from a client, customer, member of the public, or fellow licensee.<br/><br/>• <strong>Self-Initiated (</strong><code><strong>Sua Sponte</strong></code><strong>) Investigations:</strong> TREC also has statutory authority to launch an investigation on its own initiative without receiving an outside complaint.</td><td id="XAk&lt;" class="">• <strong>Filing Window:</strong> Complaints must be filed within <code><strong>2</strong></code><strong> years</strong> from the date the alleged violation occurred or the date the complainant became aware of the violation.</td></tr><tr id="4298ac6a-aab1-8064-a12c-cd49bb6f9c1f" dir="ltr"><td id="F=ve" class=""><strong>2. Notification &amp; Respondent Answer</strong></td><td id="CCK|" class="">• TREC notifies the accused licensee or applicant (<code>respondent</code>) in writing and provides a copy of the complaint.</td><td id="XAk&lt;" class="">• <code><strong>10</strong></code><strong>-Day Response Window:</strong> The respondent has <code><strong>10</strong></code><strong> days</strong> from notification to file a written response/answer with TREC.</td></tr><tr id="4298ac6a-aab1-8009-a6e6-c34c7f6d5fc1" dir="ltr"><td id="F=ve" class=""><strong>3. Probable Cause &amp; Consent Order Option</strong></td><td id="CCK|" class="">• If TREC finds sufficient evidence of a violation, it schedules a formal contested-case hearing and notifies the respondent of the hearing&#x27;s time and location (TREC cannot impose discipline prior to a hearing opportunity).<br/><br/>• <strong>Informal Settlement:</strong> Before going to a formal hearing, TREC offers the respondent the option to resolve the matter informally via a <strong>Consent Order</strong>.</td><td id="XAk&lt;" class="">• If the respondent declines or fails to sign the Consent Order, the case proceeds to a formal administrative hearing.</td></tr><tr id="4298ac6a-aab1-805e-ae15-d698216e414d" dir="ltr"><td id="F=ve" class=""><strong>4. Formal Hearing &amp; Voting Rules</strong></td><td id="CCK|" class="">• Conducted under the Tennessee Uniform Administrative Procedures Act (<code>UAPA</code>): evidence and testimony are presented before the Commission to determine whether a statute or <code>TREC</code> rule was violated.</td><td id="XAk&lt;" class="">• <strong>Disciplining / Suspending / Revoking:</strong> Requires a <strong>majority vote of TREC members (</strong><code><strong>5</strong></code><strong> or more</strong> of the <code>9</code> commissioners).<br/><br/>• <strong>Reinstating a Revoked License:</strong> Requires an affirmative vote of <code><strong>6</strong></code><strong> or more</strong> TREC members.</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-80d0-9f6b-f0e67942dd31" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Disciplinary Sanctions &amp; Civil Penalties (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong> &amp; </strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.32</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8042-a0a7-eb7fee8c5e17" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Administrative License Sanctions (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong>):</strong> Upon finding a violation, TREC may impose any of the following sanctions:<ol type="1" id="4298ac6a-aab1-809c-ad89-c95652885995" class="numbered-list" start="1" dir="auto"><li><strong>Reprimand</strong> or require additional <strong>continuing education</strong> / attendance at a TREC meeting</li></ol><ol type="1" id="4298ac6a-aab1-80ed-91dc-f4a15440ce79" class="numbered-list" start="2" dir="auto"><li><strong>Downgrade</strong> a broker&#x27;s license to an affiliate broker&#x27;s license</li></ol><ol type="1" id="4298ac6a-aab1-805d-a71b-c8681431b284" class="numbered-list" start="3" dir="auto"><li><strong>Refuse (</strong><code><strong>deny</strong></code><strong>)</strong> licensure to an applicant</li></ol><ol type="1" id="4298ac6a-aab1-8061-971c-ce6dc839da85" class="numbered-list" start="4" dir="auto"><li><strong>Suspend</strong> a licensee&#x27;s license for a specified period</li></ol><ol type="1" id="4298ac6a-aab1-802c-914c-f660faa443e4" class="numbered-list" start="5" dir="auto"><li><strong>Revoke</strong> a licensee&#x27;s license (cannot be reissued unless <code><strong>6</strong></code><strong> or more</strong> TREC members vote in favor)</li></ol></li></ul><ul id="4298ac6a-aab1-8070-8ffa-e0f989dd03b4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Civil Monetary Penalties (</strong><code><strong>Rule 1260-02-.32</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80bf-bad5-cdc805c2c8ae" class="bulleted-list" dir="auto"><li style="list-style-type:square">In addition to—or in lieu of—license suspension or revocation, TREC may assess civil penalties ranging from <code><strong>$50</strong></code><strong> to </strong><code><strong>$1,000</strong></code><strong> per separate violation</strong>.</li></ul><ul id="4298ac6a-aab1-800c-aabd-f1bdef585332" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Continuing Violations:</strong> <strong>Each day</strong> a violation continues may be counted and fined as a <strong>separate violation</strong>.</li></ul><ul id="4298ac6a-aab1-807e-9b1c-ecd2373b8e1b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Penalty-Sizing Factors (</strong><code><strong>Rule 1260-02-.32(4)</strong></code><strong>):</strong> When setting the fine amount, TREC evaluates: (a) whether the penalty acts as a substantial economic deterrent, (b) circumstances leading to the violation, (c) severity and risk of public harm, (d) economic benefit gained by the violator, and (e) the public interest.</li></ul></li></ul><figure id="4298ac6a-aab1-80fb-a730-cb5f96a076e1" class="image" data-notion-image="Chapter%204%20-%20Rule%20Violations/image.png" dir="ltr"><a href="Chapter%204%20-%20Rule%20Violations/image.png"><img style="width:432px" src="Chapter%204%20-%20Rule%20Violations/image.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-808e-9d68-e0f0cf9b4f12" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Common Tennessee License Law Violations &amp; Ethical Decision Checks (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8057-ae4c-d22430a2587a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Two Practical Decision Filters in Gray Areas:</strong><ol type="1" id="4298ac6a-aab1-808d-97dd-ded1a7c9b686" class="numbered-list" start="1" dir="auto"><li>Apply the <strong>Golden Rule test</strong>: <em>&quot;Would I want to be treated the way I am treating my client?&quot;</em></li></ol><ol type="1" id="4298ac6a-aab1-80ea-9597-ea6ed5efb1f4" class="numbered-list" start="2" dir="auto"><li><strong>Consult your principal broker</strong> immediately for coaching and supervision before taking action.</li></ol></li></ul><ul id="4298ac6a-aab1-80c9-b9f3-e43dad6fa956" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Statutory Prohibitions Under </strong><code><strong>T.C.A. § 62-13-312(b)</strong></code><strong>:</strong> Licensees face disciplinary action (reprimand, civil penalties, suspension, downgrade, or revocation) for:<ul id="4298ac6a-aab1-80e1-b9b4-e00cd125fbce" class="bulleted-list" dir="auto"><li style="list-style-type:square">Demonstrating <strong>incompetency</strong> or acting in an untrustworthy/dishonest manner (<code>T.C.A. § 62-13-312(b)(20)</code>)</li></ul><ul id="4298ac6a-aab1-80d9-87f5-dbb5c283a996" class="bulleted-list" dir="auto"><li style="list-style-type:square">Making <strong>substantial and willful misrepresentations</strong> or false promises (<code>T.C.A. § 62-13-312(b)(1)–(3)</code>)</li></ul><ul id="4298ac6a-aab1-808c-b732-d3682ad6cb25" class="bulleted-list" dir="auto"><li style="list-style-type:square">Failing to make required <strong>agency, personal-interest, or material-fact disclosures</strong></li></ul><ul id="4298ac6a-aab1-8085-80e6-dd4b0f5c59cf" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Inducing a party to break an existing contract</strong> (interfering with another brokerage&#x27;s active listing or buyer agency agreement) (<code>T.C.A. § 62-13-312(b)(10)</code>)</li></ul><ul id="4298ac6a-aab1-8012-8b40-ca7294008ad1" class="bulleted-list" dir="auto"><li style="list-style-type:square">Offering or advertising a property for sale or lease <strong>without the owner&#x27;s consent</strong></li></ul><ul id="4298ac6a-aab1-805d-8757-d96816102b77" class="bulleted-list" dir="auto"><li style="list-style-type:square">Accepting compensation from <strong>anyone other than their principal broker</strong> (<code>T.C.A. § 62-13-312(b)(11)</code>)</li></ul><ul id="4298ac6a-aab1-80d9-894f-f225c070bdf0" class="bulleted-list" dir="auto"><li style="list-style-type:square">Using a listing agreement or contract form that <strong>lacks a definite termination date</strong> or contains illegal provisions (<code>T.C.A. § 62-13-312(b)(9)</code>)</li></ul><ul id="4298ac6a-aab1-8058-878a-d5d07d72376a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Engaging in the <strong>unauthorized practice of law (</strong><code><strong>UPL</strong></code><strong>)</strong> (<code>T.C.A. § 62-13-312(b)(19)</code>)</li></ul><ul id="4298ac6a-aab1-80ab-b3ad-edc46769c0a8" class="bulleted-list" dir="auto"><li style="list-style-type:square">Failing within a reasonable time to <strong>account for or remit trust/escrow funds</strong> (<code>T.C.A. § 62-13-312(b)(5)</code>)</li></ul><ul id="4298ac6a-aab1-80e0-97dd-c1bab34ee43d" class="bulleted-list" dir="auto"><li style="list-style-type:square">Violating federal, state, or local <strong>fair housing laws</strong> (<code>T.C.A. § 62-13-312(b)(13)</code>)</li></ul><ul id="4298ac6a-aab1-80c7-8cdd-d5a85a601968" class="bulleted-list" dir="auto"><li style="list-style-type:square">Failing to preserve transaction and escrow records for <code><strong>3</strong></code><strong> years</strong> (<code>T.C.A. § 62-13-312(b)(6)</code>)</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8088-8eb8-ea1cc439025e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Honesty, Fair Dealing &amp; Competency (</strong><code><strong>T.C.A. §§ 62-13-312</strong></code><strong> &amp; </strong><code><strong>62-13-403</strong></code><strong>)</strong><ul id="4298ac6a-aab1-809a-8159-eac86e179a1d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Honesty &amp; Fair Dealing:</strong> Licensees owe a statutory duty of honesty and fair dealing to <strong>all parties</strong> (clients and customers alike) and must never engage in deceptive conduct—whether acting as an agent or as a principal (<code>T.C.A. § 62-13-312(b)(1)–(4), (20)</code>):<ul id="4298ac6a-aab1-8007-b9ba-d73ed17822dd" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never make false promises to induce a party into a contract</li></ul><ul id="4298ac6a-aab1-80a5-bcb7-dab199908fd6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never authorize or distribute false/misleading advertisements</li></ul><ul id="4298ac6a-aab1-800e-900a-d030c3933876" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never substitute or deliver a different property than the one represented</li></ul><ul id="4298ac6a-aab1-809a-bffc-e5559e94b30c" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never obtain or renew a license through fraud, false statements, or omitted criminal convictions</li></ul></li></ul><ul id="4298ac6a-aab1-809d-95c8-cfe65ace30a9" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Competency &amp; Reasonable Skill and Care (</strong><code><strong>T.C.A. § 62-13-403(2)</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80c1-8d77-ffd2ec7ad3c1" class="bulleted-list" dir="auto"><li style="list-style-type:square">Licensees must exercise <strong>reasonable skill and care</strong> across all core tasks: completing forms, drafting offers, entering accurate MLS data, preparing marketing materials, showing properties, and negotiating terms.</li></ul><ul id="4298ac6a-aab1-805b-965e-f37931f0cc52" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Scope of Expertise (</strong><code><strong>&quot;Stay in Your Lane&quot;</strong></code><strong>):</strong> You are responsible not only for what you actually know, but also for <strong>what a competent licensee should have known</strong>.</li></ul><ul id="4298ac6a-aab1-80f9-8897-dcadef17d64a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Working Outside Your Area of Competence:</strong> You may <strong>not</strong> provide specialized services outside your competence (e.g., a residential agent handling a complex commercial deal)—<strong>unless</strong>:<ol type="1" id="4298ac6a-aab1-8053-8fd7-deade56bba86" class="numbered-list" start="1" dir="auto"><li>You <strong>engage a competent specialist/co-broker</strong>; <strong>OR</strong></li></ol><ol type="1" id="4298ac6a-aab1-803e-af5a-e0a3e2569eff" class="numbered-list" start="2" dir="auto"><li>You <strong>disclose your lack of expertise to the client in writing before employment</strong>, and the client still chooses to employ you in writing.</li></ol></li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-80d1-aaae-cac438c3b155" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Three Categories of Misrepresentation</strong><table id="4298ac6a-aab1-80a3-a61d-d024b255e58f" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-8068-a57c-ebc47737359c" dir="ltr"><td id="gkOT" class=""><strong>Type of Misrepresentation</strong></td><td id="QyKN" class=""><strong>Legal Definition &amp; Intent</strong></td><td id="}gQa" class=""><strong>Real Estate Example &amp; Liability Result</strong></td></tr><tr id="4298ac6a-aab1-807c-acfc-f83f8565374e" dir="ltr"><td id="gkOT" class=""><strong>1. Innocent Misrepresentation</strong></td><td id="QyKN" class="">Making a false statement that the licensee <strong>reasonably believed was true</strong> (such as passing along an inaccuracy from a seller&#x27;s disclosure that could not be detected through reasonable visual due diligence).</td><td id="}gQa" class="">• <em>Example:</em> Seller answers <code>&quot;No&quot;</code> to roof leaks; agent sees no signs of leaks and tells buyer, <code>&quot;According to the seller, no,&quot;</code> though a hidden attic leak exists.<br/><br/>• <strong>Liability:</strong> Generally <strong>no licensee liability</strong>, because licensees are only accountable for material facts they knew or reasonably should have known.</td></tr><tr id="4298ac6a-aab1-80da-b5fe-cc751f3a8d14" dir="ltr"><td id="gkOT" class=""><strong>2. Negligent Misrepresentation</strong></td><td id="QyKN" class="">Failing to exercise reasonable competence by making a statement—or passing along an omission—when the licensee <strong>knew or should have known</strong> the information was false or incomplete.</td><td id="}gQa" class="">• <em>Example:</em> Seller checks <code>&quot;No&quot;</code> on underground storage tanks on a lot that was formerly a gas station, and the listing agent passes the form to the buyer without questioning or verifying it.<br/><br/>• <strong>Liability:</strong> <strong>Licensee is liable</strong>, because a competent practitioner should recognize obvious red flags and verify discrepancies.</td></tr><tr id="4298ac6a-aab1-8096-b769-e8d77c4777f7" dir="ltr"><td id="gkOT" class=""><strong>3. Intentional Misrepresentation (</strong><code><strong>Fraud</strong></code><strong> / </strong><code><strong>Silent Fraud</strong></code><strong>)</strong></td><td id="QyKN" class="">Purposely deceiving a party or <strong>deliberately concealing a known material defect</strong> (<code>silent fraud</code>) to induce a transaction or financial gain.</td><td id="}gQa" class="">• <em>Example:</em> Telling buyers a <code>1974</code> home was built in <code>1980</code> to evade federal pre-<code>1978</code> lead-based paint disclosures.<br/><br/>• <strong>Liability:</strong> Severe <strong>civil damages (including punitive damages), criminal prosecution, and license revocation</strong>.</td></tr></tbody></table></li></ul><ul id="4298ac6a-aab1-804e-9e9a-d617a37d0bfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Proper Disclosures: Agency Status &amp; Material Facts (</strong><code><strong>T.C.A. §§ 62-13-403</strong></code><strong> &amp; </strong><code><strong>62-13-405</strong></code><strong>)</strong><ul id="4298ac6a-aab1-80a3-a47f-e281a08bddd5" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1. Agency Disclosure Rules &amp; Timing (</strong><code><strong>T.C.A. § 62-13-405</strong></code><strong>):</strong><ul id="4298ac6a-aab1-801f-b208-d5ad5ea57d61" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Default Facilitator Status:</strong> Until a <strong>written bilateral agency agreement</strong> is signed, a Tennessee licensee operates by default as a <strong>facilitator</strong> (non-agent transaction broker).</li></ul><ul id="4298ac6a-aab1-8028-86e9-e5ff7dfddabf" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Who Must Be Informed:</strong> Disclose your existing agency relationship to unrepresented buyers/sellers you meet and to any other licensees involved in the prospective transaction—and obtain <strong>informed written consent</strong> from both parties before acting as a disclosed dual agent (<code>T.C.A. § 62-13-312(b)(7)</code>).</li></ul><ul id="4298ac6a-aab1-80ed-8343-f9b1918914e0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Mandatory Timing:</strong><ul id="4298ac6a-aab1-80ad-9766-f6ca434504c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Verbally or in writing:</strong> <strong>Before</strong> providing any real estate services.</li></ul><ul id="4298ac6a-aab1-805d-971b-f174a71654da" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>In writing (</strong><code><strong>Mandatory</strong></code><strong>):</strong> <strong>Before</strong> entering into a representation agreement with a buyer or seller, <strong>OR</strong> <strong>before</strong> assisting in the preparation or presentation of an offer to purchase.</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-809b-8beb-ca691dbb7958" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>2. Disclosure of Material Facts (</strong><code><strong>Physical, Environmental &amp; Public Controls</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80d3-9985-d8ceba72505a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Physical Property Condition:</strong> Land/soil stability, accurate lot size/boundaries, structural integrity, major mechanical systems (<code>HVAC</code>, plumbing, electrical, roof), and unpermitted or material alterations.</li></ul><ul id="4298ac6a-aab1-8043-8419-dd53f468f7ff" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Environmental Hazards:</strong> Lead-based paint (pre-<code>1978</code>), asbestos, mold, wood-destroying insects/pests, radon, underground storage tanks, and sinkholes (<code>T.C.A. § 66-5-212</code>).</li></ul><ul id="4298ac6a-aab1-80d1-91f2-fe1b471f043d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Public Controls &amp; Municipal Facts:</strong> Zoning and land-use restrictions, availability of municipal utilities/services (water, sewer/septic, electricity, trash/recycling), and school/tax district boundaries <em>(direct clients to official local authorities rather than guessing)</em>.</li></ul><ul id="4298ac6a-aab1-809c-9784-f3bff1eaec27" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>What Is NOT a Material Fact (</strong><code><strong>Do Not Disclose</strong></code><strong>):</strong> Psychological stigmas (homicide, suicide, non-physical death, or alleged paranormal activity) do <strong>not</strong> require disclosure—and disclosing a prior occupant&#x27;s <strong>HIV/AIDS status</strong> or protected-class status violates federal fair housing/disability laws.</li></ul></li></ul><figure id="4298ac6a-aab1-80e5-9432-c13197eeffc0" class="image" data-notion-image="Chapter%204%20-%20Rule%20Violations/image%201.png" dir="ltr"><a href="Chapter%204%20-%20Rule%20Violations/image%201.png"><img style="width:432px" src="Chapter%204%20-%20Rule%20Violations/image%201.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-80c0-ad13-efdd264e4554" class="bulleted-list" dir="auto"><li style="list-style-type:disc"></li></ul><ul id="4298ac6a-aab1-80c5-a18c-d27aa029f00d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Interfering With an Existing Contract &amp; Owner Consent Rules (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong> &amp; </strong><code><strong>Rule 1260-02</strong></code><strong>)</strong><ul id="4298ac6a-aab1-8008-9544-d1c31cccc452" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Interfering With Existing Agency Agreements (</strong><code><strong>T.C.A. § 62-13-312(b)(10)</strong></code><strong>):</strong> Licensees may never induce a party to break an existing exclusive listing, buyer representation, sale, or lease contract for personal gain or malicious substitution. Always ask prospects whether they are already under an exclusive representation agreement before signing a new contract.</li></ul><ul id="4298ac6a-aab1-80a1-aa04-cf7fa52ede1d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Written Owner Consent:</strong><ul id="4298ac6a-aab1-8053-b057-e00d8c5eaeb0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Signage &amp; Advertising:</strong> Never place a <code>&quot;For Sale&quot;</code> or <code>&quot;For Lease&quot;</code> sign on a property without written authorization from the owner (or owner&#x27;s agent), and never advertise another licensee&#x27;s listing without written permission signed by the owner (<code>Rule 1260-02-.12</code>). Wait until the listing agreement is signed before marketing any property.</li></ul><ul id="4298ac6a-aab1-8037-8ac5-cf0d3d2aed60" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Property Access &amp; Signatures:</strong> Always obtain permission before entering a seller&#x27;s property (even when a lockbox is installed), never offer a property for sale without owner consent, and <strong>never sign another person&#x27;s name</strong> on any document or closing form without valid written legal authorization (such as a recorded Power of Attorney—a verbal instruction over the phone to <code>&quot;take care of everything&quot;</code> does <strong>not</strong> authorize you to sign a client&#x27;s name).</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8090-a38c-cd8ee06fd7e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Proper Compensation &amp; Illegal Listing Agreement Provisions</strong><ul id="4298ac6a-aab1-809c-9bc5-ec7c1efd7654" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commission &amp; Payment Rules (</strong><code><strong>T.C.A. § 62-13-312(b)(11)</strong></code><strong> &amp; </strong><code><strong>(17)</strong></code><strong>):</strong><ul id="4298ac6a-aab1-808f-b88c-e05d7621f051" class="bulleted-list" dir="auto"><li style="list-style-type:square">Commissions are <strong>always negotiable</strong> in writing between the principal broker and the client—never fixed by industry standard.</li></ul><ul id="4298ac6a-aab1-80aa-b265-cfe78fc03544" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Affiliate Brokers Paid Solely by Principal Broker:</strong> All agency contracts belong to the principal broker, and an affiliate broker may <strong>never</strong> accept direct payment, bonuses, or checks from a client or third party—all compensation must come exclusively through their sponsoring principal broker.</li></ul><ul id="4298ac6a-aab1-80a7-85f3-c89d6a0ebbd2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Undisclosed Referral Fees &amp; Unlicensed Staff:</strong> Accepting an undisclosed fee or rebate from a vendor (such as a home inspector) violates license law, and paying a commission or referral fee to an <strong>unlicensed assistant</strong> is illegal.</li></ul></li></ul><ul id="4298ac6a-aab1-80d7-824a-e1c08dbaab7e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Prohibited Provisions in Tennessee Listing Agreements (</strong><code><strong>T.C.A. § 62-13-312(b)(9)</strong></code><strong> &amp; </strong><code><strong>Rule 1260-02</strong></code><strong>):</strong></li></ul></li></ul><table id="4298ac6a-aab1-807a-98ae-edf4f8258a02" class="simple-table" dir="ltr"><tbody><tr id="4298ac6a-aab1-80ae-9872-ed7a93e2b9fb" dir="ltr"><td id="pWN=" class=""><strong>Prohibited Provision</strong></td><td id="F|_|" class=""><strong>Legal Rule &amp; Reason for Prohibition</strong></td></tr><tr id="4298ac6a-aab1-807c-b4f8-d9f93c093070" dir="ltr"><td id="pWN=" class=""><strong>1. Net Listing Agreements</strong></td><td id="F|_|" class="">• <strong>Illegal:</strong> Occurs when a seller sets a minimum net price and the licensee keeps any excess sales proceeds as commission.<br/><br/>• <strong>Why Prohibited:</strong> Creates an acute conflict of interest—tempting licensees to undervalue a seller&#x27;s property or withhold lower offers that still meet the seller&#x27;s net target but yield little or no commission.</td></tr><tr id="4298ac6a-aab1-8070-8288-fe1c20d69e6e" dir="ltr"><td id="pWN=" class=""><strong>2. Automatic Renewal Clauses</strong></td><td id="F|_|" class="">• <strong>Illegal:</strong> A listing agreement cannot automatically extend itself upon expiration (e.g., renewing for another <code>6</code> months unless canceled).<br/><br/>• Once a listing agreement expires, the seller is free to list with any brokerage without penalty.</td></tr><tr id="4298ac6a-aab1-801f-bb3a-cf0f75352810" dir="ltr"><td id="pWN=" class=""><strong>3. Missing Definite Expiration Date</strong></td><td id="F|_|" class="">• <strong>Illegal (</strong><code><strong>T.C.A. § 62-13-312(b)(9)</strong></code><strong>):</strong> Every Tennessee <strong>listing agreement, real estate sales contract, offer, and counteroffer</strong> must specify a <strong>definite termination/expiration date</strong>.</td></tr></tbody></table><ul id="4298ac6a-aab1-802a-af05-e7566d3a7fc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Unauthorized Practice of Law (</strong><code><strong>UPL</strong></code><strong>), Trust Funds, Fair Housing, Recordkeeping &amp; Additional Broker Duties</strong><ul id="4298ac6a-aab1-8077-9eca-f026f9bb6119" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Unauthorized Practice of Law (</strong><code><strong>T.C.A. § 62-13-312(b)(19)</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8008-b47b-e51c4bbdda06" class="bulleted-list" dir="auto"><li style="list-style-type:square">Real estate licensees who are not licensed attorneys may <strong>never</strong> give legal advice, draft bespoke legal instruments (such as a Power of Attorney), or represent parties in legal proceedings.</li></ul><ul id="4298ac6a-aab1-806b-8848-e0806be31ed0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>&quot;Teach vs. Tell&quot; Rule:</strong> Explain the standard terms on attorney-prepared forms and outline the client&#x27;s options, but never tell a client which legal choice to make—refer legal questions to a qualified <strong>real estate attorney</strong>. A detailed <strong>office policy manual</strong> clearly defining affiliate scope of authority helps mitigate principal broker vicarious liability.</li></ul></li></ul><ul id="4298ac6a-aab1-805a-b9f9-cfd0c07b4f6e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Escrow / Trust Funds &amp; the </strong><code><strong>21</strong></code><strong>Day Interpleader Rule (</strong><code><strong>Tenn. Comp. R. &amp; Regs. 1260-02-.09</strong></code><strong>):</strong><ul id="4298ac6a-aab1-8072-b15a-cfba05f5465f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Keep all client/third-party trust funds in a dedicated escrow/trustee account separate from personal or operating accounts—never <strong>commingle</strong> (mix funds) or <strong>convert</strong> (spend trust funds for personal or business obligations).</li></ul><ul id="4298ac6a-aab1-8070-839d-f15cf3cb67be" class="bulleted-list" dir="auto"><li style="list-style-type:square">Trust funds must be disbursed properly without unreasonable delay. Absent compelling reasons, if earnest money is disputed, the principal broker must disburse or turn the funds over to an attorney to file an <strong>interpleader action</strong> within <code><strong>21</strong></code><strong> calendar days</strong> from the date of receiving a written request for disbursement.</li></ul></li></ul><ul id="4298ac6a-aab1-80b4-a1e6-d9ce27777621" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Fair Housing &amp; Recordkeeping Recap:</strong><ul id="4298ac6a-aab1-804e-919e-cb2dd53f462a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never discriminate based on the seven federal protected classes (<strong>race, color, religion, national origin, sex [including sexual orientation and gender identity], disability, familial status</strong>) or local/state classes (<code>THRA</code> includes <strong>creed</strong>).</li></ul><ul id="4298ac6a-aab1-80f4-9284-cd0215cf44d2" class="bulleted-list" dir="auto"><li style="list-style-type:square">Principal brokers must maintain all transaction documents (listing agreements, inspection reports, agency/property disclosures, accepted and rejected offers, material correspondence, and leases) and escrow records for <code><strong>3</strong></code><strong> years</strong> from closing (<code>T.C.A. § 62-13-312(b)(6)</code>), stored securely/readably if electronic, and accessible to <code>TREC</code> within <code><strong>24</strong></code><strong> hours</strong> of a request.</li></ul></li></ul><ul id="4298ac6a-aab1-80c8-96d5-d731deb61492" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Additional License Law Violations (</strong><code><strong>T.C.A. § 62-13-312</strong></code><strong>):</strong><ul id="4298ac6a-aab1-80f7-8c7f-fb92d103705f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Principal Broker Failures:</strong> Failing to adequately supervise affiliated licensees (reviewing ads and contracts) or failing to timely process an affiliate&#x27;s release/termination (<code>TREC Form 1</code>).</li></ul><ul id="4298ac6a-aab1-80f3-b156-c024206713f9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Timeshare Violations:</strong> Violating any provision of the <strong>Tennessee Time-Share Act of </strong><code><strong>1981</strong></code>.</li></ul><ul id="4298ac6a-aab1-80c6-83de-c343383e5245" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Lapsed </strong><code><strong>E&amp;O</strong></code><strong> Insurance:</strong> Holding an active license without continuous <strong>Errors &amp; Omissions insurance</strong> (required for all active licensees except acquisition agents).</li></ul><ul id="4298ac6a-aab1-80bd-b01b-dc5741c7ce71" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Obstructing an Investigation:</strong> Denying <code>TREC</code> access to required records or disobeying a court order during an investigation—grounds for <strong>suspension or revocation</strong>.</li></ul></li></ul></li></ul></div><div id="4298ac6a-aab1-8093-b884-e7a6f9f0e20f" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="4298ac6a-aab1-80e4-9dd3-f1130cc6c7bf" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="4298ac6a-aab1-802d-9857-f9aa70ce3381" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Process for Hearings</strong><ul id="4298ac6a-aab1-8046-9e4f-d1f0691cccf0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The hearing process begins with TREC either investigating a complaint or deciding on its own to look at a licensee&#x27;s actions.</li></ul><ul id="4298ac6a-aab1-803d-9e36-f7330a353374" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Complaints must be filed with TREC within <strong>two years </strong>of the date that the violation took place or that the person filing the complaint became aware of the violation.</li></ul><ul id="4298ac6a-aab1-8052-bdf3-e6f21b9a1919" class="bulleted-list" dir="auto"><li style="list-style-type:circle">If the Commission finds sufficient evidence of wrongdoing on the licensee&#x27;s part, they will schedule a hearing and notify the licensee of the time and place of their hearing.</li></ul><figure id="4298ac6a-aab1-80e9-87c8-e603f2c3fa27" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TRECHearingProcess_Flowchart.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TRECHearingProcess_Flowchart.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TRECHearingProcess_Flowchart.png"/></a></figure></li></ul><ul id="4298ac6a-aab1-8048-b44f-f124f1460571" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>License Law Violations</strong><ul id="4298ac6a-aab1-80ca-9523-ee3196ea6e76" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Licensees must not:<ul id="4298ac6a-aab1-8016-a61c-ca2384ed0433" class="bulleted-list" dir="auto"><li style="list-style-type:square">Act in a way that is untrustworthy or incompetent</li></ul><ul id="4298ac6a-aab1-80f9-8f50-f77a5e479b27" class="bulleted-list" dir="auto"><li style="list-style-type:square">Make misrepresentations</li></ul><ul id="4298ac6a-aab1-800a-b77b-eb66793af300" class="bulleted-list" dir="auto"><li style="list-style-type:square">Fail to make the proper disclosures</li></ul><ul id="4298ac6a-aab1-80b9-bb3b-d23fe8b0e47a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Interfere with an existing contract</li></ul><ul id="4298ac6a-aab1-8022-95cf-eabf0ba340a5" class="bulleted-list" dir="auto"><li style="list-style-type:square">Fail to get the owner&#x27;s consent when selling their property</li></ul><ul id="4298ac6a-aab1-80ba-8218-f6062087ccbf" class="bulleted-list" dir="auto"><li style="list-style-type:square">Accept payment from someone other than their principal broker</li></ul><ul id="4298ac6a-aab1-80fc-b206-eb18db60d07a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Sign a listing agreement with illegal provisions</li></ul><ul id="4298ac6a-aab1-80fb-935e-eb294b3bc63f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Practice law</li></ul><ul id="4298ac6a-aab1-80da-8e80-e8bde7a823cd" class="bulleted-list" dir="auto"><li style="list-style-type:square">Incorrectly handle client funds</li></ul><ul id="4298ac6a-aab1-8033-aa7b-dbcb244146a4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Violate fair housing law</li></ul><ul id="4298ac6a-aab1-800f-b654-dda7aa44e7cf" class="bulleted-list" dir="auto"><li style="list-style-type:square">Keep documents and records improperly</li></ul></li></ul></li></ul><ul id="4298ac6a-aab1-8004-9d60-dad62b8adfdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Consequences</strong><ul id="4298ac6a-aab1-807c-a6ea-e7ef2c82d92d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">When TREC determines that a rule or law has been violated, they have several disciplinary options that they might choose. These include:<ul id="4298ac6a-aab1-809b-b083-cc55d5e38f11" class="bulleted-list" dir="auto"><li style="list-style-type:square">Downgrading a license from a broker&#x27;s license to an affiliate broker&#x27;s license</li></ul><ul id="4298ac6a-aab1-80ac-b981-fe00c9833037" class="bulleted-list" dir="auto"><li style="list-style-type:square">Refusing to allow an applicant to get a license</li></ul><ul id="4298ac6a-aab1-8028-91a5-ebbf49ae31b4" class="bulleted-list" dir="auto"><li style="list-style-type:square">Suspending an individual&#x27;s license</li></ul><ul id="4298ac6a-aab1-80f7-ac54-fd87f8b63a21" class="bulleted-list" dir="auto"><li style="list-style-type:square">Revoking (taking away) an individual&#x27;s license (they do not give the license back unless six members of TREC agree to do so)</li></ul><ul id="4298ac6a-aab1-80a2-865c-c2a1c5d768f5" class="bulleted-list" dir="auto"><li style="list-style-type:square">Depending on the violation, TREC can also impose a penalty ranging from <strong>$50 to $1,000</strong></li></ul></li></ul></li></ul><p id="4298ac6a-aab1-80c5-9556-c14e19c0f374" class="" dir="auto">
+</p></div></div><p id="4298ac6a-aab1-8040-bc67-e7b9d401cecd" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

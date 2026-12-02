@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 4 - Commercial Leases</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8052-bdd5-c398749e546d" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 4 - <strong>Commercial Leases</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42a8ac6a-aab1-8021-b38c-c3e377782555" class="column-list" data-notion-column-list="" dir="auto"><div id="42a8ac6a-aab1-8068-acf4-da47fade0fac" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42a8ac6a-aab1-8021-9f96-fe59883b6f25" class="" dir="auto"><strong>Overview of the Six Commercial Lease Categories</strong></p><ul id="42a8ac6a-aab1-80e1-b7e2-f4843f7178e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Commercial real estate leases allocate operating expenses, maintenance obligations, and financial risk differently between the landlord (<code>lessor</code>) and tenant (<code>lessee</code>):<ol type="1" id="42a8ac6a-aab1-8030-bc5c-ee84bae2f058" class="numbered-list" start="1" dir="auto"><li><strong>Gross lease</strong></li></ol><ol type="1" id="42a8ac6a-aab1-80d8-aa75-fbdf8d2601b8" class="numbered-list" start="2" dir="auto"><li><strong>Net lease</strong> (<code>single-net</code>, <code>double-net</code>, <code>triple-net</code>)</li></ol><ol type="1" id="42a8ac6a-aab1-803d-be09-f37b2e51b0e4" class="numbered-list" start="3" dir="auto"><li><strong>Percentage lease</strong></li></ol><ol type="1" id="42a8ac6a-aab1-801e-92fe-f85d6b8f52ef" class="numbered-list" start="4" dir="auto"><li><strong>Variable lease</strong></li></ol><ol type="1" id="42a8ac6a-aab1-808f-910f-da5503177731" class="numbered-list" start="5" dir="auto"><li><strong>Ground lease</strong></li></ol><ol type="1" id="42a8ac6a-aab1-80f9-9431-dd53942b1577" class="numbered-list" start="6" dir="auto"><li><strong>Property-specific lease</strong></li></ol></li></ul><ul id="42a8ac6a-aab1-80a4-9721-cea37843e658" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gross Lease vs. Net Leases (</strong><code><strong>Single-Net</strong></code><strong>, </strong><code><strong>Double-Net</strong></code><strong>, </strong><code><strong>Triple-Net</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-80f0-a183-c78039464dd0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Gross Lease (</strong><code><strong>Full-Service Lease</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-80b2-9da0-fe49773a92de" class="bulleted-list" dir="auto"><li style="list-style-type:square">The tenant pays a <strong>single, flat monthly rent</strong>, while the landlord absorbs nearly all building operating expenses—including <strong>property taxes, building insurance, maintenance, security, and common-area utilities</strong> (though some gross leases require the tenant to pay their own in-unit utilities and personal property/renter&#x27;s insurance).</li></ul><ul id="42a8ac6a-aab1-8004-96b7-df222d549737" class="bulleted-list" dir="auto"><li style="list-style-type:square">Common in residential rentals and multi-tenant office buildings because it gives tenants predictable monthly occupancy costs.</li></ul></li></ul><ul id="42a8ac6a-aab1-8008-bbe6-de0edf6a268f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Net Lease (</strong><code><strong>Most Common in Commercial Real Estate</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-80ee-9e71-f6901f05b91e" class="bulleted-list" dir="auto"><li style="list-style-type:square">The tenant pays a <strong>base rent plus a share of specific property operating expenses</strong> (<code>Fixed base rent + Property expense(s) = Net lease</code>), shifting expense-inflation risk from the landlord to the tenant.</li></ul><ul id="42a8ac6a-aab1-8020-a6ca-c56263c5051c" class="bulleted-list" dir="auto"><li style="list-style-type:square">Each additional <code>&quot;net&quot;</code> transfers another major expense category onto the tenant:</li></ul></li></ul><table id="42a8ac6a-aab1-8097-b418-d0cd3b1e0121" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8004-99ca-e5d4f60e454e" dir="ltr"><td id=";KKy" class=""><strong>Lease Structure</strong></td><td id="sVtj" class=""><strong>Payment Formula</strong></td><td id="~@:A" class=""><strong>What the Tenant Pays</strong></td><td id="TKtv" class=""><strong>What the Landlord Typically Pays</strong></td></tr><tr id="42a8ac6a-aab1-8053-ab32-c2b47254898c" dir="ltr"><td id=";KKy" class=""><strong>Gross Lease</strong></td><td id="sVtj" class=""><code>Flat Rent = Gross lease</code></td><td id="~@:A" class="">• Fixed monthly rent (plus personal renter&#x27;s insurance and, if specified, unit utilities)</td><td id="TKtv" class="">• Property taxes, building insurance, maintenance, security, and general operating costs</td></tr><tr id="42a8ac6a-aab1-80c6-9ab7-e588f631b017" dir="ltr"><td id=";KKy" class=""><strong>Single-Net Lease (</strong><code><strong>N</strong></code><strong>)</strong></td><td id="sVtj" class=""><code>Base rent + Taxes = Single-net lease</code></td><td id="~@:A" class="">• Base rent<br/><br/>• Prorated <strong>property taxes</strong> (typically a predictable/fixed expense)</td><td id="TKtv" class="">• Building insurance, maintenance, and all other operating expenses</td></tr><tr id="42a8ac6a-aab1-801c-a6cf-d8286131612a" dir="ltr"><td id=";KKy" class=""><strong>Double-Net Lease (</strong><code><strong>NN</strong></code><strong> / </strong><code><strong>Net-Net</strong></code><strong>)</strong></td><td id="sVtj" class=""><code>[Base rent + Taxes] + [Property insurance] = Double-net lease</code></td><td id="~@:A" class="">• Base rent<br/><br/>• <strong>Property taxes</strong><br/><br/>• <strong>Property insurance</strong></td><td id="TKtv" class="">• Structural, roof, and general property maintenance</td></tr><tr id="42a8ac6a-aab1-8051-8b47-cb8084d5f6cd" dir="ltr"><td id=";KKy" class=""><strong>Triple-Net Lease (</strong><code><strong>NNN</strong></code><strong> / </strong><code><strong>Net-Net-Net</strong></code><strong>)</strong></td><td id="sVtj" class=""><code>[Base rent + Taxes] + [Property insurance] + [Maintenance] = Triple-net lease</code></td><td id="~@:A" class="">• Base rent<br/><br/>• <strong>Property taxes</strong> (fixed cost)<br/><br/>• <strong>Property insurance</strong><br/><br/>• <strong>Maintenance &amp; operating expenses / </strong><code><strong>CAM</strong></code> (variable cost; in some leases, even interest on the lessor&#x27;s loan)</td><td id="TKtv" class="">• Typically retains only major structural/roof obligations (or zero obligations under an absolute/bondable net lease)</td></tr></tbody></table></li></ul><ul id="42a8ac6a-aab1-802a-85b0-ce1758444083" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Recap</strong><figure id="42a8ac6a-aab1-80db-b910-e5bc102e15a0" class="image" data-notion-image="Chapter%204%20-%20Commercial%20Leases/22.gif" dir="ltr"><a href="Chapter%204%20-%20Commercial%20Leases/22.gif"><img style="width:528px" src="Chapter%204%20-%20Commercial%20Leases/22.gif"/></a></figure></li></ul><ul id="42a8ac6a-aab1-80cd-a6d4-f13167c0aa36" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gross Leases vs. Net Leases</strong><ul id="42a8ac6a-aab1-80eb-83b1-cb78d8645ebd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Gross lease:</strong> A gross lease is a fully serviced lease where the tenant pays a flat-rate amount for rent that covers all property expenses. Gross leases are commonly used for office properties.</li></ul><ul id="42a8ac6a-aab1-80fc-85be-f9c6071467e7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Net lease:</strong> In a net lease, the tenant pays a fixed amount of rent plus an additional amount for property expenses. The tenant shares in paying for the costs of the property.</li></ul><ul id="42a8ac6a-aab1-800b-9aca-ca0febe386fc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Recap:</strong> Tenants with gross leases have &quot;fully serviced&quot; leases; tenants with net leases probably have a lower &quot;base rent&quot; but must account for any additional property costs.</li></ul><figure id="42a8ac6a-aab1-80aa-a220-eb6037c2231a" class="image" data-notion-image="Chapter%204%20-%20Commercial%20Leases/image.png" dir="ltr"><a href="Chapter%204%20-%20Commercial%20Leases/image.png"><img style="width:528px" src="Chapter%204%20-%20Commercial%20Leases/image.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-8092-a450-deb604a9da23" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Percentage Leases (</strong><code><strong>Retail Commercial Real Estate</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-808f-ac26-cfa896abfa51" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Structure &amp; Use Case:</strong> Used almost exclusively for <strong>retail tenants</strong> (such as stores in shopping centers or malls where foot traffic and location drive sales) and can be structured on top of either a gross or net lease. The tenant pays a <strong>base rent</strong> plus a <strong>percentage of gross sales</strong> (or sales exceeding a breakpoint).</li></ul><ul id="42a8ac6a-aab1-8008-9ced-e877562181a2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Rent Calculation Formula (Without Breakpoint / Full Overage):</strong><ul id="42a8ac6a-aab1-8015-b996-e2928b041972" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>Base rent + (Overage x Sales rate) = Rent</code> <em>(where </em><em><code>Overage</code></em><em> = applicable gross sales and </em><em><code>Sales rate</code></em><em> = agreed percentage rate)</em>.</li></ul><ul id="42a8ac6a-aab1-806e-a32a-d9dd0aeda65d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Bookstore Example:</em> With <code>$3,000</code> monthly base rent plus <code>2%</code> (<code>0.02</code>) on <code>$50,000</code> in gross monthly sales: <code>$3,000 + ($50,000 x 0.02) = $3,000 + $1,000 = $4,000</code> total monthly rent.</li></ul></li></ul><ul id="42a8ac6a-aab1-802b-983f-e8253dff5cf6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Percentage Lease Breakpoints (</strong><code><strong>Minimum Annual Sales Thresholds</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-8088-bd41-dc4955b1f4f0" class="bulleted-list" dir="auto"><li style="list-style-type:square">A <strong>breakpoint</strong> is the minimum gross sales threshold a tenant must reach before percentage rent applies to any additional sales above that threshold.</li></ul><table id="42a8ac6a-aab1-802b-b0ff-f9fd02b6ed3e" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8065-9176-e20c7a0d4cf4" dir="ltr"><td id="BHO}" class=""><strong>Breakpoint Type</strong></td><td id="jzNl" class=""><strong>How It Is Determined</strong></td><td id="WWTI" class=""><strong>Formula &amp; Example</strong></td></tr><tr id="42a8ac6a-aab1-808c-a430-c075698f9248" dir="ltr"><td id="BHO}" class=""><strong>Natural Breakpoint</strong></td><td id="jzNl" class="">Calculated automatically by dividing the tenant&#x27;s annual base rent by the agreed percentage rent rate; percentage rent applies only to gross sales exceeding that figure.</td><td id="WWTI" class="">• <code>Annual rent ÷ Agreed percentage = Natural breakpoint</code><br/><br/>• <em>Example:</em> <code>$60,000 ÷ 0.06 = $1,000,000</code> natural breakpoint (tenant owes <code>6%</code> on every sales dollar over <code>$1,000,000</code>).</td></tr><tr id="42a8ac6a-aab1-80b0-872f-d0ee83ed6d0a" dir="ltr"><td id="BHO}" class=""><strong>Fixed (</strong><code><strong>Artificial</strong></code><strong>) Breakpoint</strong></td><td id="jzNl" class="">Negotiated directly between landlord and tenant as an arbitrary dollar threshold (such as a fixed total gross sales figure or sales per square foot).</td><td id="WWTI" class="">• <code>Base rent + ((Gross sales - Fixed breakpoint) x Sales rate) = Total rent</code><br/><br/>• Once annual sales pass the agreed fixed breakpoint, the tenant pays the agreed percentage on all remaining sales that year.</td></tr></tbody></table></li></ul></li></ul><ul id="42a8ac6a-aab1-803b-8d7b-f8c2d669f724" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Variable Leases (</strong><code><strong>Graduated</strong></code><strong> &amp; </strong><code><strong>Index</strong></code><strong> Leases) and Escalation Clauses</strong><ul id="42a8ac6a-aab1-801a-a4e4-e9e606c47990" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Variable Lease Overview:</strong> A leasehold agreement in which the base rent changes periodically over the lease term rather than remaining flat, secured through a written <strong>escalation clause</strong> granting the landlord the contractual right to raise rent.</li></ul><ul id="42a8ac6a-aab1-807b-b3e3-eaab313db763" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Graduated Lease (</strong><code><strong>Step-Up Lease</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-807c-a1a8-f015414e1fae" class="bulleted-list" dir="auto"><li style="list-style-type:square">Base rent increases at predetermined intervals by <strong>fixed dollar or percentage increments</strong> over the lease term (for example, lower initial rent to attract a tenant, stepping up periodically as property values rise).</li></ul><ul id="42a8ac6a-aab1-8055-bc4f-d8a68f75de70" class="bulleted-list" dir="auto"><li style="list-style-type:square">Uses an <strong>escalation clause</strong> specifying the exact schedule and step-up amounts.</li></ul></li></ul><ul id="42a8ac6a-aab1-8001-a371-cc19d7213f7a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Index Lease:</strong><ul id="42a8ac6a-aab1-80ab-ba4c-f964d0eb546a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Base rent adjusts periodically in direct proportion to a designated <strong>economic indicator</strong>—most commonly the <strong>Consumer Price Index (</strong><code><strong>CPI</strong></code><strong>)</strong>, which tracks general commodity prices and national inflation.</li></ul><ul id="42a8ac6a-aab1-8054-a19f-fbd36c7e66c0" class="bulleted-list" dir="auto"><li style="list-style-type:square">Protects the tenant by tying rent increases to objective economic data while preserving the landlord&#x27;s real return against inflation through a <code>CPI</code>linked <strong>escalation clause</strong>.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-8059-98cc-f0bd438e4d79" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Recap of the Four Rent-Based Lease Categories</strong><ul id="42a8ac6a-aab1-807e-b7a5-cae70dfcd4ca" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Gross Lease:</strong> Tenant pays a flat fixed rent; landlord pays operating expenses (taxes, insurance, maintenance).</li></ul><ul id="42a8ac6a-aab1-809e-8db1-cea2485b56a9" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Net Lease (</strong><code><strong>N</strong></code><strong>, </strong><code><strong>NN</strong></code><strong>, </strong><code><strong>NNN</strong></code><strong>):</strong> Tenant pays base rent plus one, two, or all three major property expenses (property taxes, building insurance, maintenance/operating costs).</li></ul><ul id="42a8ac6a-aab1-80d2-a281-f3d8e47c056a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Percentage Lease:</strong> Tenant pays base rent plus a percentage of gross sales (often above a natural or fixed breakpoint).</li></ul><ul id="42a8ac6a-aab1-802c-b984-cb5c5bf75a54" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Variable Lease:</strong> Base rent adjusts over time via an escalation clause—either by scheduled steps (<strong>Graduated Lease</strong>) or tied to an economic benchmark like the <code>CPI</code> (<strong>Index Lease</strong>).</li></ul><figure id="42a8ac6a-aab1-80be-8459-f80126d06e00" class="image" data-notion-image="Chapter%204%20-%20Commercial%20Leases/image%201.png" dir="ltr"><a href="Chapter%204%20-%20Commercial%20Leases/image%201.png"><img style="width:528px" src="Chapter%204%20-%20Commercial%20Leases/image%201.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-809c-846b-f571aa3ff6b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Ground Leases (</strong><code><strong>Leasing Bare Land for Commercial Development</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-8040-8767-c9de6f40791b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Concept &amp; Ownership Separation:</strong> A ground lease conveys a <strong>leasehold interest in bare, undeveloped land only</strong>, separating ownership of the underlying site (held by the landowner/<code>lessor</code>) from ownership of buildings and improvements constructed on the land by the tenant (<code>lessee</code>).</li></ul><ul id="42a8ac6a-aab1-803b-99fb-e5eedbc27380" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Typical Structure &amp; Duration (</strong><code><strong>30</strong></code><strong>–</strong><code><strong>99</strong></code><strong> Years):</strong><ul id="42a8ac6a-aab1-80ae-b612-e933a0ebf18d" class="bulleted-list" dir="auto"><li style="list-style-type:square">Usually structured as a <strong>net lease</strong> running between <code><strong>30</strong></code><strong> and </strong><code><strong>99</strong></code><strong> years</strong> so the developer has enough time to recoup construction costs and earn a return.</li></ul><ul id="42a8ac6a-aab1-80a2-af05-fb51a6f507c9" class="bulleted-list" dir="auto"><li style="list-style-type:square">Leases exceeding <code><strong>99</strong></code><strong> years</strong> are rare because many states statutorily convert leaseholds longer than <code>99</code> years into <strong>fee simple (freehold) estates</strong>.</li></ul></li></ul><ul id="42a8ac6a-aab1-80c0-a6f2-d9fb09777b18" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why Developers &amp; Landowners Use Ground Leases:</strong><ul id="42a8ac6a-aab1-806a-a483-fe70ebd11954" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>For Commercial Developers (</strong><code><strong>Lessee</strong></code><strong>):</strong> Eliminates the upfront capital and down payment required to buy land, freeing cash for building construction and unlocking prime locations where the owner refuses to sell.</li></ul><ul id="42a8ac6a-aab1-8062-8065-e9da809e0b29" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>For Landowners (</strong><code><strong>Lessor</strong></code><strong>):</strong> Generates steady, long-term rental income while retaining title to the land.</li></ul></li></ul><ul id="42a8ac6a-aab1-80d5-b6c8-f5e0d626bcb0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Reversion Upon Lease Expiration:</strong><ul id="42a8ac6a-aab1-8057-a31a-fe15a9456375" class="bulleted-list" dir="auto"><li style="list-style-type:square">When a ground lease expires, title to the land <strong>and all buildings/improvements constructed on it</strong> reverts to the original landowner—unless the lease requires the tenant to demolish/remove the structure before returning the land.</li></ul><ul id="42a8ac6a-aab1-803b-be81-eb6b42eeeb3b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Example (</em><em><code>Doyle Financial &amp; Hamoy Properties</code></em><em>):</em> Doyle Financial signs a <code>99</code>year ground lease, builds <em>The Grand Doyle Hotel</em> at its own expense, collects hotel profits during the lease term, and upon expiration the land and hotel revert to Hamoy Properties.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-80e3-ba28-fb6cbd2ad336" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Property-Specific Commercial Leases (</strong><code><strong>Office</strong></code><strong>, </strong><code><strong>Loft/Industrial</strong></code><strong>, and </strong><code><strong>Retail</strong></code><strong>)</strong><table id="42a8ac6a-aab1-8048-a012-f958382aaae7" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8047-84cb-d90d49b245f8" dir="ltr"><td id="tEb:" class=""><strong>Property Type</strong></td><td id="IFRW" class=""><strong>Typical Lease Structure &amp; Expense Allocation</strong></td><td id="aynv" class=""><strong>Lease Term &amp; Key Negotiating Features</strong></td></tr><tr id="42a8ac6a-aab1-808a-942c-c194fe2e6f5c" dir="ltr"><td id="tEb:" class=""><strong>Office Leases</strong></td><td id="IFRW" class="">• Commonly structured as a <strong>full-service (gross) lease</strong>, where base rent includes the tenant&#x27;s proportional share of building operating expenses.<br/><br/>• <strong>Proportional Cost Allocation:</strong> Building operating costs are allocated based on the square footage rented by the tenant relative to total rentable building area.</td><td id="aynv" class="">• <strong>Typical Term:</strong> Longer than residential leases, averaging <code><strong>1</strong></code><strong> to </strong><code><strong>10</strong></code><strong> years</strong>.</td></tr><tr id="42a8ac6a-aab1-8014-be64-d9305e876e4b" dir="ltr"><td id="tEb:" class=""><strong>Loft / Industrial Leases</strong></td><td id="IFRW" class="">• Commonly structured as a <strong>triple-net (</strong><code><strong>NNN</strong></code><strong>) lease</strong>, shifting full responsibility for utilities, maintenance, repairs, taxes, insurance, and parking areas onto the tenant.</td><td id="aynv" class="">• <strong>Typical Term:</strong> Ranges from a <strong>few months</strong> in multi-tenant buildings to <strong>several decades</strong> in single-tenant facilities.<br/><br/>• Lower rent per square foot than office/retail, but offers highly predictable, dependable net cash flow for landlords.</td></tr><tr id="42a8ac6a-aab1-804d-aaa1-c5992a39ea8d" dir="ltr"><td id="tEb:" class=""><strong>Retail Leases</strong></td><td id="IFRW" class="">• Most commonly structured as a <strong>percentage lease</strong>, allowing the landlord to collect base rent plus a percentage of the tenant&#x27;s gross sales.</td><td id="aynv" class="">• <strong>Anchor Tenant Leverage:</strong> Major anchor tenants command significant bargaining power and receive more favorable lease concessions because they generate foot traffic that raises the value of neighboring inline stores.</td></tr></tbody></table></li></ul></div><div id="42a8ac6a-aab1-80da-be05-f593c8b8413d" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42a8ac6a-aab1-80bb-a819-cae20139be20" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42a8ac6a-aab1-8029-bf96-c6f591d0a0d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gross Lease</strong><ul id="42a8ac6a-aab1-80e2-b59f-f5c5f76353ee" class="bulleted-list" dir="auto"><li style="list-style-type:circle">In a gross lease, the tenant pays a simple, flat rent every month. The tenant pays rent, and the property owner is responsible for all property costs.</li></ul></li></ul><ul id="42a8ac6a-aab1-802f-a7e4-d7bcae5d5d9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Net Lease</strong><ul id="42a8ac6a-aab1-8081-9de4-e42e1cc0b54d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">In a net lease<strong>,</strong> the tenant pays a fixed amount of rent plus an additional amount for property expenses. The tenant shares in paying for the costs of the property.</li></ul><ul id="42a8ac6a-aab1-8001-a6d6-d9fb68395691" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Fixed amount of rent + Property expense(s) = Net lease</em></li></ul><ul id="42a8ac6a-aab1-80a8-b8e4-e6c5fdba2fbc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">There are three different types of net leases:<ul id="42a8ac6a-aab1-80d0-8aec-cbe6a665c776" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Single-net lease</strong>: Rent + One property expense</li></ul><ul id="42a8ac6a-aab1-80c4-85be-d4913d8de2a9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Double-net lease</strong>: Rent + Two property expenses</li></ul><ul id="42a8ac6a-aab1-8051-b9e2-e77138a6c59a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Triple-net lease: </strong>Rent + Three property expenses</li></ul></li></ul><ul id="42a8ac6a-aab1-80a5-a731-dc04e29d9711" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Each added &quot;net&quot; requires a tenant to pay for an additional expense that may have otherwise fallen on the landlord.</li></ul><figure id="42a8ac6a-aab1-8008-84c4-c8f9c04315eb" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/GrossvsNetLeaseInfographic_Inline.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/GrossvsNetLeaseInfographic_Inline.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/GrossvsNetLeaseInfographic_Inline.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-804e-bae5-ccf031b7111b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Percentage Lease</strong><ul id="42a8ac6a-aab1-8034-b495-ddea705b5a95" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A percentage lease<strong> </strong>is a type of (usually commercial) lease in which the tenant pays a base rent amount and a percentage of their business profits to the landlord. A percentage lease may be applied to either a gross or net lease.</li></ul></li></ul><ul id="42a8ac6a-aab1-8099-ab86-c9c787b3f4a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Variable Lease</strong><ul id="42a8ac6a-aab1-8097-b331-f117ab56d940" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A variable lease is a leasehold agreement in which the base rent changes. It can take the form of a <strong>graduated lease, </strong>where<strong> </strong>the rental rate increases over time in specific increments, or an <strong>index lease, </strong>in which<strong> </strong>the increases are relative to some economic indicator<strong>.</strong></li></ul><figure id="42a8ac6a-aab1-80da-b197-ea9f4065563c" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/LeasesBasedOnRent.jpg" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/LeasesBasedOnRent.jpg"><img src="https://d1u7daj727sadp.cloudfront.net/images/LeasesBasedOnRent.jpg"/></a></figure></li></ul></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

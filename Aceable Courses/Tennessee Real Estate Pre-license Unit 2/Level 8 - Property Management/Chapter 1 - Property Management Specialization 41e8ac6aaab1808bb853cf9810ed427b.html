@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 1 - Property Management Specialization</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-808b-b853-cf9810ed427b" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 1 - <strong>Property Management Specialization</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42a8ac6a-aab1-8079-bcac-e064225bc633" class="column-list" data-notion-column-list="" dir="auto"><div id="42a8ac6a-aab1-801f-8399-cf043f707a2d" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42a8ac6a-aab1-809c-9afe-f276016867fc" class="" dir="auto">1</p><ul id="42a8ac6a-aab1-8050-bf66-d0edff862f38" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Property Management Specialization &amp; Professional Designations</strong><ul id="42a8ac6a-aab1-8023-9838-f1868314625c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why Specialization Matters (</strong><code><strong>Manager Moe</strong></code><strong> vs. </strong><code><strong>Busybee Development</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-80c2-9ccc-fc8bba6e6ba6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Different property classes require distinct operational, leasing, and maintenance expertise. Specializing enables a property manager to maximize owner net income, protect asset value, and stand out in hiring.</li></ul><ul id="42a8ac6a-aab1-805a-b707-f1e53d23edb4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Domain Match Beats Raw Tenure:</strong> When Busybee Development sought a manager for a new <strong>retail shopping center</strong>, candidate <strong>Camille</strong> (<code>7</code> years of commercial/retail experience) was the stronger fit over <strong>Audrey</strong> (<code>20</code> years of residential apartment experience) because commercial retail management involves different lease structures, tenant mixes, and operations than residential management.</li></ul><ul id="42a8ac6a-aab1-8033-a5b3-da29e4e3837d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>(Note: Moe&#x27;s interview failure came from applying for a job requiring expertise in </em><em><code><strong>PUD</strong></code></em><em><strong>s (</strong></em><em><code><strong>Planned Unit Developments</strong></code></em><em><strong>)</strong></em><em> without knowing what a PUD is—mixed-use or master-planned communities with shared common areas and HOA governance, managed very differently from a standard residential duplex.)</em></li></ul></li></ul><ul id="42a8ac6a-aab1-80be-8eb8-eca247c74a93" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Key Property Management Organizations &amp; Designations:</strong><ul id="42a8ac6a-aab1-80bb-8305-c1b6e215f908" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Building Owners and Managers Association International (</strong><code><strong>BOMA</strong></code><strong>):</strong> Offers <strong>Real Property Administrator (</strong><code><strong>RPA</strong></code><strong>)</strong>, <strong>Systems Maintenance Administrator (</strong><code><strong>SMA</strong></code><strong>)</strong>, and <strong>Facilities Management Administrator (</strong><code><strong>FMA</strong></code><strong>)</strong>.</li></ul><ul id="42a8ac6a-aab1-8051-b873-c1c4cc61d84f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Institute of Real Estate Management (</strong><code><strong>IREM</strong></code><strong> — affiliated with </strong><code><strong>NAR</strong></code><strong>):</strong> Awards the <strong>Certified Property Manager (</strong><code><strong>CPM</strong></code><strong>)</strong> designation.</li></ul><ul id="42a8ac6a-aab1-8093-930d-d510492fc2ac" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>National Association of Residential Property Managers (</strong><code><strong>NARPM</strong></code><strong>):</strong> Awards the <strong>Residential Management Professional (</strong><code><strong>RMP</strong></code><strong>)</strong> and <strong>Master Property Manager (</strong><code><strong>MPM</strong></code><strong>)</strong> designations.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-80d7-80cf-cb39a6fa40cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Four Broad Property Management Categories &amp; Residential Subtypes</strong><ul id="42a8ac6a-aab1-8090-994c-e06c9b2117ee" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Property managers generally specialize across four broad categories: <strong>Residential</strong>, <strong>Commercial</strong>, <strong>Industrial</strong>, and <strong>Special-Purpose</strong> properties.</li></ul><ul id="42a8ac6a-aab1-8029-b04d-d07965c0500c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Residential Property Management:</strong> Focuses on individual housing units, personal tenant relationships, habitability maintenance, and residential landlord-tenant compliance across five primary subtypes:</li></ul></li></ul><table id="42a8ac6a-aab1-8037-89d1-fc8ac643220f" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-80e6-8dbf-d9b0b02688d0" dir="ltr"><td id="&lt;vhY" class=""><strong>Residential Subtype</strong></td><td id="~ahh" class=""><strong>Ownership &amp; Management Profile</strong></td></tr><tr id="42a8ac6a-aab1-803b-9dc8-e908292b9106" dir="ltr"><td id="&lt;vhY" class=""><strong>1. Single-Family Homes</strong></td><td id="~ahh" class="">• Most common U.S. housing type (per U.S. Census Bureau); mostly owner-occupied.<br/><br/>• Professional management is typically hired by investors owning multiple rental homes or <strong>absentee owners</strong> living far from the property.</td></tr><tr id="42a8ac6a-aab1-80b0-b7e5-d1515f46ea89" dir="ltr"><td id="&lt;vhY" class=""><strong>2. Vacation Properties</strong></td><td id="~ahh" class="">• Short-term/seasonal investment rentals rarely occupied by the owner.<br/><br/>• Requires high trust from absentee investors, frequent turnover housekeeping, and local short-term rental compliance.</td></tr><tr id="42a8ac6a-aab1-804f-a47a-e690fb005526" dir="ltr"><td id="&lt;vhY" class=""><strong>3. Multi-Family Residences</strong></td><td id="~ahh" class="">• Multi-unit properties such as <strong>duplexes, condominiums, townhomes, and apartment buildings</strong>.<br/><br/>• Large institutional apartment complexes are a major employer of professional residential property managers.</td></tr><tr id="42a8ac6a-aab1-80be-8511-f0a8d9797f21" dir="ltr"><td id="&lt;vhY" class=""><strong>4. Manufactured Homes</strong></td><td id="~ahh" class="">• Factory-built housing (<code>mobile homes</code>) often clustered in <strong>manufactured home parks</strong> where residents rent units or pads; parks are commonly managed professionally as affordable housing communities.</td></tr><tr id="42a8ac6a-aab1-80d5-8fc4-fadd5922cca2" dir="ltr"><td id="&lt;vhY" class=""><strong>5. </strong><code><strong>REO</strong></code><strong> (</strong><code><strong>Real Estate Owned</strong></code><strong>) Property</strong></td><td id="~ahh" class="">• Foreclosed properties that failed to sell at a foreclosure auction and reverted to the <strong>mortgage lender/bank</strong>.<br/><br/>• Lenders hire property management firms and <code>REO</code> asset managers to secure, maintain, winterize, and market the asset until resale.</td></tr><tr id="42a8ac6a-aab1-80d1-ba03-f4bb6bc4f7b6" dir="ltr"><td id="&lt;vhY" class=""><strong>Additional Niches</strong></td><td id="~ahh" class="">• <strong>Subsidized housing</strong> (HUD/Section 8 compliance) and <strong>military housing</strong> (on-base/privatized defense housing).</td></tr></tbody></table><ul id="42a8ac6a-aab1-8005-91bf-c521e6658b52" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Commercial Real Estate: Retail Properties &amp; Anchor Tenant Strategy</strong><ul id="42a8ac6a-aab1-80d1-b231-ef50ce1da4d4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commercial Property Fundamentals:</strong> Income-producing properties providing <strong>public accommodations</strong> (goods, services, or facilities open to the public, though privately owned), divided into two primary categories: <strong>Retail property</strong> (selling goods/food/services) and <strong>Office property</strong> (professional/business services).</li></ul><ul id="42a8ac6a-aab1-8082-a0e0-ff849a36ab10" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Retail Real Estate (</strong><code><strong>~25%</strong></code><strong> of total U.S. commercial real estate value):</strong><ul id="42a8ac6a-aab1-804c-96cd-ce4f82cca9b1" class="bulleted-list" dir="auto"><li style="list-style-type:square">Includes standalone stores (grocery, apparel, electronics), neighborhood shopping centers, regional malls and outlets, restaurants, and gas stations.</li></ul></li></ul><ul id="42a8ac6a-aab1-80b8-ae06-cde78905659c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Anchor Tenants (</strong><code><strong>Anchor Stores</strong></code><strong>) &amp; Ancillary (</strong><code><strong>Satellite</strong></code><strong>) Tenants:</strong><ul id="42a8ac6a-aab1-8055-b8a9-e76a2b442424" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Role of the Anchor Tenant:</strong> A major national or regional draw (such as a supermarket at a neighborhood center, a department store at a mall, or a convenience store at a strip center) placed strategically for high visibility and access so its customer traffic spills over to smaller neighboring <strong>ancillary/satellite tenants</strong>.</li></ul><ul id="42a8ac6a-aab1-80d1-96b7-d97b5ab12c26" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Tenant Mix &amp; Non-Compete Strategy:</strong> Property managers avoid placing direct competitors side by side in the same small center (e.g., putting both a <code>Kroger</code> and a <code>Publix</code> in one neighborhood strip center) and instead curate <strong>complementary tenants</strong> (e.g., pairing a grocery anchor with a dry cleaner, pharmacy, or café).</li></ul><ul id="42a8ac6a-aab1-8000-89c6-e8db87cde2e4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Modern Retail Shift:</strong> Because e-commerce has reduced <strong>foot traffic</strong> at traditional department stores, many retail managers now replace legacy department-store anchors with <strong>smaller, experiential businesses</strong> (fitness studios, dining/entertainment venues, medical/urgent-care clinics, and specialty grocers).<figure id="42a8ac6a-aab1-80c1-bc8e-cba2c0b3e75d" class="image" data-notion-image="Chapter%201%20-%20Property%20Management%20Specialization/11.gif" dir="ltr"><a href="Chapter%201%20-%20Property%20Management%20Specialization/11.gif"><img style="width:528px" src="Chapter%201%20-%20Property%20Management%20Specialization/11.gif"/></a></figure></li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-806d-887f-daa2d2dfdff9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Types of Retail Properties &amp; Investment Considerations</strong><ul id="42a8ac6a-aab1-80ec-9c57-f18f5ac2960a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Retail Property Classifications:</strong> Retail real estate is zoned for the sale of consumer goods and breaks down into four primary formats:<table id="42a8ac6a-aab1-8057-aa55-d0367a87ed75" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-80d9-923d-de60344b900e" dir="ltr"><td id="\gMx" class=""><strong>Retail Property Type</strong></td><td id="Gc;i" class=""><strong>Layout, Size &amp; Location Profile</strong></td><td id="I=EJ" class=""><strong>Typical Anchor Tenant</strong></td></tr><tr id="42a8ac6a-aab1-8093-83d4-de5297395158" dir="ltr"><td id="\gMx" class=""><strong>1. Malls (</strong><code><strong>Regional</strong></code><strong> &amp; </strong><code><strong>Mega</strong></code><strong>)</strong></td><td id="Gc;i" class="">• Traditionally enclosed under one roof (though open-air lifestyle malls have grown in popularity), heavy on apparel, dining, and entertainment (such as movie theaters).<br/><br/>• <strong>Regional Mall:</strong> <code>400,000</code> – <code>800,000</code> leasable square feet.<br/><br/>• <strong>Mega Mall:</strong> <code>800,000+</code> leasable square feet.</td><td id="I=EJ" class=""><strong>Department stores</strong> (<code>Macy&#x27;s</code>, <code>Nordstrom</code>, etc.)—and increasingly high-draw experiential brands (<code>Apple</code>, <code>Tesla</code>).</td></tr><tr id="42a8ac6a-aab1-80c6-97a8-ce50e1709f0e" dir="ltr"><td id="\gMx" class=""><strong>2. Neighborhood Centers</strong></td><td id="Gc;i" class="">• Convenience-oriented shopping centers serving nearby residential areas.<br/><br/>• Typically laid out in a straight strip, <code><strong>&quot;L&quot;</strong></code><strong> shape</strong>, or <code><strong>&quot;U&quot;</strong></code><strong> shape</strong> with front parking.</td><td id="I=EJ" class=""><strong>Supermarket / grocery store</strong>.</td></tr><tr id="42a8ac6a-aab1-80c8-a76b-ce7482054aa5" dir="ltr"><td id="\gMx" class=""><strong>3. Strip Centers (</strong><code><strong>Strip Malls</strong></code><strong>)</strong></td><td id="Gc;i" class="">• The <strong>smallest</strong> retail format: a row of attached storefronts facing the road with on-site parking directly in front.<br/><br/>• May feature open awnings, but lacks enclosed connecting walkways.</td><td id="I=EJ" class=""><strong>Convenience store (</strong><code><strong>mini-mart</strong></code><strong>)</strong>, or may operate <strong>without an anchor</strong>.</td></tr><tr id="42a8ac6a-aab1-80c8-9db9-f42b708d0c2b" dir="ltr"><td id="\gMx" class=""><strong>4. Factory Outlets (</strong><code><strong>Outlet Centers</strong></code><strong>)</strong></td><td id="Gc;i" class="">• Usually located in suburban or highway-corridor locations rather than downtown.<br/><br/>• Manufacturers and national brands sell discounted merchandise directly to consumers.</td><td id="I=EJ" class=""><strong>Manufacturer &amp; brand-name retailer outlets</strong> (<code>Gap</code>, <code>American Eagle</code>, etc.).</td></tr></tbody></table></li></ul></li></ul><ul id="42a8ac6a-aab1-807b-95a4-cc5987c575b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Key Retail Investor Advisory Factors:</strong><ul id="42a8ac6a-aab1-801a-a663-ce0dcbcb41c3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Pre-Leasing an Anchor Tenant:</strong> Securing a creditworthy anchor tenant before construction is often mandatory for obtaining commercial development financing.</li></ul><ul id="42a8ac6a-aab1-80c2-afcd-f5c86e73728d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Adapting to E-Commerce &amp; Market Trends:</strong> Evaluate how online retail impacts tenant categories (such as traditional apparel) and look for modern foot-traffic drivers (experiential retail, fitness, medical/urgent care, or flagship tech/auto showrooms like <code>Apple</code> or <code>Tesla</code>).</li></ul><ul id="42a8ac6a-aab1-803d-bb61-f848983589cb" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Analyzing Local Supply &amp; Residential Growth:</strong> Track competing new retail construction (which can dilute rents and values) alongside nearby residential building or foreclosure trends (which directly drive household foot traffic).</li></ul></li></ul><ul id="42a8ac6a-aab1-8089-85e5-dcc9fe502118" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Office Property Classifications: Height &amp; Building Quality (</strong><code><strong>Classes A, B, and C</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-8065-a59f-ca09b5c1eeac" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Height Classifications (</strong><code><strong>Above-Ground Levels Only</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-809e-9740-f8d2fef6a554" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Rule for Counting Stories:</strong> Count <strong>only levels above ground</strong>—basement or subterranean floors are excluded. <em>(For example, </em><em><code>1301 Main Street</code></em><em> has </em><em><code>1</code></em><em> below-ground level and </em><em><code>3</code></em><em> above-ground levels, making it a </em><em><strong>low-rise</strong></em><em> building.)</em></li></ul><ul id="42a8ac6a-aab1-8065-80fa-c3838a522c6f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Low-Rise:</strong> <code>1</code> to <code>3</code> levels above ground</li></ul><ul id="42a8ac6a-aab1-80e5-8d27-c8b16ae7f549" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Mid-Rise:</strong> <code>4</code> to <code>10</code> levels above ground</li></ul><ul id="42a8ac6a-aab1-80dc-96cb-f9544ed1aa8b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>High-Rise:</strong> <code>11+</code> levels above ground</li></ul></li></ul><ul id="42a8ac6a-aab1-80f2-8924-c2b2db6f2b3a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Office Building Quality Classes (</strong><code><strong>Evaluated by Age, Rents, Materials, Design &amp; Amenities</strong></code><strong>):</strong><table id="42a8ac6a-aab1-804b-84e0-f7d20954d7f5" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8041-9b0a-ca53c13429b7" dir="ltr"><td id="Tb=n" class=""><strong>Building Class</strong></td><td id="eYR{" class=""><strong>Physical Quality, Location &amp; Tenant Appeal</strong></td><td id="tvHa" class=""><strong>Rental Rates &amp; Investment Strategy</strong></td></tr><tr id="42a8ac6a-aab1-8061-9387-f2c5660fa89a" dir="ltr"><td id="Tb=n" class=""><strong>Class A</strong></td><td id="eYR{" class="">• Premier, newly constructed or recently renovated properties in prime locations.<br/><br/>• Top-tier construction materials, signature architectural design, and upscale amenities.</td><td id="tvHa" class="">• Commands the <strong>highest rental rates</strong> and sets the top benchmark for the local office market.</td></tr><tr id="42a8ac6a-aab1-8058-a725-ec25d0ddd06b" dir="ltr"><td id="Tb=n" class=""><strong>Class B</strong></td><td id="eYR{" class="">• Older than Class A, yet well-maintained, functional, and situated in good locations with solid amenities.</td><td id="tvHa" class="">• Rents <strong>below Class A</strong> rates.<br/><br/>• Frequently targeted by <strong>value-add investors</strong> for common-area and system upgrades to reposition the asset toward Class A.</td></tr><tr id="42a8ac6a-aab1-8026-bddb-f3ecbbcde039" dir="ltr"><td id="Tb=n" class=""><strong>Class C</strong></td><td id="eYR{" class="">• Older, less well-maintained buildings in less desirable locations; functional but dated infrastructure and minimal amenities.</td><td id="tvHa" class="">• Attracts <strong>price-driven tenants</strong> at the <strong>lowest rental rates</strong> in the market, or is acquired for <strong>complete redevelopment</strong>.</td></tr></tbody></table><figure id="42a8ac6a-aab1-8079-8511-c6e63fa9bc68" class="image" data-notion-image="Chapter%201%20-%20Property%20Management%20Specialization/image.png" dir="ltr"><a href="Chapter%201%20-%20Property%20Management%20Specialization/image.png"><img style="width:576px" src="Chapter%201%20-%20Property%20Management%20Specialization/image.png"/></a></figure></li></ul></li></ul><ul id="42a8ac6a-aab1-806d-944a-fa17c7c40949" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Office Building Investment &amp; Management Considerations</strong><ul id="42a8ac6a-aab1-8068-927a-eb77ee70b9d4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Market Volatility &amp; Economic Sensitivity:</strong> Office real estate is high-risk, high-reward; during economic downturns, businesses downsize or go bankrupt, rapidly reducing demand for premier office space even when leases are in place.</li></ul><ul id="42a8ac6a-aab1-804c-9786-cbff9f9c792d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Two-Year Lag Behind Residential Cycles:</strong> The office market typically trails the residential housing market by roughly <code><strong>2</strong></code><strong> years</strong> (e.g., the U.S. housing crash in <code>2008</code> preceded the commercial office trough in <code>2010</code>), making residential trends a leading indicator for office investors.</li></ul><ul id="42a8ac6a-aab1-8041-9b1d-fba7739d7c33" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tenant Fit &amp; Single-Tenant Concentration Risk:</strong><ul id="42a8ac6a-aab1-80c5-a8b4-ca4faf22930e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Tailor physical space to target tenants (e.g., floor-to-ceiling windows and executive views for law firms vs. pet- and bike-friendly open layouts for tech startups).</li></ul><ul id="42a8ac6a-aab1-80a0-a59b-e5c19a5e6db4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Large-Tenant Risk:</strong> Leasing most of a building to a single anchor tenant reduces day-to-day management overhead, but creates severe vacancy and income-loss exposure if that tenant leaves or defaults.</li></ul></li></ul><ul id="42a8ac6a-aab1-808d-9e12-caf17adf8006" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>ADA Accessibility Compliance:</strong> Investors buying or developing office buildings must ensure full accessibility under the <strong>Americans with Disabilities Act (</strong><code><strong>ADA</strong></code><strong>)</strong>.</li></ul><ul id="42a8ac6a-aab1-80a8-a477-e325ac1c1b8b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Location &amp; Clustering Synergies:</strong> Surrounding residential development (such as new condos or master-planned communities) shapes demand and tenant profiles, while similar businesses frequently benefit from <strong>clustering</strong> together (e.g., medical office complexes).</li></ul></li></ul><ul id="42a8ac6a-aab1-8057-8dcd-d35b9d3aec09" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Industrial Property Categories &amp; Investment Profile</strong><ul id="42a8ac6a-aab1-805c-b326-c1ab84cf98cc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Primary Industrial Property Subtypes:</strong><ol type="1" id="42a8ac6a-aab1-807c-845b-c7b8bebfc119" class="numbered-list" start="1" dir="auto"><li><strong>Manufacturing Facilities:</strong> Zoned away from residential neighborhoods due to noise, truck traffic, and emissions; divided into <strong>heavy manufacturing</strong> (automotive plants, oil refineries, steel mills) and <strong>light manufacturing</strong> (small-scale assembly of electronics, apparel, or food packaging, plus distribution facilities).</li></ol><ol type="1" id="42a8ac6a-aab1-80d6-937e-f9ad2c362f22" class="numbered-list" start="2" dir="auto"><li><strong>Warehouses &amp; E-Commerce Fulfillment:</strong> Used primarily to store and ship goods, making transportation access critical. Driven by online mega-retailers (<code>Amazon</code>) and omnichannel traditional retailers (<code>Walmart</code>, <code>Target</code>, <code>Best Buy</code>), warehouse demand has pushed vacancy rates down and rents sharply higher.</li></ol><ol type="1" id="42a8ac6a-aab1-8023-9a37-e6f6af8afd22" class="numbered-list" start="3" dir="auto"><li><strong>Loft Buildings:</strong> Multi-story buildings featuring unobstructed floor plates and high ceilings for storage/light industry—frequently converted into <strong>urban residential lofts</strong> via rezoning petitions.</li></ol><ol type="1" id="42a8ac6a-aab1-80e4-863e-c28221f39594" class="numbered-list" start="4" dir="auto"><li><strong>Data Centers:</strong> Specialized facilities housing enterprise servers, routers, and cooling/power infrastructure; alongside e-commerce warehouses, data centers represent one of the fastest-growing industrial segments.</li></ol></li></ul><ul id="42a8ac6a-aab1-805f-9d20-fe2e21d7931e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Key Industrial Investment &amp; Management Characteristics:</strong><table id="42a8ac6a-aab1-802b-9d4a-d3b1ad22e382" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8040-96cc-f695ecfedb18" dir="ltr"><td id="}=Gs" class=""><strong>Characteristic</strong></td><td id="spcS" class=""><strong>Financial &amp; Operational Impact</strong></td></tr><tr id="42a8ac6a-aab1-8070-9dce-c9ae9a939f34" dir="ltr"><td id="}=Gs" class=""><strong>Lower Maintenance</strong></td><td id="spcS" class="">Industrial/warehouse occupants require far less day-to-day tenant upkeep and dispute management than residential or retail tenants.</td></tr><tr id="42a8ac6a-aab1-8093-9704-db7191b00713" dir="ltr"><td id="}=Gs" class=""><strong>Higher Lending Costs</strong></td><td id="spcS" class="">Lenders view industrial assets as specialized/riskier and generally charge higher mortgage interest rates.</td></tr><tr id="42a8ac6a-aab1-8002-a609-cbb151b6a291" dir="ltr"><td id="}=Gs" class=""><strong>Longer Lease Terms</strong></td><td id="spcS" class="">Tenants commonly sign <code><strong>10+</strong></code><strong> year leases</strong> because relocating heavy equipment and logistics networks is costly—providing long-term cash-flow stability.</td></tr><tr id="42a8ac6a-aab1-802b-bbb1-f0112ced2908" dir="ltr"><td id="}=Gs" class=""><strong>Higher Vacancy Risk</strong></td><td id="spcS" class="">Like office and retail properties, industrial buildings face higher re-tenanting risk during recessions when production and inventory storage contract.</td></tr><tr id="42a8ac6a-aab1-806e-b318-f101cdff90fe" dir="ltr"><td id="}=Gs" class=""><strong>Higher Yields &amp; </strong><code><strong>CPI</strong></code><strong> Escalations</strong></td><td id="spcS" class="">Typically generates higher yields per square foot (around <code>8%</code> vs. <code>4%–5%</code> for other asset classes), with leases often indexed to the <strong>Consumer Price Index (</strong><code><strong>CPI</strong></code><strong>)</strong> for automatic annual rent increases.</td></tr></tbody></table></li></ul></li></ul><ul id="42a8ac6a-aab1-802e-b07d-f651477b3285" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Special-Purpose Properties, </strong><code><strong>PUD</strong></code><strong>s &amp; Community Associations</strong><ul id="42a8ac6a-aab1-80b3-8fe3-fc8bdcb29d53" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Special-Purpose Properties:</strong> Commercial properties built or operated for specialized uses other than standard retail or office—such as <strong>theaters/entertainment venues, sports arenas, hotels, resorts, schools/universities, places of worship, and nursing homes/senior care facilities</strong>—often managed by specialists from within those industries.</li></ul><ul id="42a8ac6a-aab1-802d-9c79-d9b57c083f43" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Planned Unit Developments (</strong><code><strong>PUD</strong></code><strong>s):</strong><ul id="42a8ac6a-aab1-80f1-9a29-f97e40567c6a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Master-planned subdivisions combining <strong>residential dwellings</strong> with <strong>non-residential uses</strong> (commercial, recreational, or light industrial) under flexible zoning that departs from standard subdivision rules.</li></ul><ul id="42a8ac6a-aab1-8041-bd59-cf68ec5eb939" class="bulleted-list" dir="auto"><li style="list-style-type:square">Shared recreational amenities (parks, trails, golf courses, clubhouses) are commonly co-owned by lot owners as <strong>tenants in common</strong> (meaning each owner holds an undivided interest with no right of survivorship and may devise their share to chosen beneficiaries upon death).</li></ul></li></ul><ul id="42a8ac6a-aab1-80a3-b5f5-d2b26106e2c8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Community Associations &amp; Community Association Managers (</strong><code><strong>CAM</strong></code><strong>s):</strong><ul id="42a8ac6a-aab1-80c6-be29-cf20c99d76b8" class="bulleted-list" dir="auto"><li style="list-style-type:square">Non-governmental associations of property owners in a subdivision, <code>PUD</code>, condominium, townhome community, or cooperative responsible for maintaining shared common areas (pools, fitness centers, walkways, landscaping) and enforcing aesthetic/architectural rules (such as approved exterior paint colors).</li></ul><ul id="42a8ac6a-aab1-8051-9c2d-d29001c57c48" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>How a </strong><code><strong>CAM</strong></code><strong> Differs From a Traditional Property Manager:</strong><table id="42a8ac6a-aab1-8050-83c0-d410e66ad3c8" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-80dc-9d81-c0fc3858a384" dir="ltr"><td id="Ua\I" class=""><strong>Feature</strong></td><td id="T`mT" class=""><strong>Traditional Property Manager</strong></td><td id=":UvW" class=""><strong>Community Association Manager (CAM)</strong></td></tr><tr id="42a8ac6a-aab1-80c0-a318-c38753c39d47" dir="ltr"><td id="Ua\I" class=""><strong>Primary Counterparty</strong></td><td id="T`mT" class="">Interacts primarily with <strong>tenants (renters)</strong>.</td><td id=":UvW" class="">Interacts primarily with <strong>homeowners / unit owners</strong>.</td></tr><tr id="42a8ac6a-aab1-800d-b614-dbe3f4cd3517" dir="ltr"><td id="Ua\I" class=""><strong>Core Financial Duties</strong></td><td id="T`mT" class="">Collects monthly <strong>rent</strong> and <strong>security deposits</strong> on behalf of an investor/landlord.</td><td id=":UvW" class="">Collects <strong>monthly HOA/association fees and special assessments</strong>, prepares owner financial reports, and manages common-area vendors/staff.</td></tr><tr id="42a8ac6a-aab1-804d-99bb-f0642d869727" dir="ltr"><td id="Ua\I" class=""><strong>Rule Enforcement</strong></td><td id="T`mT" class="">Enforces residential or commercial <strong>lease terms</strong> and landlord-tenant statutes.</td><td id=":UvW" class="">Enforces <strong>CC&amp;Rs, bylaws, and board rules</strong> and helps mediate neighbor/owner disputes.</td></tr></tbody></table></li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-802c-9629-f0f0bd4f3277" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Value of Specialization (</strong><code><strong>The Property Management Bunch</strong></code><strong> Takeaway)</strong><ul id="42a8ac6a-aab1-80e2-ac58-f1ccfbc35d6f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Deep domain expertise—whether in <strong>residential rentals</strong> (<code>Marcia</code>), <strong>industrial warehouses</strong> (<code>Jan</code>), <strong>commercial retail</strong> (<code>Cindy</code>), or <strong>senior living communities</strong> (<code>Alice</code>)—gives practitioners the regulatory knowledge, operational judgment, and credibility needed to advise clients accurately and excel in specialized property management roles.</li></ul></li></ul><ul id="42a8ac6a-aab1-80b0-9558-f82467a0736c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Types of Properties: Let&#x27;s Review</strong><figure id="42a8ac6a-aab1-80a6-b0f0-f79f7ed6b29b" class="image" data-notion-image="Chapter%201%20-%20Property%20Management%20Specialization/image%201.png" dir="ltr"><a href="Chapter%201%20-%20Property%20Management%20Specialization/image%201.png"><img style="width:624px" src="Chapter%201%20-%20Property%20Management%20Specialization/image%201.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-804f-b103-d1f5a007e15d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Key Takeaways From Manager Moe&#x27;s Experience</strong><ul id="42a8ac6a-aab1-8057-818f-c17c7b35a458" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Pre-Interview Research &amp; Portfolio Alignment:</strong> Before interviewing with a brokerage or property management firm, research the specific asset classes in its portfolio so you can speak directly to its operational needs rather than relying on guesswork.</li></ul><ul id="42a8ac6a-aab1-805f-b99e-e4f4f339b53a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why Managing a </strong><code><strong>PUD</strong></code><strong> (</strong><code><strong>Planned Unit Development</strong></code><strong>) Requires Cross-Sector Expertise:</strong> Unlike a single-asset residential duplex, a <code>PUD</code> can combine <strong>residential, commercial, industrial, and recreational</strong> components within one master-planned community, requiring broader regulatory, maintenance, and common-area governance knowledge.</li></ul><ul id="42a8ac6a-aab1-8060-94fa-ce3b21fc60fa" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Matching Career Moves to Qualifications:</strong> Either target property management roles aligned with your existing specialization or build targeted credentials (such as specialized <code>PUD</code> or community association coursework and designations) before pursuing multi-use or niche portfolios.</li></ul></li></ul></div><div id="42a8ac6a-aab1-80af-95ba-cdebfe962436" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42a8ac6a-aab1-80d7-8e81-f8d6dd066fac" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42a8ac6a-aab1-8011-b7e5-ff62655a2a71" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Property Specialization</strong><ul id="42a8ac6a-aab1-8002-9b1e-d56e14bdf3ea" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Because there are so many types of properties and property owners, most managers will pick a type (or types) of property in which to specialize. The four broad categories of property that a property manager can specialize in are:<ul id="42a8ac6a-aab1-8067-a878-cbd867584c9f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Residential property</li></ul><ul id="42a8ac6a-aab1-8051-9366-fbc375a14741" class="bulleted-list" dir="auto"><li style="list-style-type:square">Commercial property</li></ul><ul id="42a8ac6a-aab1-8089-aecf-e61f7512599f" class="bulleted-list" dir="auto"><li style="list-style-type:square">Industrial property</li></ul><ul id="42a8ac6a-aab1-804a-8365-cc43c1093254" class="bulleted-list" dir="auto"><li style="list-style-type:square">Special-purpose property</li></ul></li></ul><figure id="42a8ac6a-aab1-80f8-ac7e-c773a5a72c52" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TXREPLP2V_PropertyManagementTypes_7246.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TXREPLP2V_PropertyManagementTypes_7246.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TXREPLP2V_PropertyManagementTypes_7246.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-8008-bcec-eac899641c44" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Anchor Tenants</strong><ul id="42a8ac6a-aab1-80e2-8e2a-ce4f591f2227" class="bulleted-list" dir="auto"><li style="list-style-type:circle">An important aspect of some commercial retail properties are <strong>anchor tenants</strong>, or <strong>anchor stores</strong>. Anchor stores are major retail chains or department stores in a shopping center that provide exposure to smaller, complimentary satellite stores (called <strong>ancillary tenants</strong>).</li></ul><ul id="42a8ac6a-aab1-8035-8e18-f92f279c5fce" class="bulleted-list" dir="auto"><li style="list-style-type:circle">It is a good idea to place anchor stores strategically in your property. Make them easy to access and surround them with smaller, lesser-known stores. The anchor tenant will draw foot traffic to the other stores.</li></ul><figure id="42a8ac6a-aab1-80aa-8d5d-c1e2d0b0eb35" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/AnchorAncillaryTenants.gif" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/AnchorAncillaryTenants.gif"><img src="https://d1u7daj727sadp.cloudfront.net/images/AnchorAncillaryTenants.gif"/></a></figure></li></ul><ul id="42a8ac6a-aab1-80b2-b89c-cf221f95c9c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PUDs</strong><ul id="42a8ac6a-aab1-80ab-a09b-dc6592309457" class="bulleted-list" dir="auto"><li style="list-style-type:circle">One type of special-purpose property that property managers should be familiar with is planned unit developments (PUDs). PUDs are <strong>subdivisions that include residential dwellings alongside nonresidential real estate</strong>. PUDs depart from normal zoning and subdivision regulations. Recreational facilities may be co-owned by PUD lot owners as tenants in common.</li></ul><ul id="42a8ac6a-aab1-80f2-b709-f002546cc39a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">PUDs can put industrial, commercial, residential, and recreational properties all in the same subdivision. They give developers and property managers more flexibility to create a space that will both benefit and serve the community.</li></ul></li></ul></div></div><p id="42a8ac6a-aab1-8046-aa36-ddb1fc94aa65" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

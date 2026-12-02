@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 3 - Tennessee Uniform Residential Landlord &amp; Tenant Act</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8087-a272-eff1f222ae6c" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 3 - <strong>Tennessee Uniform Residential Landlord &amp; Tenant Act</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42a8ac6a-aab1-8063-bf4c-e1ecfd2a5b5c" class="column-list" data-notion-column-list="" dir="auto"><div id="42a8ac6a-aab1-8000-bc8a-e5ec695372a9" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42a8ac6a-aab1-80f4-9bb5-c6ea39e23efd" class="" dir="auto"><strong>Tennessee Uniform Residential Landlord &amp; Tenant Act: Reference</strong></p><figure id="42a8ac6a-aab1-8039-884b-c01bc205639f" class="image" data-notion-image="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image.png" dir="ltr"><a href="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image.png"><img style="width:480px" src="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image.png"/></a></figure><ul id="42a8ac6a-aab1-8054-855a-cc9a533517b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tennessee Uniform Residential Landlord and Tenant Act (</strong><code><strong>URLTA</strong></code><strong> — </strong><code><strong>T.C.A. Title 66, Chapter 28</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-8069-ba19-c49773f968c8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Statutory Purpose (</strong><code><strong>T.C.A. § 66-28-103</strong></code><strong>):</strong> Simplifies, clarifies, modernizes, and makes uniform Tennessee landlord-tenant law; defines mutual rights and obligations; and encourages landlords and tenants to maintain and improve residential housing quality while ensuring equal protection under rental agreements.</li></ul><ul id="42a8ac6a-aab1-80ae-8ccb-e1605ece5483" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Geographic Applicability (</strong><code><strong>&gt; 75,000</strong></code><strong> Population Counties — </strong><code><strong>T.C.A. § 66-28-102</strong></code><strong>):</strong> Applies to residential dwelling rentals in Tennessee counties with populations exceeding <code><strong>75,000</strong></code> (based on the applicable federal decennial census): <strong>Anderson, Blount, Bradley, Davidson, Hamilton, Knox, Madison, Maury, Montgomery, Rutherford, Sevier, Shelby, Sullivan, Sumner, Washington, Williamson, and Wilson</strong> counties.</li></ul><ul id="42a8ac6a-aab1-80da-9a5c-c1447ceb737a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Statutory Exclusions (</strong><code><strong>T.C.A. § 66-28-102(c)</strong></code><strong>):</strong> The Act does <strong>not</strong> apply to:<ol type="1" id="42a8ac6a-aab1-8025-a1c1-c31ca84423cd" class="numbered-list" start="1" dir="auto"><li>Residence at a public or private institution incidental to detention or medical, geriatric, educational, counseling, religious, or similar services;</li></ol><ol type="1" id="42a8ac6a-aab1-80ac-827b-c86595043341" class="numbered-list" start="2" dir="auto"><li>Occupancy under a <strong>contract of sale</strong> of a dwelling unit where the occupant is the purchaser (or successor);</li></ol><ol type="1" id="42a8ac6a-aab1-80e4-9d47-e4fb52f6a127" class="numbered-list" start="3" dir="auto"><li><strong>Transient occupancy</strong> in a hotel, motel, or lodgings subject to state/local transient occupancy excise taxes;</li></ol><ol type="1" id="42a8ac6a-aab1-80e4-a13f-f31ba3752fa4" class="numbered-list" start="4" dir="auto"><li>Occupancy by an <strong>owner of a condominium unit</strong> or holder of a proprietary lease in a cooperative;</li></ol><ol type="1" id="42a8ac6a-aab1-8038-a1fc-cf2aede15e10" class="numbered-list" start="5" dir="auto"><li>Occupancy under a rental agreement covering premises used <strong>primarily for agricultural purposes</strong>; or</li></ol><ol type="1" id="42a8ac6a-aab1-8009-8b36-dd2182662635" class="numbered-list" start="6" dir="auto"><li>Housing owned by a <strong>government entity or non-profit corporation</strong> regulated directly by the U.S. Department of Housing and Urban Development (<code>HUD</code>).</li></ol></li></ul></li></ul><ul id="42a8ac6a-aab1-804c-b4b9-c8dd7106465c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Landlord Obligations: Security Deposits, Maintenance &amp; Right of Access</strong><ul id="42a8ac6a-aab1-801e-bc5d-d18d76a6ea8d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Security Deposits (</strong><code><strong>T.C.A. § 66-28-301</strong></code><strong>):</strong><ul id="42a8ac6a-aab1-807f-bea4-cd9dd13cdfcf" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Amount &amp; Refundability:</strong> Tennessee sets no statutory dollar cap on security deposits (typically <code><strong>1</strong></code><strong> month&#x27;s rent</strong>). Any deposit not explicitly designated in the written rental agreement as <strong>non-refundable</strong> is legally <strong>refundable</strong>.</li></ul><ul id="42a8ac6a-aab1-809c-94a2-daea8abc2f44" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Required Move-In Disclosures &amp; Separate Account:</strong> Deposits must be held in a <strong>separate bank/escrow account</strong> used exclusively for security deposits, and the landlord must provide a written rental agreement, a <strong>signed move-in property condition checklist</strong>, and the <strong>name and address (location)</strong> of the financial institution holding the deposit.</li></ul><ul id="42a8ac6a-aab1-80b9-963b-dc060dc317f5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Itemized Deductions &amp; Return Timelines:</strong><ul id="42a8ac6a-aab1-802b-8253-f3a70a1d398b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Course Summary Rule:</em> States a <code><strong>10</strong></code><strong>day</strong> timeline from lease termination to return the security deposit along with a written, itemized statement explaining any deductions.</li></ul><ul id="42a8ac6a-aab1-8087-856d-f4ac3dbfca7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Current Statutory Rule (</em><em><code>T.C.A. § 66-28-301(g)</code></em><em>):</em> Under the current Tennessee Code, a landlord must refund any unclaimed deposit balance within <code><strong>30</strong></code><strong> days</strong> after the tenant vacates/abandons the premises (or within <code><strong>7</strong></code><strong> days</strong> after a new tenant takes possession), after providing notice of the tenant&#x27;s right to a mutual move-out inspection within <code>5</code> days of intent-to-vacate notice (conducted at move-out or within <code>4</code> calendar days). <em>(For exam purposes, know the </em><em><code><strong>10</strong></code></em><em><strong>day</strong></em><em> figure taught in your course material alongside the current statutory </em><em><code><strong>30</strong></code></em><em><strong>day / </strong></em><em><code><strong>7</strong></code></em><em><strong>day`</strong></em><em> rules.)</em></li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-806e-aed9-ed9c1368d3b7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Maintaining Fit Premises &amp; Five Types of Property Maintenance (</strong><code><strong>T.C.A. § 66-28-304</strong></code><strong>):</strong><table id="42a8ac6a-aab1-8071-8628-c9d4aa92a9a8" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-808f-993e-ddc7cf9625f0" dir="ltr"><td id="Lh@H" class=""><strong>Maintenance / Improvement Type</strong></td><td id="jEqo" class=""><strong>Definition &amp; Purpose</strong></td><td id="yGKR" class=""><strong>Example</strong></td></tr><tr id="42a8ac6a-aab1-8040-8ccf-ff6c5904aced" dir="ltr"><td id="Lh@H" class=""><strong>1. Preventative Maintenance</strong></td><td id="jEqo" class="">Proactive inspections and servicing to stop costly breakdowns before they happen.</td><td id="yGKR" class="">Inspecting the roof periodically for wear or leaks.</td></tr><tr id="42a8ac6a-aab1-808f-b158-ebe2ed1d634a" dir="ltr"><td id="Lh@H" class=""><strong>2. Routine Maintenance</strong></td><td id="jEqo" class="">Regular, recurring day-to-day upkeep of grounds, common areas, and building systems.</td><td id="yGKR" class="">Trimming hedges, mowing lawns, and cleaning common hallways.</td></tr><tr id="42a8ac6a-aab1-8019-b955-e6c191f1665d" dir="ltr"><td id="Lh@H" class=""><strong>3. Corrective Maintenance</strong></td><td id="jEqo" class="">Reactive repairs fixing broken, damaged, or malfunctioning items to restore habitability.</td><td id="yGKR" class="">Repairing a broken windowpane or fixing a leaking pipe.</td></tr><tr id="42a8ac6a-aab1-80c5-ad6d-dfc2f265966c" dir="ltr"><td id="Lh@H" class=""><strong>4. Cosmetic Maintenance</strong></td><td id="jEqo" class="">Surface refreshes that improve visual appeal and marketability without altering structure.</td><td id="yGKR" class="">Painting the front door or refreshing interior wall paint.</td></tr><tr id="42a8ac6a-aab1-809c-9e83-cc5a3ddfab04" dir="ltr"><td id="Lh@H" class=""><strong>5. Capital Improvement</strong></td><td id="jEqo" class="">Permanent structural additions or major upgrades that enhance property value or extend useful life.</td><td id="yGKR" class="">Building a swimming pool or installing a new roof.</td></tr></tbody></table></li></ul></li></ul><ul id="42a8ac6a-aab1-8030-b73c-c07dc84e3af4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Landlord&#x27;s Lawful Grounds for Entry (</strong><code><strong>T.C.A. § 66-28-403</strong></code><strong>):</strong> Landlords may not enter an occupied dwelling arbitrarily, and tenants may not unreasonably withhold consent when entry is for:<ol type="1" id="42a8ac6a-aab1-802c-a45b-f945926f54d6" class="numbered-list" start="1" dir="auto"><li><strong>Maintenance &amp; Repairs:</strong> A tenant&#x27;s maintenance request grants permission to enter during reasonable hours upon notifying the tenant; scheduled non-emergency repairs require at least <code><strong>24</strong></code><strong> hours&#x27; advance notice</strong>.</li></ol><ol type="1" id="42a8ac6a-aab1-80b6-a8a0-f63c5e6d6742" class="numbered-list" start="2" dir="auto"><li><strong>Showing the Unit:</strong> When a tenant is scheduled to move out (within the final <code>30</code> days of the lease), the landlord may show the unit to prospective tenants upon at least <code><strong>24</strong></code><strong> hours&#x27; advance notice</strong>.</li></ol><ol type="1" id="42a8ac6a-aab1-8023-b86e-e34a83c398a6" class="numbered-list" start="3" dir="auto"><li><strong>Emergencies:</strong> Immediate entry <strong>without prior notice or permission</strong> when an emergency (such as a fire, burst pipe, or flood) threatens property damage or personal safety.</li></ol></li></ul><ul id="42a8ac6a-aab1-8077-878a-ea16385a9b40" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tenant Obligations, Enforceable Rules &amp; Rent Payment (</strong><code><strong>T.C.A. §§ 66-28-201</strong></code><strong>, </strong><code><strong>66-28-401</strong></code><strong> &amp; </strong><code><strong>66-28-402</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-80a6-b783-e8c785d9ccf8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Maintaining the Dwelling Unit (</strong><code><strong>T.C.A. § 66-28-401</strong></code><strong>):</strong> Beyond <strong>normal wear and tear</strong>, the tenant must return the property in the same condition as at move-in by:<ul id="42a8ac6a-aab1-807b-8ab6-f52b3848eec7" class="bulleted-list" dir="auto"><li style="list-style-type:square">Keeping the unit clean and sanitary and disposing of garbage/waste properly;</li></ul><ul id="42a8ac6a-aab1-8031-b03c-c3890f1c2e93" class="bulleted-list" dir="auto"><li style="list-style-type:square">Operating all electrical, gas, and plumbing fixtures properly and keeping them clean;</li></ul><ul id="42a8ac6a-aab1-801c-a2c2-d5532ba92162" class="bulleted-list" dir="auto"><li style="list-style-type:square">Preventing guests from deliberately or negligently damaging, defacing, destroying, or removing structural elements or fixtures; and</li></ul><ul id="42a8ac6a-aab1-80a8-a165-dab9f0b20dd6" class="bulleted-list" dir="auto"><li style="list-style-type:square">Using rooms and areas only for their intended purposes (e.g., cooking in the kitchen, sleeping in bedrooms).</li></ul></li></ul><ul id="42a8ac6a-aab1-809d-be37-f64a9df5b9bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Enforceable Landlord Rules &amp; Regulations (</strong><code><strong>T.C.A. § 66-28-402</strong></code><strong>):</strong> Rules adopted by a landlord are valid and enforceable only if they:<ol type="1" id="42a8ac6a-aab1-80b1-9635-ce132aaf33df" class="numbered-list" start="1" dir="auto"><li>Clearly inform tenants of what is permitted/prohibited and how to comply;</li></ol><ol type="1" id="42a8ac6a-aab1-808f-b02b-f38d94811b94" class="numbered-list" start="2" dir="auto"><li>Promote tenant safety, convenience, or welfare;</li></ol><ol type="1" id="42a8ac6a-aab1-8068-9507-dd9c8f66c66f" class="numbered-list" start="3" dir="auto"><li>Preserve and protect the landlord&#x27;s property from abuse;</li></ol><ol type="1" id="42a8ac6a-aab1-8058-b333-f7d167685e17" class="numbered-list" start="4" dir="auto"><li>Fairly allocate shared services and facilities among tenants; and</li></ol><ol type="1" id="42a8ac6a-aab1-8098-8422-e91768dd4c5d" class="numbered-list" start="5" dir="auto"><li>Apply to all tenants equally in a non-discriminatory manner.</li></ol></li></ul><ul id="42a8ac6a-aab1-80c6-8ad0-fe252b4385d8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Rent Due Date &amp; </strong><code><strong>5</strong></code><strong>Day Statutory Grace Period (</strong><code><strong>T.C.A. § 66-28-201(d)</strong></code><strong>):</strong> Tenants must pay rent on time per the lease; rent is delinquent if unpaid after a mandatory <code><strong>5</strong></code><strong>day grace period</strong> following the due date (excluding Sundays and legal holidays if day <code>5</code> falls on one), after which lawful late fees (capped at <code><strong>10%</strong></code> of the past-due rent) or eviction notices may follow.</li></ul></li></ul><ul id="42a8ac6a-aab1-8081-b141-e2ee05491108" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Overview: Landlord vs. Tenant</strong><figure id="42a8ac6a-aab1-80b9-aaa4-ee4a52b3177f" class="image" data-notion-image="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image%201.png" dir="ltr"><a href="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image%201.png"><img style="width:432px" src="Chapter%203%20-%20Tennessee%20Uniform%20Residential%20Landlord/image%201.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-80db-b65f-e3a7e325f082" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Landlord Non-Compliance &amp; Tenant Remedies (</strong><code><strong>T.C.A. §§ 66-28-501</strong></code><strong> &amp; </strong><code><strong>66-28-502</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-8017-80ce-ef6ecf515cb7" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Prerequisites Before Exercising Tenant Remedies:</strong><ol type="1" id="42a8ac6a-aab1-80d1-be39-fe33eb53638d" class="numbered-list" start="1" dir="auto"><li>The property fails to meet legal standards of <strong>habitability</strong> (health and safety);</li></ol><ol type="1" id="42a8ac6a-aab1-802f-97ae-feba1d7fa203" class="numbered-list" start="2" dir="auto"><li>The defect was <strong>not</strong> caused by the deliberate or negligent act of the tenant, the tenant&#x27;s family, guest, or pet;</li></ol><ol type="1" id="42a8ac6a-aab1-8056-9feb-c2a0d6656cfd" class="numbered-list" start="3" dir="auto"><li>The tenant gave <strong>written notice</strong> to the landlord specifying the needed repairs/breach; and</li></ol><ol type="1" id="42a8ac6a-aab1-80a9-8a63-f69f8e93ff31" class="numbered-list" start="4" dir="auto"><li>The tenant allowed the landlord a <strong>reasonable period (</strong><code><strong>14</strong></code><strong> days)</strong> to make the repairs.</li></ol></li></ul><ul id="42a8ac6a-aab1-80e9-94fb-cc0f0ca9c3b0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Tenant Options After </strong><code><strong>14</strong></code><strong> Days of Unremedied Non-Compliance:</strong><ol type="1" id="42a8ac6a-aab1-8026-b600-d03845f625b3" class="numbered-list" start="1" dir="auto"><li><strong>Repair and Deduct (</strong><code><strong>Self-Help Remedies</strong></code><strong>):</strong> Hire a licensed contractor or perform the necessary habitability repair themselves (including urgent emergency repairs), submit an <strong>itemized invoice and waiver of lien</strong>, and deduct the actual, reasonable repair cost from rent. <em>(Tenants cannot deduct costs for cosmetic upgrades or damage they/their guests caused.)</em></li></ol><ol type="1" id="42a8ac6a-aab1-8031-ab9a-d064c8d33d44" class="numbered-list" start="2" dir="auto"><li><strong>Terminate the Lease (</strong><code><strong>14</strong></code><strong>Day Notice):</strong> Give <code><strong>14</strong></code><strong> days&#x27; written notice</strong> of intent to vacate and terminate the rental agreement, entitling the tenant to recover prepaid rent and any refundable security deposit.</li></ol><ol type="1" id="42a8ac6a-aab1-8004-a25e-f654327191e5" class="numbered-list" start="3" dir="auto"><li><strong>Withhold Rent / Essential-Services Remedies:</strong> Withhold all or part of rent (or procure reasonable substitute housing / recover diminished rental value) when the landlord fails to supply essential habitability services—<strong>running water, utilities, reasonable hot water, heat, or air conditioning</strong>.</li></ol></li></ul></li></ul><ul id="42a8ac6a-aab1-8037-bd1b-f39b2d4fb0fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tenant Non-Compliance, Notice Periods &amp; Eviction Rules (</strong><code><strong>T.C.A. §§ 66-28-505</strong></code><strong> &amp; </strong><code><strong>66-28-517</strong></code><strong>)</strong><table id="42a8ac6a-aab1-807e-ac3f-ca235a08a69b" class="simple-table" dir="ltr"><tbody><tr id="42a8ac6a-aab1-8098-9bc3-eb0f31cfee2b" dir="ltr"><td id="P\:u" class=""><strong>Tenant Violation</strong></td><td id="k&gt;e?" class=""><strong>Statutory Notice &amp; Cure Period</strong></td><td id="oqxV" class=""><strong>Eviction &amp; Legal Remedies</strong></td></tr><tr id="42a8ac6a-aab1-800f-92bf-c9353ac916a1" dir="ltr"><td id="P\:u" class=""><strong>1. Illegal Activity &amp; Violent/Dangerous Conduct</strong></td><td id="k&gt;e?" class="">• <code><strong>3</strong></code><strong>-day written notice</strong> to vacate (no right to cure) for serious criminal activity (gang- or drug-related acts), violent acts, or real and present danger to health, safety, or property.<br/><br/>• Also covers unauthorized/illegal property use violating lease, zoning, or building codes (e.g., operating a commercial office in a residential unit).</td><td id="oqxV" class="">• Landlord may file an eviction lawsuit (<code>unlawful detainer</code> / <code>detainer warrant</code>) immediately after the <code>3</code>-day notice expires.</td></tr><tr id="42a8ac6a-aab1-8058-8935-d7aaa861e15b" dir="ltr"><td id="P\:u" class=""><strong>2. Unsanitary Conditions / Lease Breaches (</strong><code><strong>Keep It Clean</strong></code><strong>)</strong></td><td id="k&gt;e?" class="">• <code><strong>14</strong></code><strong>-day written notice</strong> detailing health/safety sanitation violations or damage beyond normal wear and tear (or immediate cure in emergencies), followed by a <code><strong>3</strong></code><strong>-day notice</strong> to vacate if uncured (and <code><strong>7</strong></code><strong>-day notice</strong> with no cure right if the same breach recurs within <code>6</code> months).</td><td id="oqxV" class="">• Landlord may pursue eviction in court and recover repair damages, rent for the remaining lease term, and reasonable attorney&#x27;s fees.</td></tr><tr id="42a8ac6a-aab1-8010-8d3a-dafd561c15b1" dir="ltr"><td id="P\:u" class=""><strong>3. Non-Payment of Rent</strong></td><td id="k&gt;e?" class="">• Rent is delinquent after the <code><strong>5</strong></code><strong>-day statutory grace period</strong>; landlord gives notice of nonpayment and may assess lawful late fees (note: written leases in URLTA counties may waive further default notice after the <code>5</code>-day grace period expires).</td><td id="oqxV" class="">• Landlord files a <strong>detainer warrant / unlawful detainer action</strong>; if the court rules for the landlord, it issues a <strong>Writ of Restitution (Writ of Possession)</strong> authorizing the county sheriff to remove the tenant.<br/><br/>• <strong>Self-Help Eviction Strictly Illegal:</strong> Landlords may <strong>never</strong> change locks or shut off utilities to force a tenant out.</td></tr></tbody></table></li></ul><ul id="42a8ac6a-aab1-80c7-843c-df9efffcb0bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Periodic Tenancy &amp; Termination Notice Rules (</strong><code><strong>T.C.A. §§ 66-28-201</strong></code><strong> &amp; </strong><code><strong>66-28-512</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-807f-a003-d861ab1bff95" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>How Periodic Tenancy Works:</strong> A periodic tenancy automatically renews from period to period (<code>1</code> week up to <code>1</code> year) unless either party gives proper termination notice. In Tennessee, a residential tenancy without a specified fixed term is presumed to be <strong>month-to-month</strong> by default (putting terms in writing is strongly recommended).</li></ul><ul id="42a8ac6a-aab1-80fa-85b2-d091992dea5a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Mandatory Termination Notice Without a Specific End Date:</strong><ul id="42a8ac6a-aab1-800f-95f7-d706c44b9486" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Week-to-week tenancy:</strong> At least <code><strong>10</strong></code><strong> days&#x27; written notice</strong> prior to the termination date specified in the notice.</li></ul><ul id="42a8ac6a-aab1-8048-98fd-c19f52cead7d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Month-to-month tenancy:</strong> At least <code><strong>30</strong></code><strong> days&#x27; written notice</strong> prior to the periodic rental date specified in the notice.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-801c-8de6-c6825fadd97e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Legal Abandonment &amp; Disposition of Abandoned Property (</strong><code><strong>T.C.A. §§ 66-28-405</strong></code><strong> &amp; </strong><code><strong>66-28-507</strong></code><strong>)</strong><ul id="42a8ac6a-aab1-809b-8b35-f88eb5085037" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Legal Triggers Defining Abandonment:</strong> A rental unit is legally presumed abandoned when at least one of the following occurs:<ol type="1" id="42a8ac6a-aab1-80d6-a2d5-d182c595cc44" class="numbered-list" start="1" dir="auto"><li><strong>Unpaid Rent + Empty Unit (</strong><code><strong>15</strong></code><strong> Days):</strong> The tenant is <code><strong>15</strong></code><strong> days past due</strong> on rent <strong>and</strong> none of the tenant&#x27;s personal property remains in the unit (or factual evidence shows permanent departure);</li></ol><ol type="1" id="42a8ac6a-aab1-802b-9da9-dbd79cd92443" class="numbered-list" start="2" dir="auto"><li><strong>Unreported Extended Absence (</strong><code><strong>7</strong></code><strong> Days):</strong> The tenant is absent from the unit for at least <code><strong>7</strong></code><strong> days</strong> without notifying the landlord when the written lease requires advance notice of extended absences; or</li></ol><ol type="1" id="42a8ac6a-aab1-8017-9f3b-d35f19e3f97e" class="numbered-list" start="3" dir="auto"><li><strong>Unpaid Rent + Extended Absence (</strong><code><strong>30</strong></code><strong> Days):</strong> The tenant is behind on rent, has been absent for at least <code><strong>30</strong></code><strong> days</strong>, and there is no reasonable evidence of continued occupancy aside from personal belongings left behind.</li></ol></li></ul><ul id="42a8ac6a-aab1-8053-a9cb-c448f9417414" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Post-Abandonment &amp; Eviction Procedures:</strong><ul id="42a8ac6a-aab1-80aa-9ec4-c2ef35aae23e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Upon lawful abandonment or court eviction, the landlord retakes possession, applies the forfeited security deposit toward unpaid rent and cleaning/re-renting costs (while still required under <code>URLTA</code> to use reasonable efforts to re-rent at fair market value).</li></ul><ul id="42a8ac6a-aab1-8051-a0a4-d2a6c85e2ca8" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Personal Belongings Left Behind (</strong><code><strong>T.C.A. § 66-28-405(c)</strong></code><strong>):</strong> Under current Tennessee statute, before disposing of abandoned belongings, the landlord must post and mail a <code><strong>10</strong></code><strong>day notice</strong> of intent to re-enter/remove property, store the items safely for <code><strong>30</strong></code><strong> days</strong>, and—if unclaimed after <code>30</code> days—may sell, donate, or dispose of the items (applying sale proceeds to unpaid rent and storage/removal expenses). <em>(For exam purposes, remember both your course rule that the landlord may sell, donate, or dispose of abandoned items and the statutory </em><em><code>10</code></em><em>day / </em><em><code>30</code></em><em>day notice-and-storage window.)</em></li></ul></li></ul></li></ul></div><div id="42a8ac6a-aab1-8053-b912-e81ed5940122" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42a8ac6a-aab1-805f-aa2d-e058a2ee3522" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42a8ac6a-aab1-80c8-9713-f73844f4d8a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Landlord and Tenant Obligations</strong><ul id="42a8ac6a-aab1-80ae-a6c9-ed56894087a4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Under the Tennessee Uniform Landlord and Tenant Act, landlords and tenants each have specific obligations they must follow.</li></ul><figure id="42a8ac6a-aab1-8077-be50-cb3ceeffcd80" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/WAREPL_LandlordObligationsVSTenantObligations_17631.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/WAREPL_LandlordObligationsVSTenantObligations_17631.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/WAREPL_LandlordObligationsVSTenantObligations_17631.png"/></a></figure></li></ul><ul id="42a8ac6a-aab1-80ca-8e1f-e9fdf7e7da90" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Landlord Non-compliance</strong><ul id="42a8ac6a-aab1-80fe-8285-fa80c0c6e67c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">If a landlord does not fulfill the obligations outlined in the Landlord and Tenant Act and the issue has a negative impact on the health and safety of the tenants, a written notice can be given to the landlord that informs the landlord of the issue. The landlord will then have <strong>14 days</strong> to remedy the issue.</li></ul><ul id="42a8ac6a-aab1-80b2-801f-d5e31d90650b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">If the landlord does not remedy the issue(s) within 14 days of receiving a written notice, one of three things can happen:<ul id="42a8ac6a-aab1-8096-85b7-e4486eea72dc" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>The tenant may repair the problem</strong> themselves and deduct the cost of repairs from their rent payment.</li></ul><ul id="42a8ac6a-aab1-8010-8c77-cd146b40ada4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>The tenant may move out</strong> of the property and return all keys to the landlord.</li></ul><ul id="42a8ac6a-aab1-8024-8df0-fff4b2dea134" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>The tenant may withhold all or some of the rent</strong> if the landlord doesn&#x27;t fix defects that interfere with habitability.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-8029-9795-ee0b7a201acc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tenant Non-compliance</strong><ul id="42a8ac6a-aab1-8009-b3c2-e0c64f74a2ea" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The actions by a tenant that violate the obligations in the Landlord and Tenant Act and can lead to the termination of a lease are:<ul id="42a8ac6a-aab1-80d2-9e2e-e29eda0d107a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Criminal activity</li></ul><ul id="42a8ac6a-aab1-80f4-9451-cf08682179cb" class="bulleted-list" dir="auto"><li style="list-style-type:square">Failure to keep their unit clean and sanitary</li></ul><ul id="42a8ac6a-aab1-801f-aa44-f177d9af64fc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Failure to pay rent</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-80a4-b836-f9c4fb92f7d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Periodic Tenancy</strong><ul id="42a8ac6a-aab1-8028-bff4-e7f5ebe10eab" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>In Tennessee, the length of a lease can be anywhere from one week to one year</strong>. A periodic tenancy (or periodic estate) exists for a fixed time period and automatically renews at the end of that time period unless the tenant or landlord acts to stop it.</li></ul></li></ul><ul id="42a8ac6a-aab1-8022-bba6-c3f99305c003" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In Tennessee, all leases are assumed to be month-to-month unless otherwise specified. While not required, it is still a good idea to get the terms of a month-to-month lease in writing.<ul id="42a8ac6a-aab1-80d0-9abb-e8c1537b1dd3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Tennessee has some specific rules about how much <strong>notice</strong> must be given to terminate a tenancy without a specific end date (also called &quot;tenancy without specific term&quot;):<ul id="42a8ac6a-aab1-8055-9d80-e0efe26abbde" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>A week-to-week tenant</strong> must give at least 10 days&#x27; notice.</li></ul><ul id="42a8ac6a-aab1-8081-bcab-d8fcc60aa017" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>A month-to-month tenant</strong> must give at least 30 days&#x27; notice.</li></ul></li></ul></li></ul><ul id="42a8ac6a-aab1-8019-add7-cd676751a321" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Abandonment</strong><ul id="42a8ac6a-aab1-80dd-8d89-c05fbb69e19f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A rental unit has to meet some requirements before it can be considered abandoned. In order to be legally defined as abandoned, a rental unit must meet at least one of the following:<ul id="42a8ac6a-aab1-80de-916d-fa69ac9ebd29" class="bulleted-list" dir="auto"><li style="list-style-type:square">The tenant hasn&#x27;t paid rent for <strong>15 days</strong> past the due date, and none of the tenant&#x27;s personal property remains in the unit.</li></ul><ul id="42a8ac6a-aab1-80de-ba87-d17c8dd22245" class="bulleted-list" dir="auto"><li style="list-style-type:square">The tenant has been absent from the unit for at least <strong>seven days</strong> without notifying the landlord, and notification of extended absence is a listed requirement in the rental agreement.</li></ul><ul id="42a8ac6a-aab1-802e-8d6d-e3f7b9b7ca38" class="bulleted-list" dir="auto"><li style="list-style-type:square">The tenant is behind on their rent payment, has been absent for at least <strong>30 days</strong>, and there&#x27;s no reasonable evidence that the tenant still occupies the unit besides the presence of personal property.</li></ul><p id="42a8ac6a-aab1-800a-bcbd-c7df1a1085d0" class="" dir="auto">
+</p></li></ul></li></ul></div></div><p id="42a8ac6a-aab1-8080-b83c-d6ab821d723d" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

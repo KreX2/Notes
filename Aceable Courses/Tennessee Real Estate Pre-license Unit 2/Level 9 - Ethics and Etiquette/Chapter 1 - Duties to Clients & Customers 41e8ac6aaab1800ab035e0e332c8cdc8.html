@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 1 - Duties to Clients &amp; Customers</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-800a-b035-e0e332c8cdc8" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 1 - <strong>Duties to Clients &amp; Customers</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42b8ac6a-aab1-804b-98f2-dac1c589bc19" class="column-list" data-notion-column-list="" dir="auto"><div id="42b8ac6a-aab1-8031-b878-f56e3cefa313" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42b8ac6a-aab1-8034-bbcd-f9820850bc0c" class="" dir="auto"><strong>Laws vs. Ethics vs. Morals</strong></p><ul id="42b8ac6a-aab1-8081-a6a1-e97755753a73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">While laws, ethics, and morals all guide behavior, they originate from different authorities and carry distinct consequences:<table id="42b8ac6a-aab1-801b-aa58-c31d52a60f2a" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-80d6-a100-d96889febb12" dir="ltr"><td id="`mgn" class=""><strong>Standard</strong></td><td id="YyHq" class=""><strong>Source &amp; Authority</strong></td><td id="^rZF" class=""><strong>Core Principle</strong></td><td id="U@cO" class=""><strong>Motivation / Consequence</strong></td></tr><tr id="42b8ac6a-aab1-809c-9fb0-cb1ea28bd1ee" dir="ltr"><td id="`mgn" class=""><strong>Laws</strong></td><td id="YyHq" class="">Enforced by <strong>government</strong>; establishes a binding <code>&quot;social contract&quot;</code> that all citizens must follow.</td><td id="^rZF" class="">Legal compliance (<code>minimum legal floor</code>).</td><td id="U@cO" class="">Avoid criminal penalties (incarceration, criminal record) and civil liability/monetary damages.</td></tr><tr id="42b8ac6a-aab1-8034-bde6-fea7acfeb9c7" dir="ltr"><td id="`mgn" class=""><strong>Ethics</strong></td><td id="YyHq" class="">Agreed upon and recognized by a <strong>specific group, profession, or culture</strong>; typically sets a higher bar than the law requires.</td><td id="^rZF" class=""><code>&quot;The right thing to do&quot;</code> within a community or industry.</td><td id="U@cO" class="">Maintain professional standing, industry trust, and trade-association membership.</td></tr><tr id="42b8ac6a-aab1-8027-9411-de402fab7241" dir="ltr"><td id="`mgn" class=""><strong>Morals</strong></td><td id="YyHq" class=""><strong>Personal values</strong> derived from an individual&#x27;s conscience or belief system.</td><td id="^rZF" class=""><code>&quot;The Golden Rule&quot;</code> (treating others as you wish to be treated).</td><td id="U@cO" class="">Internal accountability to one&#x27;s own conscience and personal convictions.</td></tr></tbody></table></li></ul><ul id="42b8ac6a-aab1-8091-a021-c08b8e53305b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>NAR</strong></code><strong>&#x27;s Code of Ethics &amp; License Holder vs. </strong><code><strong>REALTOR®</strong></code><strong> Distinction</strong><ul id="42b8ac6a-aab1-808a-aef0-eb0f34ca4086" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>License Holder vs. </strong><code><strong>REALTOR®</strong></code><strong>:</strong><ul id="42b8ac6a-aab1-80c5-af5b-fe486f788ac2" class="bulleted-list" dir="auto"><li style="list-style-type:square">Passing the state exam and receiving a state license makes an individual a <strong>license holder</strong> (or licensee), <strong>not</strong> a <code>REALTOR®</code>.</li></ul><ul id="42b8ac6a-aab1-8078-8f5e-cbe1a66ab8c3" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code><strong>REALTOR®</strong></code> is a registered trademark reserved exclusively for members of the <strong>National Association of REALTORS® (</strong><code><strong>NAR</strong></code><strong>)</strong>—a private trade association that is not legally required for licensure, though most practicing agents join (and many sponsoring brokers require membership) to access the <strong>Multiple Listing Service (</strong><code><strong>MLS</strong></code><strong>)</strong>, standard forms, education, and advocacy.</li></ul><ul id="42b8ac6a-aab1-80e4-b44d-eccfa1ea3e97" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Three-Tier Association Membership:</strong> Joining typically encompasses national, state, and local boards simultaneously—for example, in Nashville, Tennessee:<ol type="1" id="42b8ac6a-aab1-80e9-8d52-d2f2b292ef30" class="numbered-list" start="1" dir="auto"><li><strong>National Association of REALTORS® (</strong><code><strong>NAR</strong></code><strong>)</strong> <em>(national)</em></li></ol><ol type="1" id="42b8ac6a-aab1-8017-9c35-e076183ba3d6" class="numbered-list" start="2" dir="auto"><li><strong>Tennessee REALTORS®</strong> <em>(state)</em></li></ol><ol type="1" id="42b8ac6a-aab1-805b-a5c3-c08a6489dbd0" class="numbered-list" start="3" dir="auto"><li><strong>Greater Nashville REALTORS®</strong> <em>(local)</em></li></ol></li></ul></li></ul><ul id="42b8ac6a-aab1-80a6-8be9-c9f82583b355" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>The </strong><code><strong>NAR</strong></code><strong> Code of Ethics and Standards of Practice:</strong><ul id="42b8ac6a-aab1-8033-ad01-f1d8fb35419a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Serves as the ethical benchmark across the entire real estate industry (influencing standards even for non-member licensees) and holds members to a <strong>higher standard of conduct than statutory law alone</strong>.</li></ul><ul id="42b8ac6a-aab1-8028-b414-ecf8ecdbc46e" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Precedence Rule (</strong><code><strong>Law Controls Over Code</strong></code><strong>):</strong> Because the Code of Ethics demands a higher standard, it rarely conflicts with state or federal law—but if a conflict ever arises between the <code>NAR</code> Code of Ethics and the law, <strong>the law always takes precedence</strong>.</li></ul><figure id="42b8ac6a-aab1-8084-8f12-d111ef8573d2" class="image" data-notion-image="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image.png" dir="ltr"><a href="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image.png"><img style="width:576px" src="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image.png"/></a></figure></li></ul></li></ul><ul id="42b8ac6a-aab1-80f3-aeff-d84ffb1906c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Structure &amp; Foundation of the </strong><code><strong>NAR</strong></code><strong> Code of Ethics</strong><ul id="42b8ac6a-aab1-8058-9fe5-f9a623454270" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Origin &amp; Updates:</strong> Adopted in <code><strong>1913</strong></code> and reviewed/updated annually (with the current <code>2026</code> edition effective January 1, 2026) to establish enforceable standards of professionalism across the real estate industry.</li></ul><ul id="42b8ac6a-aab1-80fc-ba17-e042d9f5f198" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Guiding Principle (</strong><code><strong>The Golden Rule</strong></code><strong>):</strong> Rooted in the Preamble&#x27;s principle <em>&quot;Under All Is the Land&quot;</em> and <strong>The Golden Rule</strong> (<em>&quot;Whatsoever ye would that others should do to you, do ye even so to them&quot;</em>), which informs every Article.</li></ul><ul id="42b8ac6a-aab1-809c-a44c-c859015505e8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Organization (</strong><code><strong>Preamble + 17 Articles + Standards of Practice</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80cc-9963-f1d439fe0c3c" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Articles </strong><code><strong>1</strong></code><strong>–</strong><code><strong>9</strong></code><strong>:</strong> Duties to <strong>Clients and Customers</strong></li></ul><ul id="42b8ac6a-aab1-80ff-b84e-f552d6d5b06b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Articles </strong><code><strong>10</strong></code><strong>–</strong><code><strong>14</strong></code><strong>:</strong> Duties to the <strong>Public</strong></li></ul><ul id="42b8ac6a-aab1-8081-9a9d-f2d4352ddf02" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Articles </strong><code><strong>15</strong></code><strong>–</strong><code><strong>17</strong></code><strong>:</strong> Duties to <strong>REALTORS®</strong></li></ul></li></ul><ul id="42b8ac6a-aab1-8080-a0eb-e399cace3ea3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Articles vs. Standards of Practice (</strong><code><strong>Enforcement Rule</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-805b-8061-f6cf418ec6dc" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Articles (</strong><code><strong>Rules</strong></code><strong>):</strong> Broad binding obligations—a REALTOR® can be formally charged and disciplined <strong>only</strong> for violating one or more of the <strong>17 Articles</strong>.</li></ul><ul id="42b8ac6a-aab1-80fa-856e-e430f8903e8e" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Standards of Practice (</strong><code><strong>Guidelines</strong></code><strong>):</strong> Specific interpretations and real-world applications supporting each Article; they may be cited <strong>only in support of</strong> an Article violation, never as standalone charges.</li></ul></li></ul><ul id="42b8ac6a-aab1-80de-9b2f-ca2c3d2bed29" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Dual Discipline (</strong><code><strong>NAR</strong></code><strong> + </strong><code><strong>TREC</strong></code><strong>):</strong> Many Code of Ethics Articles overlap directly with <code><strong>TREC</strong></code><strong> Rules of Conduct (</strong><code><strong>Chapter 1260-02</strong></code><strong>)</strong> and Tennessee license law. If a REALTOR® violates a provision covered by both, they face <strong>separate discipline from both their REALTOR® association</strong> (fines up to <code>$15,000</code>, reprimand, mandatory education, or membership suspension/expulsion) <strong>and </strong><code><strong>TREC</strong></code> (civil penalties, reprimand, suspension, or license revocation).</li></ul></li></ul><ul id="42b8ac6a-aab1-8005-a759-dd1d361b77e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Summary of All </strong><code><strong>17</strong></code><strong> Articles of the </strong><code><strong>NAR</strong></code><strong> Code of Ethics</strong><figure id="42b8ac6a-aab1-80b0-8958-f40c6a61a8c7" class="image" data-notion-image="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%201.png" dir="ltr"><a href="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%201.png"><img style="width:432px" src="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%201.png"/></a></figure><figure id="42b8ac6a-aab1-8027-b248-c0b42dd32ea4" class="image" data-notion-image="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%202.png" dir="ltr"><a href="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%202.png"><img style="width:432px" src="Chapter%201%20-%20Duties%20to%20Clients%20&amp;%20Customers/image%202.png"/></a></figure></li></ul><ul id="42b8ac6a-aab1-8055-bc89-ed90cb85fecf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Section I of the </strong><code><strong>NAR</strong></code><strong> Code of Ethics: Duties to Clients and Customers (</strong><code><strong>Articles 1–9</strong></code><strong>)</strong><ul id="42b8ac6a-aab1-80e0-a3f5-c8eac8238b88" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Articles <code>1</code> through <code>9</code> govern how REALTORS® protect client interests, disclose conflicts or material facts, cooperate with peers, safeguard escrow money, and document transactions in writing—often overlapping directly with Tennessee Real Estate Commission (<code>TREC</code>) Rules of Conduct (<code>Chapter 1260-02</code>).</li></ul><table id="42b8ac6a-aab1-8056-b86b-c9acdddbedd7" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-80f2-ad4f-e0ab853880ab" dir="ltr"><td id="^sRl" class=""><strong>Article &amp; Core Rule</strong></td><td id="_kSb" class=""><strong>Key Standards of Practice &amp; Practical Applications</strong></td><td id="P@Fo" class=""><strong>Overlapping TREC Rule of Conduct</strong></td></tr><tr id="42b8ac6a-aab1-800f-aa2d-fa628b1e5606" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>1</strong></code><strong>: Protect &amp; Promote Client Interests (</strong><code><strong>Treat All Parties Honestly</strong></code><strong>)</strong></td><td id="_kSb" class="">• <strong>Applies Everywhere (</strong><code><strong>1-1</strong></code><strong>, </strong><code><strong>1-2</strong></code><strong>):</strong> Binds REALTORS® even when acting as a principal and across all in-person or electronic communications.<br/><br/>• <strong>Honest Pricing &amp; Marketing (</strong><code><strong>1-3</strong></code><strong>, </strong><code><strong>1-4</strong></code><strong>):</strong> Never inflate a CMA/valuation to win a listing or promise illusory buyer savings.<br/><br/>• <strong>Dual Representation (</strong><code><strong>1-5</strong></code><strong>):</strong> Allowed only after full disclosure and informed consent of both parties.<br/><br/>• <strong>Offer Presentation (</strong><code><strong>1-6</strong></code><strong>–</strong><code><strong>1-8</strong></code><strong>):</strong> Submit all offers/counteroffers objectively and quickly; continue submitting offers to a seller/landlord <strong>until closing</strong> (unless waived in writing); submit offers for a buyer/tenant until acceptance.<br/><br/>• <strong>Confidentiality &amp; Property Care (</strong><code><strong>1-9</strong></code><strong>–</strong><code><strong>1-11</strong></code><strong>):</strong> Keep client info confidential even after agency ends; manage property competently with regard for tenant health/safety and protect against foreseeable losses.<br/><br/>• <strong>Compensation &amp; Access (</strong><code><strong>1-12</strong></code><strong>–</strong><code><strong>1-16</strong></code><strong>):</strong> Disclose compensation and broker-cooperation policies in listing/buyer agreements; never tie valuation fees to appraised value; disclose existing offers only with seller approval; never allow unauthorized property access.</td><td id="P@Fo" class=""><code><strong>Rule 1260-02-.08</strong></code><strong>:</strong> Must promptly tender every written offer to purchase or sell obtained on a property until a contract is signed by all parties.</td></tr><tr id="42b8ac6a-aab1-808c-91cd-f5f14d387042" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>2</strong></code><strong>: Avoid Misrepresentation, Exaggeration &amp; Concealment</strong></td><td id="_kSb" class="">• <strong>Scope of Duty (</strong><code><strong>2-1</strong></code><strong>):</strong> Must disclose adverse factors reasonably apparent within real estate licensing expertise, but <strong>not</strong> obligated to discover hidden <strong>latent defects</strong>, advise outside real estate licensing scope, or disclose facts made confidential by state agency law.<br/><br/>• <strong>No False Consideration (</strong><code><strong>2-4</strong></code><strong>):</strong> Never name false consideration on any document (except obviously nominal consideration).<br/><br/>• <strong>Non-Material Facts (</strong><code><strong>2-5</strong></code><strong>):</strong> Factors defined as non-material by law (e.g., psychological stigmas) are not <code>&quot;pertinent&quot;</code> under Article <code>2</code>.<br/><br/>• <em>Example:</em> Concealing that an adjacent park was sold to become a hotel violates Article <code>2</code>.</td><td id="P@Fo" class=""><code><strong>T.C.A. §§ 62-13-312</strong></code><strong> &amp; </strong><code><strong>62-13-403</strong></code><strong>:</strong> Duty to disclose known adverse material facts and avoid misrepresentation.</td></tr><tr id="42b8ac6a-aab1-8068-b828-fb6c15283093" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>3</strong></code><strong>: Cooperate With Other Brokers</strong></td><td id="_kSb" class="">• <strong>Cooperation vs. Compensation (</strong><code><strong>3-1</strong></code><strong>–</strong><code><strong>3-4</strong></code><strong>):</strong> Must cooperate with other brokers when in the client&#x27;s best interest—cooperation does <strong>not</strong> require sharing commissions; any compensation change must be communicated <strong>before</strong> an offer is submitted (and cannot be unilaterally altered afterward, though mutual modification is allowed); disclose dual/variable-rate commission arrangements.<br/><br/>• <strong>Disclosure &amp; Access (</strong><code><strong>3-5</strong></code><strong>–</strong><code><strong>3-9</strong></code><strong>):</strong> Subagents must promptly disclose pertinent facts; disclose accepted offers (including those with unresolved contingencies) to inquiring brokers; disclose REALTOR® status and interest when seeking property info; never misrepresent showing availability or violate owner access rules.<br/><br/>• <strong>Client Best Interest &amp; Fair Housing (</strong><code><strong>3-10</strong></code><strong>, </strong><code><strong>3-11</strong></code><strong>):</strong> Follow lawful client showing instructions, but never refuse to cooperate based on another broker&#x27;s protected class.</td><td id="P@Fo" class=""><code><strong>T.C.A. § 62-13-312(b)</strong></code><strong> &amp; Fair Housing Laws:</strong> Prohibits discriminatory refusal to deal or misrepresenting property availability.</td></tr><tr id="42b8ac6a-aab1-80db-9d46-fb65a2d7776e" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>4</strong></code><strong>: Disclose Ownership or Personal Interest in Transactions</strong></td><td id="_kSb" class="">• <strong>Written Pre-Signing Disclosure:</strong> REALTORS® with a present ownership interest—or contemplated future interest to buy or lease—must disclose that interest <strong>in writing</strong> to all parties <strong>before any agreement is signed</strong>.<br/><br/>• <strong>Covered Relationships (</strong><code><strong>4-1</strong></code><strong>):</strong> Applies when representing <strong>yourself</strong>, an <strong>immediate family member</strong>, your <strong>firm or any broker/agent of your firm</strong>, or an <strong>entity</strong> in which you or immediate family hold a legal interest <em>(e.g., Murphy secretly representing his sister Fiona to buy his seller&#x27;s dome home at a </em><em><code>$40,000</code></em><em> discount)</em>.<br/><br/>• <strong>Scope of Disclosure (</strong><code><strong>4-2</strong></code><strong>):</strong> Must disclose that the interest exists, though not required to reveal the client&#x27;s specific identity or exact nature of the interest.</td><td id="P@Fo" class=""><code><strong>Rule 1260-02-.11</strong></code><strong>:</strong> All licensees must identify themselves as a licensee when buying or selling property for themselves.</td></tr><tr id="42b8ac6a-aab1-8012-9f57-e219fd1ecb62" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>5</strong></code><strong>: Disclose Interest Before Providing Professional Services</strong></td><td id="_kSb" class="">• Must disclose any present or contemplated personal interest or benefit to all affected parties <strong>before</strong> providing professional services, CMAs, or appraisals <em>(e.g., disclosing partial ownership before preparing a CMA, and never under-appraising a rental so you can lease it cheaply yourself)</em>.</td><td id="P@Fo" class=""><code><strong>T.C.A. § 62-13-312(b)(4)</strong></code><strong>:</strong> Prohibits acting for more than one party or having an undisclosed personal interest in a transaction.</td></tr><tr id="42b8ac6a-aab1-801a-96ab-ed8cf9de7418" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>6</strong></code><strong>: Disclose Financial Benefits, Rebates &amp; Affiliated Services</strong></td><td id="_kSb" class="">• Never accept any commission, rebate, or profit on expenditures made for a client without the client&#x27;s full knowledge and consent.<br/><br/>• <strong>Affiliated Business Disclosure (</strong><code><strong>6-1</strong></code><strong>):</strong> Must disclose any direct or indirect financial benefit <strong>at the time of recommending</strong> third-party products or services (homeowner&#x27;s insurance, home warranties, lenders, title companies, contractors/landscapers).<br/><br/>• <strong>Exception:</strong> Standard <strong>broker-to-broker real estate referral fees</strong> do not require disclosure under Article <code>6</code>.</td><td id="P@Fo" class=""><code><strong>T.C.A. § 62-13-312(b)(11)</strong></code><strong> &amp; </strong><code><strong>RESPA</strong></code><strong>:</strong> Prohibits undisclosed kickbacks, rebates, or unauthorized compensation.</td></tr><tr id="42b8ac6a-aab1-8089-9a59-c8b53fb0863c" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>7</strong></code><strong>: No Compensation From More Than One Party Without Informed Consent</strong></td><td id="_kSb" class="">• Never accept compensation from more than one party in a transaction—even where permitted by law—without full disclosure to all parties and the <strong>informed consent</strong> of your client(s) <em>(e.g., collecting both a landlord commission and an undisclosed tenant finder&#x27;s fee violates Article </em><em><code>7</code></em><em>)</em>.</td><td id="P@Fo" class=""><code><strong>T.C.A. § 62-13-312(b)(7)</strong></code><strong> &amp; </strong><code><strong>(11)</strong></code><strong>:</strong> Requires informed consent for dual compensation/representation and prohibits outside payments without principal broker authorization.</td></tr><tr id="42b8ac6a-aab1-808d-a7bf-e7a5bd844ad1" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>8</strong></code><strong>: Maintain Separate Escrow / Trust Accounts</strong></td><td id="_kSb" class="">• Keep all client monies, earnest money, security deposits, and trust funds in a <strong>designated special account</strong> at an appropriate financial institution strictly separate from personal or business operating funds.<br/><br/>• Prohibits <strong>commingling</strong> (mixing client funds with personal/operating funds) and <strong>conversion</strong> (spending client funds for unauthorized purposes).</td><td id="P@Fo" class=""><code><strong>Rule 1260-02-.09</strong></code><strong>:</strong> Principal broker must maintain a separate escrow/trustee account, remains responsible for all trust money, must disburse promptly without unreasonable delay, and may never commingle funds.</td></tr><tr id="42b8ac6a-aab1-80e1-991d-e5897d4b7ec5" dir="ltr"><td id="^sRl" class=""><strong>Article </strong><code><strong>9</strong></code><strong>: Put All Agreements in Writing in Clear, Specific Language</strong></td><td id="_kSb" class="">• Assure whenever possible that all real estate agreements (listing/buyer agreements, purchase contracts, leases) are <strong>in writing</strong> using clear, specific language, and furnish a copy to each party upon signing or initialing.<br/><br/>• <strong>Written Amendments &amp; Pre-Signing Explanation (</strong><code><strong>9-1</strong></code><strong>, </strong><code><strong>9-2</strong></code><strong>):</strong> Keep contracts current with <strong>written extensions or amendments</strong> (never rely on verbal inspection contingencies), and explain all contract terms before signing—whether executed on paper or electronically.</td><td id="P@Fo" class=""><code><strong>T.C.A. § 62-13-312(b)(8)–(9)</strong></code><strong> &amp; </strong><code><strong>Statute of Frauds</strong></code><strong>:</strong> Requires definite written terms, expiration dates, and delivery of copies to signing parties.</td></tr></tbody></table></li></ul><ul id="42b8ac6a-aab1-8043-b964-e3cbc68ae6d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Core Lessons From </strong><code><strong>Ulysses the Very Bad Agent</strong></code><strong> (</strong><code><strong>Articles 1, 2, 8 &amp; 9</strong></code><strong>)</strong><ul id="42b8ac6a-aab1-8047-8a31-d30d8241b34d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Timely &amp; Accurate Documentation (</strong><code><strong>Article 9</strong></code><strong>):</strong> Complete all transaction paperwork accurately and on time.</li></ul><ul id="42b8ac6a-aab1-806c-8692-ccb7f6209c17" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Honesty &amp; Transparency (</strong><code><strong>Articles 1 &amp; 2</strong></code><strong>):</strong> Never lie to or mislead your client.</li></ul><ul id="42b8ac6a-aab1-807a-a540-e9f3ebe8ba1b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Escrow Integrity (</strong><code><strong>Article 8</strong></code><strong>):</strong> Never hold onto money that does not belong to you or fail to deposit trust funds properly.</li></ul><ul id="42b8ac6a-aab1-80d7-a876-f900171df16e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>No Commingling or Misappropriation (</strong><code><strong>Article 8</strong></code><strong> &amp; </strong><code><strong>Rule 1260-02-.09</strong></code><strong>):</strong> Never shuffle client or escrow payments around between accounts.</li></ul></li></ul><ul id="42b8ac6a-aab1-80cb-80c3-c8893e369195" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Case Study: Duties to Clients and Customers (</strong><code><strong>Shelly vs. Claude</strong></code><strong>)</strong><ul id="42b8ac6a-aab1-80e0-be74-df3e10e7e872" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>The Scenario:</strong> Seller <strong>Shane</strong> inherits a historic home and lists it for sale. Two virtually identical full-price offers arrive at the same time with matching terms and comparable buyer qualifications—one from an <strong>in-house buyer&#x27;s agent</strong> at the listing firm and one from an <strong>outside cooperating brokerage</strong>.</li></ul><ul id="42b8ac6a-aab1-8097-aa72-d993c01e27f1" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Comparison of Agent Conduct &amp; Code of Ethics Impact:</strong><table id="42b8ac6a-aab1-801e-b0b7-e77925bb95c5" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-8094-8721-e2b4edfd6fec" dir="ltr"><td id="S:GQ" class=""><strong>Dimension</strong></td><td id="o&lt;N`" class=""><strong>Shelly (McShady Realty) — Unethical Approach</strong></td><td id="mzPy" class=""><strong>Claude (Clarity Realty) — Ethical Approach</strong></td></tr><tr id="42b8ac6a-aab1-80cc-94c4-f0ea09e157e7" dir="ltr"><td id="S:GQ" class=""><strong>What Was Done Properly</strong></td><td id="o&lt;N`" class="">• Helped the seller achieve a fair market price.<br/><br/>• Reviewed and presented both offers and all terms promptly.<br/><br/>• Replied to both offers in a timely manner.</td><td id="mzPy" class="">• Presented both offers and all material terms promptly and accurately.<br/><br/>• Treated both buyers and cooperating agents fairly and honestly.</td></tr><tr id="42b8ac6a-aab1-80e0-b6e9-eef72c93bdcf" dir="ltr"><td id="S:GQ" class=""><strong>Where the Agent Diverged</strong></td><td id="o&lt;N`" class="">• <strong>Biased Presentation (</strong><code><strong>Article 1</strong></code><strong> &amp; </strong><code><strong>Standard of Practice 1-6</strong></code><strong>):</strong> Cast the outside agent&#x27;s offer in an unfavorable light and used her influence to steer Shane toward the in-house <code>McShady Realty</code> buyer so the brokerage could keep both sides of the commission—costing Shane potential competitive upside.</td><td id="mzPy" class="">• <strong>Objective Presentation &amp; Client-First Strategy (</strong><code><strong>Article 1</strong></code><strong>, </strong><code><strong>SOP 1-6</strong></code><strong>, </strong><code><strong>Article 3</strong></code><strong>):</strong> Presented both offers neutrally without favoring his colleague at <code>Clarity Realty</code>, and recommended countering both full-price offers at <code>$525,000</code> to maximize Shane&#x27;s net proceeds.</td></tr><tr id="42b8ac6a-aab1-80c5-9bb8-df46b6833286" dir="ltr"><td id="S:GQ" class=""><strong>Outcome &amp; Ethical Standing</strong></td><td id="o&lt;N`" class="">• <strong>Ethics Complaint Filed:</strong> Violated <strong>Article </strong><code><strong>1</strong></code> (failing to protect and promote the client&#x27;s best interests above the firm&#x27;s financial self-interest) and <strong>Standard of Practice </strong><code><strong>1-6</strong></code> (failing to submit offers <strong>objectively</strong>).</td><td id="mzPy" class="">• <strong>Ethical Practice = </strong><code><strong>+$20,000</strong></code><strong> Gain:</strong> In-house buyer countered at <code>$515,000</code>, while the outside buyer countered at <code><strong>$520,000</strong></code>—giving Shane an extra <code>$20,000</code> at closing, maintaining a level playing field for all buyers, and earning Claude a higher commission ethically.</td></tr></tbody></table></li></ul></li></ul></div><div id="42b8ac6a-aab1-80dc-aa40-d59408389e9f" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42b8ac6a-aab1-8058-ba30-f7f36959956b" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><figure id="42b8ac6a-aab1-8062-9fa2-f035c6e1dccf" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeofEthics_Articles1-9.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeofEthics_Articles1-9.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeofEthics_Articles1-9.png"/></a></figure></div></div><p id="42b8ac6a-aab1-8086-ad58-d143203ee7be" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

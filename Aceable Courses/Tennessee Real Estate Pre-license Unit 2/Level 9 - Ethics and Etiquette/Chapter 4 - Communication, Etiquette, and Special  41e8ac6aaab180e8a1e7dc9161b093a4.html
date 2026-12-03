@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 4 - Communication, Etiquette, and Special Topics</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-80e8-a1e7-dc9161b093a4" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 4 - <strong>Communication, Etiquette, and Special Topics</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42b8ac6a-aab1-8097-9ae0-c7002cd92aba" class="column-list" data-notion-column-list="" dir="auto"><div id="42b8ac6a-aab1-80df-869d-c2e734a7fa49" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42b8ac6a-aab1-8015-a2c1-c62194ff3e52" class="" dir="auto"><strong>Cross-Cultural Communication &amp; Cultural Awareness in Real Estate</strong></p><ul id="42b8ac6a-aab1-80bc-a25a-e3c5637a8318" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Core Concepts:</strong><ul id="42b8ac6a-aab1-8032-a814-de4d41503b64" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Culture:</strong> The shared patterns of behavior, beliefs, values, cognitive constructs, language, religion, food, social habits, music, and arts of a group—evolving and complex, meaning individuals within the same culture never think or act identically.</li></ul><ul id="42b8ac6a-aab1-8004-b953-e9900c78c955" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Cross-Cultural Communication:</strong> The study of how people from different cultural backgrounds communicate verbally and nonverbally; anticipating similarities and differences—while recognizing your own learned cultural habits—prevents misunderstandings that can damage client relationships and business reputation.</li></ul></li></ul><ul id="42b8ac6a-aab1-80e0-8e0f-e6be39def72f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Six Common Categories of Cultural Stereotypes (</strong><code><strong>NAR</strong></code><strong> Industry Observations):</strong><ul id="42b8ac6a-aab1-8051-97c6-e2d418291193" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Stereotypes are inaccurate, simplistic generalizations that distort judgment even among well-intentioned agents:<ol type="1" id="42b8ac6a-aab1-80bc-ac8d-ff2b2ff1cded" class="numbered-list" start="1" dir="auto"><li><strong>Self-Control:</strong> Assumptions about a group&#x27;s rule-following, emotional expression/restraint, or impulse control.</li></ol><ol type="1" id="42b8ac6a-aab1-806d-b7b9-dad2189cdc1e" class="numbered-list" start="2" dir="auto"><li><strong>How They Look at Life:</strong> Assumptions about organization, societal goals, or the value placed on life.</li></ol><ol type="1" id="42b8ac6a-aab1-8009-9ad1-cd13a5675f62" class="numbered-list" start="3" dir="auto"><li><strong>Honesty and Reliability:</strong> Presuming another cultural group is less trustworthy or honest than one&#x27;s own.</li></ol><ol type="1" id="42b8ac6a-aab1-80bf-8d09-ee045d1bc949" class="numbered-list" start="4" dir="auto"><li><strong>Time:</strong> Judging other groups as wasting time, being overly obsessed with schedules, or being ruled by the clock.</li></ol><ol type="1" id="42b8ac6a-aab1-80dd-ade6-e61558b985dc" class="numbered-list" start="5" dir="auto"><li><strong>Work Ethic:</strong> Extreme generalizations characterizing others as either lazy/unmotivated or excessively work-obsessed.</li></ol><ol type="1" id="42b8ac6a-aab1-805b-8302-dd403d5a38f7" class="numbered-list" start="6" dir="auto"><li><strong>Talents and Abilities:</strong> Assuming individuals inherently possess or lack specific skills based on cultural background.</li></ol></li></ul></li></ul><ul id="42b8ac6a-aab1-8064-b9b8-e699858f335b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Reading Nonverbal Communication &amp; Body Language (</strong><code><strong>80%–90%</strong></code><strong> of Cultural Messaging)</strong><ul id="42b8ac6a-aab1-8042-bcb2-d8fc5dc4dc44" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Cross-cultural researchers <strong>Edward Hall and Mildred Hall</strong> estimate that <code><strong>80%–90%</strong></code> of culture is communicated nonverbally across six channels: <strong>eye behavior, facial gestures, hand/leg/body gestures, body orientation and posture, use of distance and touching, and tone of voice</strong>.<table id="42b8ac6a-aab1-8070-b1e5-e7a2d917e87f" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-8082-837b-f8f7468414f0" dir="ltr"><td id="AF&lt;a" class=""><strong>Nonverbal Channel</strong></td><td id="o@pq" class=""><strong>Key Real Estate Observations &amp; Cultural Nuances</strong></td></tr><tr id="42b8ac6a-aab1-8081-9c3e-dbce3992d40c" dir="ltr"><td id="AF&lt;a" class=""><strong>Hand &amp; Emblematic Gestures</strong></td><td id="o@pq" class="">• <strong>Thumbs-up:</strong> Signals approval in the U.S., but is an offensive insult in parts of Australia, Greece, and the Middle East.<br/><br/>• <code><strong>&quot;OK&quot;</strong></code><strong> Sign:</strong> Means agreement in the U.S., but can signify <code>&quot;zero&quot;</code>, money, or an obscene gesture in Brazil, Germany, and Russia.<br/><br/>• <strong>Emotional Cues:</strong> Touching the neck signals irritation; clutching hands signals impatience; tapping fingers on a table signals the listener has heard enough.</td></tr><tr id="42b8ac6a-aab1-80cb-96db-d394140eabf6" dir="ltr"><td id="AF&lt;a" class=""><strong>Eye Contact</strong></td><td id="o@pq" class="">• In many Western cultures, direct eye contact signals honesty, confidence, and attentiveness; in other cultures, sustained direct eye contact is perceived as disrespectful, aggressive, or intrusive.<br/><br/>• <strong>Best Practice:</strong> Follow the client&#x27;s lead and distribute eye contact evenly when speaking to couples or groups.</td></tr><tr id="42b8ac6a-aab1-8066-a823-f29c0dfe48b3" dir="ltr"><td id="AF&lt;a" class=""><strong>Posture, Grip &amp; Group Dynamics</strong></td><td id="o@pq" class="">• <strong>Power Displays:</strong> Standing tall, hands on hips, wide stance, or sitting in a higher seat projects dominance or impatience.<br/><br/>• <strong>Engagement Cues:</strong> Leaning forward signals interest; leaning back signals cautious interest; crossed arms indicate defensiveness; a person lagging behind during a showing may signal disinterest or internal disagreement.<br/><br/>• <strong>Handshakes:</strong> Keep handshakes firm and respectful—never a grip-strength contest.</td></tr><tr id="42b8ac6a-aab1-80ee-a3b5-dfe2a88048ec" dir="ltr"><td id="AF&lt;a" class=""><strong>Personal Space &amp; Touching</strong></td><td id="o@pq" class="">• <strong>Conversational Distance:</strong> Maintain <code><strong>2</strong></code><strong> to </strong><code><strong>4</strong></code><strong> feet</strong> of personal space as a safe baseline (allowing greater distance if the client prefers), include detached parties in the conversation, and <strong>never step physically between a couple</strong>.<br/><br/>• <strong>Touching:</strong> Best practice is <strong>no physical contact</strong> beyond a customary handshake, as touch carries vastly different meanings across cultures.</td></tr></tbody></table></li></ul></li></ul><ul id="42b8ac6a-aab1-8026-95b1-da9cb0325400" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Creating Comfort, Building Rapport &amp; </strong><code><strong>NAR</strong></code><strong>&#x27;s Pathways to Professionalism</strong><ul id="42b8ac6a-aab1-80e5-a690-f3e8fab678bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Model for Creating Cross-Cultural Comfort:</strong><ul id="42b8ac6a-aab1-80f6-b7c9-c93254d25db4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Attitudinal Foundation:</strong> Embrace differences with openness, stay sensitive to verbal/nonverbal signs of discomfort, and hold genuine positive regard for every client.</li></ul><ul id="42b8ac6a-aab1-8064-90c0-cb0c81bb7cdd" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Actionable Skills:</strong> Project positive awareness, observe before acting, adapt your communication style to the client&#x27;s context, and apply courteous manners to keep dialogue open.</li></ul></li></ul><ul id="42b8ac6a-aab1-80b0-9102-e55c4e5a280f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Practical Rapport-Building Strategies:</strong><ol type="1" id="42b8ac6a-aab1-80ea-9ce8-f7d228968d81" class="numbered-list" start="1" dir="auto"><li><strong>Enhance Self-Esteem Safely:</strong> Warm up conversations by inviting clients to share about themselves; if a client&#x27;s culture treats family matters as private, pivot respectfully to their profession, career, or interests.</li></ol><ol type="1" id="42b8ac6a-aab1-8039-a09b-fdc1c7667a89" class="numbered-list" start="2" dir="auto"><li><strong>Listen &amp; Respond With Empathy:</strong> Observe visual cues and tone of voice, periodically confirm mutual understanding, and ask <strong>open-ended questions</strong> (<code>who, what, where, when, how</code>) starting with low-pressure topics (e.g., <em>&quot;What features of your current home do you enjoy most?&quot;</em>).</li></ol><ol type="1" id="42b8ac6a-aab1-806f-bb2f-db579335216c" class="numbered-list" start="3" dir="auto"><li><strong>Encourage Shared Ownership &amp; Consensus:</strong> Involve all decision-makers actively and allow extra time when a client&#x27;s culture favors group consensus.</li></ol></li></ul><ul id="42b8ac6a-aab1-804c-aef6-ed20fa707b57" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code><strong>NAR</strong></code><strong>&#x27;s Pathways to Professionalism (</strong><code><strong>Voluntary Real Estate Etiquette</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80cf-bddc-e46669af1500" class="bulleted-list" dir="auto"><li style="list-style-type:square">Etiquette is the customary code of polite, respectful conduct within the profession. <code>NAR</code>&#x27;s <strong>Pathways to Professionalism</strong> organizes industry courtesies into three categories:<ol type="1" id="42b8ac6a-aab1-80ec-9c27-c23ccad65f87" class="numbered-list" start="1" dir="auto"><li><strong>Respect for the Public</strong></li></ol><ol type="1" id="42b8ac6a-aab1-80b4-a169-d6733df14d16" class="numbered-list" start="2" dir="auto"><li><strong>Respect for Property</strong></li></ol><ol type="1" id="42b8ac6a-aab1-80c9-922f-c95f410b2c36" class="numbered-list" start="3" dir="auto"><li><strong>Respect for Peers</strong></li></ol></li></ul><ul id="42b8ac6a-aab1-8044-83f4-e8f1fb1c65f0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Enforcement Rule:</strong> Because the Pathways are <strong>voluntary professional courtesies</strong> rather than binding ethical rules, failing to follow them <strong>cannot</strong> form the basis of a formal <code>NAR</code> professional standards ethics complaint.</li></ul></li></ul></li></ul><ul id="42b8ac6a-aab1-804b-8938-e4994a5a3f35" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Respect for the Public</strong><figure id="42b8ac6a-aab1-8020-849f-e9661703cf18" class="image" data-notion-image="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image.png" dir="ltr"><a href="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image.png"><img style="width:432px" src="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image.png"/></a></figure><ul id="42b8ac6a-aab1-80a3-9167-fbfec2ea52cc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Annie talks to occupants ahead of time about pets (where they are kept, what kind they are) to make sure everyone is on the same page for showings. ✅</li></ul><ul id="42b8ac6a-aab1-80da-8104-c29c30b66b55" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Annie knocks on any closed door in a home during a showing and says, &quot;Here I am, the Aceablest of agents!&quot; before entering. ✅</li></ul><ul id="42b8ac6a-aab1-800f-b0e4-e4b8e2d7f621" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Hallie says to the seller, “You really haven’t kept up with the landscaping, hmm?” while showing her buyers around the property. ❌</li></ul><ul id="42b8ac6a-aab1-80b2-ae03-eb3501eeeb2c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Hallie receives a call that a prospective buyer has decided not to view a home. Instead of immediately notifying the listing broker and occupant, she figures that the buyer will call them, too, and doesn&#x27;t do anything. ❌</li></ul></li></ul><ul id="42b8ac6a-aab1-80c0-8361-c52014d8cbf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Respect for Property</strong><figure id="42b8ac6a-aab1-80c8-ba26-f67799174952" class="image" data-notion-image="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%201.png" dir="ltr"><a href="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%201.png"><img style="width:480px" src="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%201.png"/></a></figure><ul id="42b8ac6a-aab1-801d-a204-d1f2322ba97b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Susan asks a prospective buyer not to smoke in the backyard as they tour an open house. ✅</li></ul><ul id="42b8ac6a-aab1-8079-a188-e04c9ed4f615" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Susan tells an eager couple that they cannot tour a house by themselves; they must wait for her to accompany them. ✅</li></ul><ul id="42b8ac6a-aab1-808a-9654-c73cfe5d56c4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Sharon lets Uncle Bob poke around the garage by himself while taking the rest of the family on a tour of a house. ❌</li></ul><ul id="42b8ac6a-aab1-8070-8259-c556b594ef9c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Sharon lets herself into the seller&#x27;s house without permission to double-check some measurements. ❌</li></ul></li></ul><ul id="42b8ac6a-aab1-8008-8e81-d5940d1daab2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Respect for Peers</strong><figure id="42b8ac6a-aab1-8028-8c97-c3c1150eb067" class="image" data-notion-image="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%202.png" dir="ltr"><a href="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%202.png"><img style="width:480px" src="Chapter%204%20-%20Communication,%20Etiquette,%20and%20Special%20/image%202.png"/></a></figure><ul id="42b8ac6a-aab1-8080-a69b-d85cedf5b312" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent George always identifies himself as a Realtor to any colleague. ✅</li></ul><ul id="42b8ac6a-aab1-80d2-91a6-e2e5ed8eaf1d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent George tells the listing broker that the house is actually slightly smaller than the square footage mentioned in the ad. ✅</li></ul><ul id="42b8ac6a-aab1-804d-ba32-c106eb5b80ee" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Fred calls his colleague &quot;darlin&#x27;.&quot; ❌</li></ul><ul id="42b8ac6a-aab1-801e-a9b0-e5ade68149e3" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Agent Fred must be emailed, called, and texted repeatedly before he responds to any query. ❌</li></ul></li></ul><ul id="42b8ac6a-aab1-8039-9858-ee746ed251fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Staying in Your Professional Lane (</strong><code><strong>Boundaries, CMAs vs. Appraisals &amp; Inspectors</strong></code><strong>)</strong><ul id="42b8ac6a-aab1-803d-8583-ff7b2fe76b76" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Avoiding Inadvertent (</strong><code><strong>Implied</strong></code><strong>) Dual Agency:</strong><ul id="42b8ac6a-aab1-80e3-86e0-c829aa0c50e2" class="bulleted-list" dir="auto"><li style="list-style-type:square">Dual agency requires <strong>informed written consent</strong> from both buyer and seller before representation begins.</li></ul><ul id="42b8ac6a-aab1-8068-b5e1-d129cf291a41" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never cross agency boundaries by giving negotiation or form-completion advice to an unrepresented buyer when you represent the seller (e.g., <code>Ashley</code> advising buyer <code>María</code> on forms and negotiations when representing seller <code>Frankie</code>). Direct represented buyers to their own agent and remind unrepresented buyers in writing and verbally that you represent <strong>the seller only</strong>.</li></ul></li></ul><ul id="42b8ac6a-aab1-8082-8f49-fce65a8a003c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Comparative Market Analysis (</strong><code><strong>CMA</strong></code><strong>) vs. Appraisal:</strong><table id="42b8ac6a-aab1-8055-b5f7-f5bffe391783" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-8030-b304-ea3a51bf394f" dir="ltr"><td id="DsP@" class=""><strong>Dimension</strong></td><td id="PJ}v" class=""><strong>Comparative Market Analysis (CMA)</strong></td><td id="G&lt;a&lt;" class=""><strong>Appraisal</strong></td></tr><tr id="42b8ac6a-aab1-802c-bd92-c9bc3a6d2c8c" dir="ltr"><td id="DsP@" class=""><strong>Who May Perform It</strong></td><td id="PJ}v" class="">Anyone, including a licensed affiliate broker or broker</td><td id="G&lt;a&lt;" class=""><strong>Licensed or certified appraiser only</strong></td></tr><tr id="42b8ac6a-aab1-809f-907d-cf4a8e10821f" dir="ltr"><td id="DsP@" class=""><strong>Governing Standards</strong></td><td id="PJ}v" class="">Brokerage/market practices (does <strong>not</strong> follow <code>USPAP</code>)</td><td id="G&lt;a&lt;" class="">Must conform to <strong>Uniform Standards of Professional Appraisal Practice (</strong><code><strong>USPAP</strong></code><strong>)</strong></td></tr><tr id="42b8ac6a-aab1-8075-a9ab-c210281a0acf" dir="ltr"><td id="DsP@" class=""><strong>Cost &amp; Purpose</strong></td><td id="PJ}v" class="">Usually prepared <strong>for free</strong> to help a client set a listing or offer price</td><td id="G&lt;a&lt;" class="">Prepared <strong>for a fee</strong>; provides a formal, detailed, and reliable market valuation (required by lenders)</td></tr></tbody></table></li></ul></li></ul><ul id="42b8ac6a-aab1-80ae-9249-d291e270e441" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Role of Home Inspectors:</strong><ul id="42b8ac6a-aab1-80c5-924f-c272a3456c29" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Strongly advise every buyer to obtain a professional <strong>general home inspection</strong> (plus any recommended specialty inspections); a seller&#x27;s property disclosure is never a substitute for an inspection. Refer clients to qualified inspectors rather than offering technical structural or system guarantees.</li></ul></li></ul><ul id="42b8ac6a-aab1-8055-9d45-f3e5a63c10fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Practical Etiquette &amp; Courtesy Guidelines (</strong><code><strong>Ask Ace</strong></code><strong> Takeaways)</strong><ul id="42b8ac6a-aab1-8046-9a55-fc8df6b13e56" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Adjusting Seller Thermostats During Showings:</strong> Always ask the seller&#x27;s permission beforehand to adjust the thermostat during showings (promising to reset it afterward); if the seller declines, warn buyers in advance to dress warmly.</li></ul><ul id="42b8ac6a-aab1-807f-b03c-e64fde31e93a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Closing &amp; Anniversary Thank-You Gifts (</strong><code><strong>RESPA</strong></code><strong> Rule):</strong> Sending a closing or home-anniversary thank-you gift is appropriate and encouraged—provided it is <strong>not </strong><code><strong>quid pro quo</strong></code> (no strings attached or requirement of referrals/business in exchange, which would violate <code>RESPA</code>&#x27;s anti-kickback rules).</li></ul><ul id="42b8ac6a-aab1-80dd-b11e-d83c7828b94f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Driving Clients Safely &amp; Courteously:</strong> Ask open-ended questions without rushing to fill silence, verify that your auto insurance covers business passengers, keep the vehicle clean and fueled, avoid texting while driving, and suggest a second vehicle if space is tight.</li></ul></li></ul><ul id="42b8ac6a-aab1-8091-acba-cae7a87f066b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Special Ethical &amp; Legal Topics in Modern Real Estate Practice</strong><ul id="42b8ac6a-aab1-8019-bf2e-c2202d95a565" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1. Technology (</strong><code><strong>Surveillance</strong></code><strong>, </strong><code><strong>Drones</strong></code><strong> &amp; </strong><code><strong>Photo Editing</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80aa-b807-d35841f535df" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Home Surveillance Systems:</strong> Roughly <code>15%</code> of home sellers monitor showings via audio/video security devices. Advise sellers on state surveillance/wiretapping laws, and warn buyer clients to save price and negotiation discussions until they are in a private location.</li></ul><ul id="42b8ac6a-aab1-80d3-b420-c1df3fd0ebf8" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Drones:</strong> Follow <code>FAA</code> and state/local drone regulations, avoid capturing neighboring properties in listing imagery, and notify neighbors before flying overhead.</li></ul><ul id="42b8ac6a-aab1-80c4-a57a-ff3a2629d586" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Digitally Enhanced Photos (</strong><code><strong>Article 12</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-8023-a1f7-e653c57d00c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Accepted:</em> <strong>Virtual staging</strong> (adding digital furniture) and minor <strong>cosmetic editing</strong> (removing clutter, blue-sky or green-grass filters).</li></ul><ul id="42b8ac6a-aab1-80e8-ac72-c128470f7574" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Unethical / Prohibited:</em> <strong>Heavy alterations</strong> that misrepresent the home&#x27;s physical condition or value (e.g., hiding structural defects or substituting photos of another property); always disclose virtual staging or digital edits.</li></ul></li></ul></li></ul><ul id="42b8ac6a-aab1-8050-8d04-d2a8972ac2bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>2. Social Media Compliance (</strong><code><strong>Articles 1, 12, 15, 16</strong></code><strong> &amp; </strong><code><strong>Antitrust</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80d6-8a4b-f5f1320ea5b7" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never vent about or disparage fellow agents online (<strong>Article </strong><code><strong>15</strong></code>) or try to poach another agent&#x27;s dissatisfied client in comments (<strong>Article </strong><code><strong>16</strong></code>).</li></ul><ul id="42b8ac6a-aab1-8099-92a0-c74371d94cbe" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never share or repost another agent&#x27;s listing without permission (<strong>Article </strong><code><strong>16</strong></code>).</li></ul><ul id="42b8ac6a-aab1-80a5-bc98-e3c4eb9b00c7" class="bulleted-list" dir="auto"><li style="list-style-type:square">Never post specific commission details that expose a client&#x27;s private financial terms (<strong>Article </strong><code><strong>1</strong></code>) or engage in group discussions suggesting standardized commission rates or boycotts (<strong>Sherman Antitrust Act</strong>).</li></ul><ul id="42b8ac6a-aab1-80a2-a748-c1a4b106275b" class="bulleted-list" dir="auto"><li style="list-style-type:square">Ensure your <strong>full brokerage name</strong> (and required <code>TREC</code> firm phone number) appears in every post or within <strong>one click</strong> (<strong>Article </strong><code><strong>12</strong></code><strong> / </strong><code><strong>Rule 1260-02-.12</strong></code>).</li></ul></li></ul><ul id="42b8ac6a-aab1-8030-b67b-c60df0dc780c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>3. Open House Ethics &amp; Handling Sensitive Questions:</strong><ul id="42b8ac6a-aab1-8034-b236-cc07c8d638ef" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Duty to the Seller:</strong> Work exclusively to sell the host seller&#x27;s home—never use a seller&#x27;s open house to steer visitors toward your other listings, and disclose upfront (<code>&quot;I represent the seller&quot;</code>) to prevent implied dual agency.</li></ul><ul id="42b8ac6a-aab1-80ae-9d07-de5b48bfb590" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Handling Tough Open House Questions:</strong><ul id="42b8ac6a-aab1-805e-9d8a-f50f360fdfe4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Other offers / seller&#x27;s reason for moving / time on market:</em> Disclose active offers or personal reasons <strong>only with the seller&#x27;s prior authorization</strong>; stick to factual market or contract-fallthrough explanations.</li></ul><ul id="42b8ac6a-aab1-8028-986e-ec3aea0a6a94" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Property condition &amp; flood zones:</em> Provide the seller&#x27;s property disclosure; refer flood-zone questions to <code><strong>FEMA</strong></code><strong>&#x27;s official flood maps</strong>.</li></ul><ul id="42b8ac6a-aab1-8010-9276-dd4214d04cac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Neighborhood demographics / </em><em><code>&quot;Are the neighbors nice?&quot;</code></em><em>:</em> Never answer coded questions about residents—apply the golden fair housing rule: <strong>&quot;Talk about the property, not the people,&quot;</strong> and direct buyers to public online demographic resources.</li></ul><ul id="42b8ac6a-aab1-8001-b190-cf0e6022c613" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Nearby sex offenders:</em> Direct buyers to official public <strong>sex offender registries</strong>.</li></ul></li></ul></li></ul><ul id="42b8ac6a-aab1-8010-bce7-ddb77486ba62" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>4. Buyer Offer </strong><code><strong>&quot;Love Letters&quot;</strong></code><strong> (</strong><code><strong>Fair Housing &amp; Negotiation Risks</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80c7-b913-d01f386d1267" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Fair Housing Liability:</strong> Personal letters and family photos frequently reveal protected characteristics (<strong>race, national origin, religion, familial status</strong>)—creating severe Fair Housing Act risk if a seller selects or rejects an offer based on those cues (leading many REALTOR® boards to ban them).</li></ul><ul id="42b8ac6a-aab1-8079-81b3-fadb0e04105a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Weakened Bargaining Position:</strong> Revealing emotional attachment signals to the seller that the buyer will pay top dollar and concede on inspection or repair negotiations.</li></ul><ul id="42b8ac6a-aab1-803e-8208-cf6bc0279adc" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Best Practices:</strong> Discourage buyers from writing personal letters (and advise sellers against accepting them); instead, strengthen offers with a solid <strong>loan pre-approval</strong>, clean terms, and minimal contingencies—or limit any buyer note strictly to objective property features (e.g., hardwood floors) and financial qualifications.</li></ul></li></ul></li></ul></div><div id="42b8ac6a-aab1-8064-bab7-e03cf022f2c8" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42b8ac6a-aab1-8016-bde9-d5108ef6cba3" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42b8ac6a-aab1-80aa-84b8-fef9d915e134" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Communication</strong><ul id="42b8ac6a-aab1-809c-803d-d0b6ee5e016b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Cross-cultural communication</strong> - is the study of how people from different cultural backgrounds communicate.</li></ul><ul id="42b8ac6a-aab1-80f0-8473-fa82a3c72eb2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Cultural misunderstanding</strong> - can be a huge barrier to business success.</li></ul><ul id="42b8ac6a-aab1-8040-85e9-c72920c2a21f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Stereotypes</strong> - are inaccurate, simplistic generalizations about a group or category of people. Becoming aware of any stereotypes you may have is an important step towards correcting them.</li></ul><ul id="42b8ac6a-aab1-8000-ac33-c1ddf2bf0dbc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Body language - </strong>provides important non-verbal cues, some of which differ according to culture.</li></ul></li></ul><ul id="42b8ac6a-aab1-80e3-a0a4-d9fce9b42f94" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Etiquette</strong><ul id="42b8ac6a-aab1-80db-be5c-f6139385cbb8" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Etiquette</strong> is the code of polite behavior that is customary in a particular profession or group. For our purposes, think of it as your good manners as a real estate agent.</li></ul><ul id="42b8ac6a-aab1-8053-b6a2-d520aa395456" class="bulleted-list" dir="auto"><li style="list-style-type:circle">NAR has a set of professional courtesies called &quot;Pathways to Professionalism&quot; which it encourages Realtors to use on a <strong>voluntary</strong> <strong>basis</strong>. The Pathways include:<ul id="42b8ac6a-aab1-806a-95b3-d281df130402" class="bulleted-list" dir="auto"><li style="list-style-type:square">Respect for the <strong>public</strong></li></ul><ul id="42b8ac6a-aab1-807d-a800-c91a2f7593cb" class="bulleted-list" dir="auto"><li style="list-style-type:square">Respect for <strong>property</strong></li></ul><ul id="42b8ac6a-aab1-804e-ae02-f2773012d6bb" class="bulleted-list" dir="auto"><li style="list-style-type:square">Respect for <strong>peers</strong></li></ul></li></ul></li></ul><ul id="42b8ac6a-aab1-80e7-aa0f-fe9293a2f68a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Special Topics</strong><ul id="42b8ac6a-aab1-800a-a35b-f492f8202e3f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Use caution and courtesy when using drones, digitally enhanced photos, and social media. Also, be careful when attending or running open houses, and with the practice of buyer offer letters.</li></ul><p id="42b8ac6a-aab1-805e-9203-f32882fac6fe" class="" dir="auto">
+</p></li></ul></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

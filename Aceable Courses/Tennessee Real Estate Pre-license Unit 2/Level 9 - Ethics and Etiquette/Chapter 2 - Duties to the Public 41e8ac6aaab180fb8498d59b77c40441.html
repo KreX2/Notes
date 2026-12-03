@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 2 - Duties to the Public</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-80fb-8498-d59b77c40441" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 2 - <strong>Duties to the Public</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42b8ac6a-aab1-80ce-adfe-e622f678548a" class="column-list" data-notion-column-list="" dir="auto"><div id="42b8ac6a-aab1-8044-8379-e855869c00ba" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42b8ac6a-aab1-8026-809f-e5c6b5399e96" class="" dir="auto"><strong>Articles 10-14</strong></p><figure id="42b8ac6a-aab1-8023-9ed7-d8d0700c3714" class="image" data-notion-image="Chapter%202%20-%20Duties%20to%20the%20Public/image.png" dir="ltr"><a href="Chapter%202%20-%20Duties%20to%20the%20Public/image.png"><img style="width:480px" src="Chapter%202%20-%20Duties%20to%20the%20Public/image.png"/></a></figure><ul id="42b8ac6a-aab1-80db-89a6-e4cb1055bb82" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Section II of the </strong><code><strong>NAR</strong></code><strong> Code of Ethics: Duties to the Public (</strong><code><strong>Articles 10–14</strong></code><strong>)</strong><ul id="42b8ac6a-aab1-808b-86a9-e6b55025d408" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Articles <code>10</code> through <code>14</code> govern equal housing access, professional competency, truthful marketing, avoiding the unauthorized practice of law, and full cooperation with professional standards investigations.<table id="42b8ac6a-aab1-80e2-b420-ddf92c9ce87f" class="simple-table" dir="ltr"><tbody><tr id="42b8ac6a-aab1-807c-a2e2-eec57f366629" dir="ltr"><td id="?}p=" class=""><strong>Article &amp; Core Duty</strong></td><td id="YTZt" class=""><strong>Key Standards of Practice &amp; Practical Rules</strong></td><td id="vd&lt;p" class=""><strong>Overlapping TREC Rules of Conduct</strong></td></tr><tr id="42b8ac6a-aab1-80e1-ba26-e0251611b5bf" dir="ltr"><td id="?}p=" class=""><strong>Article </strong><code><strong>10</strong></code><strong>: Do Not Engage in Discriminatory Practices</strong></td><td id="YTZt" class="">• <strong>Protected Classes:</strong> Never deny equal professional services—or participate in any plan to discriminate—based on <strong>race, color, religion, sex, disability, familial status, national origin, sexual orientation, or gender identity</strong> <em>(e.g., accommodating deaf clients via an interpreter is required; requiring English fluency for apartment applicants violates Article </em><em><code>10</code></em><em>)</em>.<br/><br/>• <strong>Demographics &amp; Blockbusting (</strong><code><strong>10-1</strong></code><strong>, </strong><code><strong>10-2</strong></code><strong>):</strong> Never volunteer racial, religious, or ethnic demographics or induce panic selling (<code>blockbusting</code>); non-residential demographic data may be shared only when needed for the assignment and drawn from a recognized, independent, impartial source.<br/><br/>• <strong>Advertising &amp; Employment (</strong><code><strong>10-3</strong></code><strong>, </strong><code><strong>10-4</strong></code><strong>):</strong> No discriminatory housing ads, and no discrimination in hiring/managing agents, employees, or clerical staff.<br/><br/>• <strong>No Harassment or Hate Speech (</strong><code><strong>10-5</strong></code><strong>):</strong> Strictly prohibits unwelcome discriminatory behavior or hate speech directed at protected classes.</td><td id="vd&lt;p" class=""><code><strong>T.C.A. § 62-13-312(b)(13)</strong></code><strong> &amp; Fair Housing Laws:</strong> Prohibits discriminatory housing practices or advertising.</td></tr><tr id="42b8ac6a-aab1-803b-8912-dcccf7650165" dir="ltr"><td id="?}p=" class=""><strong>Article </strong><code><strong>11</strong></code><strong>: Do Not Offer Services Outside Your Field of Competence</strong></td><td id="YTZt" class="">• <strong>Mandatory Pre-Service Disclosure or Specialist Assistance:</strong> Never undertake specialized real estate services outside your area of competence (such as industrial factories or agricultural farms when your background is residential) unless you <strong>disclose your lack of expertise beforehand</strong> or <strong>engage a competent specialist</strong>.<br/><br/>• <strong>Opinions of Value / BPOs (</strong><code><strong>11-1</strong></code><strong>):</strong> Must know the property type, access necessary market data, and be familiar with the local geographic area.<br/><br/>• <strong>Non-Appraisal Standards &amp; Consulting (</strong><code><strong>11-2</strong></code><strong>–</strong><code><strong>11-4</strong></code><strong>):</strong> Conform to public/client standards of practice; fee-based consulting advice must be objective and <strong>never contingent</strong> on the substance of the advice given.</td><td id="vd&lt;p" class=""><code><strong>T.C.A. §§ 62-13-312(b)(20)</strong></code><strong> &amp; </strong><code><strong>62-13-403(2)</strong></code><strong>:</strong> Requires reasonable skill and care and prohibits demonstrating incompetency.</td></tr><tr id="42b8ac6a-aab1-8048-b5fb-c56f5cc73815" dir="ltr"><td id="?}p=" class=""><strong>Article </strong><code><strong>12</strong></code><strong>: Be Honest and Truthful in Communications &amp; Representations</strong></td><td id="YTZt" class="">• <strong>True Picture &amp; Professional Status:</strong> All marketing must present a true picture and make your status as a real estate professional readily apparent.<br/><br/>• <code><strong>&quot;Free&quot;</strong></code><strong> Services (</strong><code><strong>12-1</strong></code><strong>, updated </strong><code><strong>2022</strong></code><strong>):</strong> Never advertise services as <code>&quot;free&quot;</code> or <code>&quot;no cost&quot;</code> unless you receive <strong>no compensation from any source</strong>.<br/><br/>• <strong>Terms, Authority &amp; Firm Name (</strong><code><strong>12-3</strong></code><strong>–</strong><code><strong>12-6</strong></code><strong>):</strong> Disclose all terms of prizes/discounts in advance; advertise only with owner authority at the agreed price; include your <strong>firm name</strong> in all ads (or via the <strong>&quot;one click away&quot;</strong> rule online); disclose both owner and REALTOR® status when advertising your own unlisted property.<br/><br/>• <code><strong>&quot;Sold&quot;</strong></code><strong> Claims &amp; Websites (</strong><code><strong>12-7</strong></code><strong>–</strong><code><strong>12-13</strong></code><strong>):</strong> Only the listing or cooperating broker may claim <code>&quot;sold&quot;</code> (cooperating broker needs listing broker consent before closing); keep websites current (<code>12-8</code>), list firm name and state(s) of licensure (<code>12-9</code>), avoid deceptive framing/metatags/photos (<code>12-10</code>), disclose data sharing (<code>12-11</code>), use truthful URLs (<code>12-12</code>), and display only earned credentials (<code>12-13</code>).</td><td id="vd&lt;p" class="">• <code><strong>Rule 1260-02-.03</strong></code><strong>:</strong> Conspicuous exterior firm sign.<br/><br/>• <code><strong>Rule 1260-02-.12</strong></code><strong>:</strong> Must list <strong>firm name and firm phone number on file with </strong><code><strong>TREC</strong></code> (or one click away on social media), never advertise as a non-licensee, avoid deceptive ads, and keep listings current.<br/><br/>• <code><strong>Rule 1260-02-.33</strong></code><strong>:</strong> Gifts/prizes require firm approval and signed written disclosure.</td></tr><tr id="42b8ac6a-aab1-8064-8d9f-db4c31c010fd" dir="ltr"><td id="?}p=" class=""><strong>Article </strong><code><strong>13</strong></code><strong>: Do Not Engage in Unauthorized Practice of Law (</strong><code><strong>UPL</strong></code><strong>)</strong></td><td id="YTZt" class="">• Use standardized attorney-drafted forms whenever possible.<br/><br/>• Never draft custom legal documents (such as a Power of Attorney) or give legal advice—always recommend consulting a qualified attorney when a party&#x27;s interests require legal counsel.</td><td id="vd&lt;p" class=""><code><strong>T.C.A. § 62-13-312(b)(19)</strong></code><strong>:</strong> Practicing law without a law license is a direct ground for discipline.</td></tr><tr id="42b8ac6a-aab1-80c3-bbfe-d33b1268c7e8" dir="ltr"><td id="?}p=" class=""><strong>Article </strong><code><strong>14</strong></code><strong>: If Charged, Present All Pertinent Facts</strong></td><td id="YTZt" class="">• Cooperate fully with professional standards tribunals by presenting all pertinent facts without obstruction.<br/><br/>• <strong>Hearing Rules (</strong><code><strong>14-1</strong></code><strong>–</strong><code><strong>14-4</strong></code><strong>):</strong> No double jeopardy for the same transaction (<code>14-1</code>); keep allegations, findings, and hearing decisions confidential (<code>14-2</code>); never obstruct proceedings by threatening defamation/libel suits (<code>14-3</code>); never file multiple complaints over the same event (<code>14-4</code>).</td><td id="vd&lt;p" class=""><code><strong>T.C.A. § 62-13-312</strong></code><strong>:</strong> Obstructing a <code>TREC</code> investigation or disobeying a court order risks suspension or revocation.</td></tr></tbody></table></li></ul></li></ul><ul id="42b8ac6a-aab1-80c4-a82e-d95589e9e646" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Case Studies on Duties to the Public</strong><ul id="42b8ac6a-aab1-80bc-85ba-eb5baf6c532f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1. Misrepresentation of Property Condition (</strong><code><strong>The Boat Slip-Up</strong></code><strong> — </strong><code><strong>Articles 2 &amp; 12</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-80fa-863d-f81e0f2de7c3" class="bulleted-list" dir="auto"><li style="list-style-type:square">Listing agent <strong>Donald</strong> assured buyer <strong>Mark</strong> and buyer&#x27;s agent <strong>Diana</strong> that a riverside boat slip met Mark&#x27;s deep-water sailboat requirements by relying on a <code>10</code>-year-old depth chart and pre-hurricane photos—concealing that hurricane silt had reduced low-tide depth to <code><strong>10</strong></code><strong> inches</strong>.</li></ul><ul id="42b8ac6a-aab1-8003-ad24-f8c1cd5c6fe5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Lesson:</strong> Presenting outdated charts/photos and misrepresenting current physical conditions violates <strong>Articles </strong><code><strong>2</strong></code><strong> and </strong><code><strong>12</strong></code>, jeopardizes the closing, and puts the licensee&#x27;s license at risk.</li></ul></li></ul><ul id="42b8ac6a-aab1-80d6-a6cf-ce87d1585812" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>2. Outdated Online Listings (</strong><code><strong>Shelly vs. Claude</strong></code><strong> — </strong><code><strong>Article 12</strong></code><strong>, </strong><code><strong>SOP 12-8</strong></code><strong> &amp; </strong><code><strong>Rule 1260-02-.12</strong></code><strong>):</strong><ul id="42b8ac6a-aab1-8016-9085-cf5199eb8c22" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Shelly (</strong><code><strong>McShady Realty</strong></code><strong>):</strong> Left an expired listing (now pending with another brokerage) active on her website while failing to post a new local listing online, dismissing small-town website accuracy as impractical—leading frustrated buyer <strong>Sharif</strong> to hire another firm and file an ethics complaint.</li></ul><ul id="42b8ac6a-aab1-80cf-9057-d8425a484abc" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Claude (</strong><code><strong>Clarity Realty</strong></code><strong>):</strong> Tracked listing expiration dates on his calendar, configured automatic website status updates to <code>&quot;inactive&quot;</code>, verified the update on expiration morning, removed the listing and yard sign promptly, and followed up with the sellers—preserving public trust and earning repeat business.</li></ul></li></ul></li></ul><p id="42b8ac6a-aab1-8039-90ca-c5f0480f9953" class="" dir="auto">
+</p></div><div id="42b8ac6a-aab1-80c6-89b2-f5a2502ab743" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42b8ac6a-aab1-8096-a5b6-c3d3c7b594ba" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><figure id="42b8ac6a-aab1-80a1-8a03-cf22b7e496e5" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeOfEthics_Articles10-14.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeOfEthics_Articles10-14.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/NAR_CodeOfEthics_Articles10-14.png"/></a></figure></div></div><p id="42b8ac6a-aab1-80b1-a624-ee912a541e06" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

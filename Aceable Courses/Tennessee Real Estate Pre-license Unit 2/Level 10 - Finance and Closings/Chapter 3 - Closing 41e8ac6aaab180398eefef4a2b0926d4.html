@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 3 - Closing</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8039-8eef-ef4a2b0926d4" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 3 - <strong>Closing</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42c8ac6a-aab1-8077-af6e-e93e9b49113e" class="column-list" data-notion-column-list="" dir="auto"><div id="42c8ac6a-aab1-80bd-ac39-d7154248fedf" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42c8ac6a-aab1-80d4-8c52-e5df3b420a01" class="" dir="auto"><strong>Setting the Closing Date &amp; Managing Transaction Milestones</strong></p><ul id="42c8ac6a-aab1-8073-8605-edc231269c95" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Choosing a Realistic Closing Date:</strong> Allow sufficient time for performance—including home inspections, surveys, title work, appraisal, loan underwriting, and preserving the buyer&#x27;s interest rate lock—so the contract does not expire or terminate prematurely.</li></ul><ul id="42c8ac6a-aab1-8044-8b19-ccfb5ca1aa97" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Four Questions to Check Before Setting Closing:</strong><ol type="1" id="42c8ac6a-aab1-80e8-bbb8-f7ab3767d967" class="numbered-list" start="1" dir="auto"><li>Does the purchase contract specify a binding closing deadline?</li></ol><ol type="1" id="42c8ac6a-aab1-808e-a61d-ffaff4772a64" class="numbered-list" start="2" dir="auto"><li>Is there a specific date by which either party must vacate their current residence?</li></ol><ol type="1" id="42c8ac6a-aab1-80da-ae6f-f0a0c0d7688e" class="numbered-list" start="3" dir="auto"><li>When does the buyer&#x27;s mortgage interest rate lock expire?</li></ol><ol type="1" id="42c8ac6a-aab1-80aa-9660-e3863433e89c" class="numbered-list" start="4" dir="auto"><li>Can the lender complete underwriting and loan approval before that date?</li></ol></li></ul><ul id="42c8ac6a-aab1-80fb-8d8d-fb883a561093" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Post-Contract Broker Responsibilities (</strong><code><strong>Contract-to-Close</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-800b-93a5-e95b683155fa" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Overall Coordination:</strong> Ensure escrow is opened and track title evidence, surveys, appraisals, inspections, and agreed repairs.</li></ul><ul id="42c8ac6a-aab1-80c6-a104-ce2b5d52ca57" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Listing Agent (</strong><code><strong>Seller&#x27;s Side</strong></code><strong>):</strong> Confirm the seller completes all contractually agreed repairs and keeps the property undamaged through closing.</li></ul><ul id="42c8ac6a-aab1-8043-b545-d800b023ad12" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Buyer&#x27;s Agent (</strong><code><strong>Buyer&#x27;s Side</strong></code><strong>):</strong> Monitor the buyer&#x27;s loan progress closely, ensure prompt document delivery to the lender, and suggest reputable homeowner&#x27;s insurance or home warranty options without accepting any kickbacks.</li></ul></li></ul><ul id="42c8ac6a-aab1-8051-b7f4-f69d6c4b32a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Final Walkthrough &amp; Remedies for Walkthrough Issues</strong><ul id="42c8ac6a-aab1-80b7-905c-eabe82de00ab" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Purpose &amp; Timing:</strong> Conducted by the buyer&#x27;s broker and buyer anywhere from <strong>one week prior to closing up to closing day</strong> to verify that the property&#x27;s physical condition has not deteriorated and that all agreed-upon repairs and contract terms have been satisfied.</li></ul><ul id="42c8ac6a-aab1-80f9-ba80-daabbc0a3baf" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Three Buyer Remedies If Unresolved Issues Are Found:</strong><ol type="1" id="42c8ac6a-aab1-8031-8ba9-dfc362d06675" class="numbered-list" start="1" dir="auto"><li><strong>Terminate the Contract:</strong> Declare the seller in breach of contract and pursue contractual remedies.</li></ol><ol type="1" id="42c8ac6a-aab1-80dc-a4e4-efe6f2593f9f" class="numbered-list" start="2" dir="auto"><li><strong>Delay the Closing:</strong> Postpone closing to give the seller additional time to complete the required repairs.</li></ol><ol type="1" id="42c8ac6a-aab1-8013-856c-d8895d9be655" class="numbered-list" start="3" dir="auto"><li><strong>Negotiate a Concession:</strong> Agree to a seller credit or monetary payment at closing in lieu of the seller performing the repairs.</li></ol></li></ul></li></ul><ul id="42c8ac6a-aab1-80a1-baf1-fc63aad66ef0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Closing Locations, Participants &amp; Closing Formats (</strong><code><strong>Table</strong></code><strong> vs. </strong><code><strong>Escrow</strong></code><strong>)</strong><ul id="42c8ac6a-aab1-80d9-b783-d4e154c7b597" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Where Closings Occur:</strong> Held at the location specified in the contract—typically a <strong>title company office</strong>, <strong>closing attorney&#x27;s office</strong>, <strong>lending institution</strong>, or <strong>real estate brokerage office</strong>.</li></ul><ul id="42c8ac6a-aab1-8013-a340-f85fd4190084" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Roles of Closing Participants:</strong><table id="42c8ac6a-aab1-80c4-a8a3-e734865ce612" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-809f-84d8-dbbf79df3405" dir="ltr"><td id="p?rZ" class=""><strong>Closing Participant</strong></td><td id="jVzk" class=""><strong>Role &amp; Responsibilities at Closing</strong></td></tr><tr id="42c8ac6a-aab1-8058-9276-fabba409104b" dir="ltr"><td id="p?rZ" class=""><strong>Buyer</strong></td><td id="jVzk" class="">Pays the purchase funds/closing costs and receives legal title to the property.   </td></tr><tr id="42c8ac6a-aab1-809e-b64c-dadaa047ab1b" dir="ltr"><td id="p?rZ" class=""><strong>Seller</strong></td><td id="jVzk" class="">Receives the net sale proceeds and executes the deed transferring title to the buyer.   </td></tr><tr id="42c8ac6a-aab1-80ea-8d12-d711f89f592b" dir="ltr"><td id="p?rZ" class=""><strong>Real Estate Agent(s)</strong></td><td id="jVzk" class="">Attends signing (unless instructed otherwise) to guide the client and account for all transacted monies under the fiduciary duty of accounting.   </td></tr><tr id="42c8ac6a-aab1-8087-8565-c62a7a5f9bc7" dir="ltr"><td id="p?rZ" class=""><strong>Attorneys (</strong><code><strong>Buyer&#x27;s</strong></code><strong>, </strong><code><strong>Seller&#x27;s</strong></code><strong>, or </strong><code><strong>Closing</strong></code><strong>)</strong></td><td id="jVzk" class="">Reviews closing instruments to protect their client&#x27;s interests and conducts the settlement <em>(in </em><em><strong>Tennessee</strong></em><em>, hiring an attorney is optional for either party)</em>.   </td></tr><tr id="42c8ac6a-aab1-8056-8327-fe06d4a2c443" dir="ltr"><td id="p?rZ" class=""><strong>Lender Representative / Attorney</strong></td><td id="jVzk" class="">Reviews loan documents, prepares final settlement statements, and disburses mortgage loan funds.   </td></tr><tr id="42c8ac6a-aab1-80f2-bf86-c8155c42a032" dir="ltr"><td id="p?rZ" class=""><strong>Title Company Representative</strong></td><td id="jVzk" class="">Reviews title documents, handles recording, and delivers evidence that the title is insured.</td></tr></tbody></table><figure id="42c8ac6a-aab1-8055-998d-fb33d6df3295" class="image" data-notion-image="Chapter%203%20-%20Closing/image.png" dir="ltr"><a href="Chapter%203%20-%20Closing/image.png"><img style="width:480px" src="Chapter%203%20-%20Closing/image.png"/></a></figure></li></ul></li></ul><ul id="42c8ac6a-aab1-8046-a755-d7e929648a37" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Two Closing Formats (</strong><code><strong>Table Closing</strong></code><strong> vs. </strong><code><strong>Closing in Escrow</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80d2-bfa4-e13b6ec41b4f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Table Closing (</strong><code><strong>Most Common in Tennessee</strong></code><strong>):</strong> Both parties sign their closing documents at the <strong>same location on the same day</strong>—either seated together or staggered (typically the seller signs first, followed by the buyer signing the larger stack of mortgage documents).</li></ul><ul id="42c8ac6a-aab1-800f-9a40-fd5017704295" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Closing in Escrow:</strong> Parties sign documents and deposit required funds with a neutral <strong>escrow officer</strong> (such as a closing attorney or title agent) <strong>in different locations and/or on different days</strong>—often used for out-of-state parties, travel, or scheduling conflicts; once all contract conditions are satisfied (documents signed and loan funded), the escrow officer disburses funds to the seller and delivers title to the buyer.</li></ul></li></ul><ul id="42c8ac6a-aab1-80d3-b6aa-ce2f979d0764" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>How Real Estate Commissions Are Paid at Closing</strong><ul id="42c8ac6a-aab1-80fc-9a0d-d7c9aa91531f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commission Statement &amp; Disbursement Flow:</strong> Prior to closing, the brokerage submits a commission statement to the closing agent; at settlement, commission checks are issued directly to the <strong>participating principal brokers</strong> (<code>firms</code>), never directly to affiliated licensees.</li></ul><ul id="42c8ac6a-aab1-8051-9e52-fc8a8fabe6af" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Broker-to-Agent Split (</strong><code><strong>T.C.A. § 62-13-312(b)(11)</strong></code><strong>):</strong> When a listing closes, 100% of the firm&#x27;s earned compensation goes to the <strong>principal broker</strong>, who then pays the affiliate broker their agreed split pursuant to their written independent contractor or employment agreement.</li></ul><ul id="42c8ac6a-aab1-8007-a144-cbe0c332a184" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Strict Rule Against Direct Client Payments:</strong> An affiliate broker may <strong>never</strong> accept a commission check or bonus directly from a buyer, seller, or cooperating broker—any client offering direct payment must be instructed to make the check payable to the principal broker.</li></ul></li></ul><ul id="42c8ac6a-aab1-80f2-b82d-ee1b8858edc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Key Closing Day Documents (</strong><code><strong>The Closing Stack</strong></code><strong>)</strong><table id="42c8ac6a-aab1-80c4-847a-f1546a41171e" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-8079-acbd-ca822e557239" dir="ltr"><td id="eGwH" class=""><strong>Closing Document</strong></td><td id="lLC:" class=""><strong>Function &amp; Key Requirements</strong></td></tr><tr id="42c8ac6a-aab1-80f9-889f-f04befad3740" dir="ltr"><td id="eGwH" class=""><strong>Sales Contract</strong></td><td id="lLC:" class="">• The foundational transaction agreement detailing the purchase price, financing/payment terms, closing date, and contractual obligations of buyer and seller.</td></tr><tr id="42c8ac6a-aab1-8082-8862-dce76d65cbd9" dir="ltr"><td id="eGwH" class=""><strong>Deed &amp; Affidavit of Value</strong></td><td id="lLC:" class="">• Legal instrument executed by the seller conveying real estate title to the buyer; recorded with the county register of deeds alongside the affidavit of value to complete escrow.</td></tr><tr id="42c8ac6a-aab1-8092-94cb-ea7c96548667" dir="ltr"><td id="eGwH" class=""><strong>Mortgage / Loan Documents</strong></td><td id="lLC:" class="">• Promissory note, deed of trust (security instrument), and Closing Disclosure (<code>CD</code>) required whenever the purchase is financed.</td></tr><tr id="42c8ac6a-aab1-80aa-8ba0-d116356a8351" dir="ltr"><td id="eGwH" class=""><strong>Title Insurance Policy</strong></td><td id="lLC:" class="">• Protects the lender (lender&#x27;s policy) and/or buyer (owner&#x27;s policy) against covered title defects, undisclosed liens, or ownership claims.</td></tr><tr id="42c8ac6a-aab1-80b7-8245-eb28d3dfd5a4" dir="ltr"><td id="eGwH" class=""><strong>Reserve Escrow Account</strong></td><td id="lLC:" class="">• Lender-held impound account funded at closing with prepaid property tax and hazard insurance reserves.</td></tr><tr id="42c8ac6a-aab1-8012-8826-fd67e19ef931" dir="ltr"><td id="eGwH" class=""><strong>Survey</strong></td><td id="lLC:" class="">• Professional measurement locating property boundaries, improvements, encroachments, and easements to verify the legal description.</td></tr><tr id="42c8ac6a-aab1-8074-9a76-d9e6e92d0970" dir="ltr"><td id="eGwH" class=""><strong>Property Inspection Reports</strong></td><td id="lLC:" class="">• Written reports for completed inspections—most commonly a <strong>general home inspection</strong> and a <strong>wood-destroying insect (</strong><code><strong>pest</strong></code><strong>) inspection</strong> (required for <code>VA</code> loans).</td></tr><tr id="42c8ac6a-aab1-809c-bd20-ffeb9de563b6" dir="ltr"><td id="eGwH" class=""><strong>Hazard / Homeowner&#x27;s Insurance</strong></td><td id="lLC:" class="">• Proof of an active homeowner&#x27;s policy sufficient to cover the mortgage balance against fire and covered casualties (plus a separate <strong>flood insurance</strong> policy if required by property location).</td></tr><tr id="42c8ac6a-aab1-80b9-bc05-edbeee775246" dir="ltr"><td id="eGwH" class=""><strong>Bill of Sale</strong></td><td id="lLC:" class="">• Written agreement transferring title to <strong>personal property</strong> (<code>chattel</code>, such as furniture or freestanding appliances) sold alongside the real estate when not conveyed in the sales contract.</td></tr><tr id="42c8ac6a-aab1-8085-80f2-f08cc723b844" dir="ltr"><td id="eGwH" class=""><strong>IRS Form </strong><code><strong>1099-S</strong></code></td><td id="lLC:" class="">• Federal information return reporting gross real estate sale proceeds to the IRS and transferor (<code>seller</code>).</td></tr></tbody></table></li></ul><ul id="42c8ac6a-aab1-8093-800d-c37578cf5ea6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>IRS Form </strong><code><strong>1099-S</strong></code><strong> Reporting &amp; </strong><code><strong>FIRPTA</strong></code><strong> Foreign Seller Withholding Rules</strong><ul id="42c8ac6a-aab1-803c-8738-c7d72369a48e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>IRS Form </strong><code><strong>1099-S</strong></code><strong> (</strong><code><strong>Proceeds From Real Estate Transactions</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-8063-8b52-dfcd24adf54a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Who Must File (</strong><code><strong>Tax Reform Act of 1986</strong></code><strong>):</strong> Typically filed by the settlement/closing agent (escrow officer, title company, or closing attorney), or otherwise the lender, seller&#x27;s broker, or buyer&#x27;s broker under IRS reporting hierarchy rules; failure to report or pay capital gains taxes can result in a federal tax lien. <em>(Note: Beginning with </em><em><code>2026</code></em><em> transactions, digital assets received as part of real estate consideration are also reported on Form </em><em><code>1099-S</code></em><em>, and electronic filings route through the IRS </em><em><code>IRIS</code></em><em> system.)</em></li></ul><ul id="42c8ac6a-aab1-8048-9ce2-e26e0faf1b9d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Common Exceptions to Filing Form </strong><code><strong>1099-S</strong></code><strong>:</strong><ul id="42c8ac6a-aab1-8004-99bc-d0865da77a70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sale of the seller&#x27;s <strong>principal residence</strong> for <code><strong>$250,000</strong></code><strong> or less</strong> (or <code><strong>$500,000</strong></code><strong> or less</strong> for a married couple) when the seller provides a signed written certification that the entire gain is excludable under <code>IRC Section 121</code>;</li></ul><ul id="42c8ac6a-aab1-806c-8b9f-c4d0728dd3a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The seller (<code>transferor</code>) is a <strong>corporation</strong> or <strong>government entity</strong> (such as a government foreclosure sale); or</li></ul><ul id="42c8ac6a-aab1-80aa-932f-c58567e650b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Total gross proceeds/consideration received is <strong>less than </strong><code><strong>$600</strong></code> (<code>de minimis</code> transaction).</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8076-97a3-df9fce944b61" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Foreign Investment in Real Property Tax Act (</strong><code><strong>FIRPTA</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80ac-bd5e-dd58a32d55e1" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Purpose &amp; Standard Withholding Rate (</strong><code><strong>15%</strong></code><strong>):</strong> Ensures collection of U.S. capital gains taxes when real estate is sold by a <strong>foreign person</strong> (a seller who is neither a U.S. citizen nor a resident alien/green card holder). Unless a statutory exception or IRS withholding certificate applies, <code><strong>15%</strong></code><strong> of the gross purchase price (</strong><code><strong>amount realized</strong></code><strong>)</strong> is withheld at closing and remitted to the IRS (<code>Form 8288</code>) until the foreign seller files a U.S. tax return for the year of sale. <em>(Note: Under federal </em><em><code>FIRPTA</code></em><em> rules, residential purchases by individuals intending to use the home as a residence qualify for a reduced </em><em><code><strong>10%</strong></code></em><em> withholding rate if the price is </em><em><code>$1,000,000</code></em><em> or less, and </em><em><code><strong>0%</strong></code></em><em> if </em><em><code>$300,000</code></em><em> or less.)</em></li></ul><ul id="42c8ac6a-aab1-8045-9b11-eef54880c5ef" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Buyer Liability &amp; Tennessee Contract Procedure:</strong> The <strong>buyer</strong> is the statutory withholding agent and can be held personally liable for unpaid taxes if required <code>FIRPTA</code> funds are not withheld; under standard Tennessee purchase and sale agreements, <code>FIRPTA</code> status is disclosed in the contract and the closing/escrow officer remits the withheld funds directly to the IRS.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8034-a68e-ea366fdc14fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Closing To-Do List</strong><figure id="42c8ac6a-aab1-804d-a393-cd78122c237c" class="image" data-notion-image="Chapter%203%20-%20Closing/image%201.png" dir="ltr"><a href="Chapter%203%20-%20Closing/image%201.png"><img style="width:384px" src="Chapter%203%20-%20Closing/image%201.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-809d-9b63-f214b49d430f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Debits vs. Credits in Real Estate Closings</strong><ul id="42c8ac6a-aab1-8090-a6fb-f4823d4c07ae" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Debits (</strong><code><strong>Charges Owed</strong></code><strong>):</strong> A negative entry or charge owed by a party when calculating total closing costs—representing amounts that the buyer or seller must pay at settlement (for example, the purchase price is a debit to the buyer; paying off an existing mortgage is a debit to the seller).</li></ul><ul id="42c8ac6a-aab1-8002-915d-ecf03aa14d32" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Credits (</strong><code><strong>Amounts in a Party&#x27;s Favor</strong></code><strong>):</strong> A positive entry entered in a party&#x27;s favor—representing expenses already paid by that party or amounts owed to that party (for example, earnest money deposited and the new mortgage loan amount are credits to the buyer; the purchase price is a credit to the seller).<table id="42c8ac6a-aab1-80de-acbb-d3b0a3f83299" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80d5-8189-de7ffab254f4" dir="ltr"><td id="||p=" class=""><strong>Closing Item Example</strong></td><td id="OX|q" class=""><strong>Effect on Buyer</strong></td><td id="VcGs" class=""><strong>Effect on Seller</strong></td></tr><tr id="42c8ac6a-aab1-8090-b75f-c8a4fe114d2d" dir="ltr"><td id="||p=" class=""><strong>Purchase Price</strong></td><td id="OX|q" class=""><strong>Debit</strong> (amount buyer owes for the property)</td><td id="VcGs" class=""><strong>Credit</strong> (gross sale proceeds owed to seller)</td></tr><tr id="42c8ac6a-aab1-8085-a5fc-f9fedad7fe7f" dir="ltr"><td id="||p=" class=""><strong>Earnest Money Deposit</strong></td><td id="OX|q" class=""><strong>Credit</strong> (already paid by buyer into escrow)</td><td id="VcGs" class=""><em>No direct entry</em> (already reflected within purchase price credit)</td></tr><tr id="42c8ac6a-aab1-80d8-9d89-e04bfb07074b" dir="ltr"><td id="||p=" class=""><strong>Buyer&#x27;s New Mortgage Loan</strong></td><td id="OX|q" class=""><strong>Credit</strong> (lender funds applied toward buyer&#x27;s obligation)</td><td id="VcGs" class=""><em>No entry</em></td></tr><tr id="42c8ac6a-aab1-80d1-8636-c58a1f525cd1" dir="ltr"><td id="||p=" class=""><strong>Seller&#x27;s Existing Loan Payoff</strong></td><td id="OX|q" class=""><em>No entry</em></td><td id="VcGs" class=""><strong>Debit</strong> (deducted from seller&#x27;s proceeds to clear title)</td></tr><tr id="42c8ac6a-aab1-8007-bcd0-e3ecb4956187" dir="ltr"><td id="||p=" class=""><strong>Prepaid Items (e.g., Property Taxes Paid in Advance by Seller)</strong></td><td id="OX|q" class=""><strong>Debit</strong> (buyer reimburses seller for post-closing portion)</td><td id="VcGs" class=""><strong>Credit</strong> (reimburses seller for prepaid post-closing days)</td></tr><tr id="42c8ac6a-aab1-809b-b034-ddf3296a25c7" dir="ltr"><td id="||p=" class=""><strong>Accrued / Unpaid Items (e.g., Unpaid Property Taxes Owed by Seller)</strong></td><td id="OX|q" class=""><strong>Credit</strong> (seller gives buyer funds to pay bill when due)</td><td id="VcGs" class=""><strong>Debit</strong> (seller owes for days occupied prior to closing)</td></tr></tbody></table></li></ul></li></ul><ul id="42c8ac6a-aab1-80fd-bb13-e4105d0a31ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Settlement Statement Preparation &amp; Reconciliation</strong><ul id="42c8ac6a-aab1-8069-a016-c3ad96701d67" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Settlement Statement (</strong><code><strong>Closing Statement</strong></code><strong>):</strong> Prepared by the escrow or closing agent using the debits and credits from the <strong>Closing Disclosure (</strong><code><strong>CD</strong></code><strong>)</strong>, serving as a complete accounting ledger of every charge and credit assigned to the buyer and seller based on the <strong>purchase and sale agreement</strong> and any written special closing instructions.</li></ul><ul id="42c8ac6a-aab1-8030-be45-e0b2f9de54b0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Reconciliation:</strong> The final verification step confirming that all debits and credits on the Closing Disclosure accurately balance—determining the <strong>exact cash-to-close amount the buyer must bring</strong> (<code>Total Buyer Debits - Total Buyer Credits = Cash to Close</code>) and the <strong>exact net proceeds the seller will receive</strong> (<code>Total Seller Credits - Total Seller Debits = Net Seller Proceeds</code>).<figure id="42c8ac6a-aab1-8033-a179-d503173d31c0" class="image" data-notion-image="Chapter%203%20-%20Closing/image%202.png" dir="ltr"><a href="Chapter%203%20-%20Closing/image%202.png"><img style="width:480px" src="Chapter%203%20-%20Closing/image%202.png"/></a></figure></li></ul></li></ul><ul id="42c8ac6a-aab1-80fe-ab32-e52997c94fc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Calculating Buyer&#x27;s Cash to Close &amp; Seller&#x27;s Net Proceeds</strong><ul id="42c8ac6a-aab1-8003-ab9d-c0365d5804a2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">While the purchase contract dictates who pays specific closing items, standard accounting formulas determine each party&#x27;s bottom line at settlement:<ul id="42c8ac6a-aab1-80bd-b6ca-dd82248d8bd1" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Buyer&#x27;s Cash to Close:</strong> <code>Buyer&#x27;s debits - Buyer&#x27;s credits = Buyer&#x27;s Closing Costs / Cash to Close</code></li></ul><ul id="42c8ac6a-aab1-80a2-8130-e562120b02c2" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Net to Seller:</strong> <code>Seller&#x27;s credits - Seller&#x27;s debits = Net to seller</code></li></ul><table id="42c8ac6a-aab1-801f-8248-d8e6172bac8c" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-8037-b522-ece77e0ff86e" dir="ltr"><td id="fLQ:" class=""><strong>Party</strong></td><td id="[XED" class=""><strong>Typical Debits (Charges Owed)</strong></td><td id="eSy?" class=""><strong>Typical Credits (Amounts in Party&#x27;s Favor)</strong></td></tr><tr id="42c8ac6a-aab1-8045-b95e-d2db10a2e545" dir="ltr"><td id="fLQ:" class=""><strong>Buyer</strong></td><td id="[XED" class="">• Purchase price<br/><br/>• Appraisal fee, credit report fee, and survey fee<br/><br/>• Loan origination fees, discount points, assumption fees, and required mortgage insurance (<code>PMI</code> / <code>MIP</code>)<br/><br/>• Recording fees, buyer&#x27;s attorney fees, and contractually assigned title insurance (<code>lender&#x27;s</code> and/or <code>owner&#x27;s</code> policy)<br/><br/>• Upfront hazard insurance (and required flood insurance) plus tax/insurance escrow reserves<br/><br/>• Half of escrow fee and HOA transfer fee (<code>$200–$400</code> typical total, split <code>50/50</code>)<br/><br/>• <strong>Tennessee Mortgage Transfer Tax</strong> &amp; <strong>Tennessee Real Estate Transfer Tax</strong></td><td id="eSy?" class="">• Prepaid <strong>earnest money deposit</strong><br/><br/>• <strong>New mortgage loan amount</strong> (or assumed loan balance)<br/><br/>• <strong>Lender credits</strong> (taken in exchange for a higher interest rate)<br/><br/>• <strong>Prorated credits</strong> for seller&#x27;s accrued unpaid property taxes up to closing day</td></tr><tr id="42c8ac6a-aab1-803b-b564-c8dcac57eb2c" dir="ltr"><td id="fLQ:" class=""><strong>Seller</strong></td><td id="[XED" class="">• Payoff of <strong>existing mortgage(s)</strong> and any other property liens (plus any early payoff fee)<br/><br/>• <strong>Brokerage commission</strong> (percentage of sales price per listing agreement)<br/><br/>• Title search fees and contractually assigned title policy costs<br/><br/>• Seller&#x27;s attorney fees, half of escrow fee, and half of HOA transfer fee<br/><br/>• Past-due condo/co-op assessments and <strong>accrued unpaid property taxes</strong> through the day before closing</td><td id="eSy?" class="">• <strong>Gross purchase price</strong><br/><br/>• <strong>Prorated reimbursements</strong> for prepaid items (such as prepaid property taxes or HOA dues covering post-closing days)<br/><br/>• Refund/credit of remaining balance in seller&#x27;s <strong>lender reserve/escrow account</strong></td></tr></tbody></table></li></ul></li></ul><ul id="42c8ac6a-aab1-80e1-9f2b-c99a7822a052" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tennessee Transfer Taxes (</strong><code><strong>Real Estate Transfer Tax</strong></code><strong> vs. </strong><code><strong>Mortgage Transfer Tax</strong></code><strong>)</strong><ul id="42c8ac6a-aab1-80fe-a6df-c00992e5fa79" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Tennessee imposes two separate statutory transfer taxes at recording—both typically paid by the buyer unless negotiated otherwise:<table id="42c8ac6a-aab1-80e0-81bd-df2cb1946569" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80eb-8a0f-e14abee69459" dir="ltr"><td id="_dbD" class=""><strong>Tennessee Tax</strong></td><td id="diby" class=""><strong>Tax Base &amp; Exemption</strong></td><td id="zNGR" class=""><strong>Formula &amp; Worked Example</strong></td></tr><tr id="42c8ac6a-aab1-802b-920d-d157648ec3c9" dir="ltr"><td id="_dbD" class=""><strong>1. Tennessee Real Estate Transfer Tax (</strong><code><strong>T.C.A. § 67-4-409(a)</strong></code><strong>)</strong></td><td id="diby" class="">• Calculated on the <strong>total purchase price / property value</strong> (<code>$0.37</code> per <code>$100</code> of value; no <code>$2,000</code> exemption).</td><td id="zNGR" class="">• <code>(Purchase price ÷ 100) x $0.37 = Real estate transfer tax</code><br/><br/>• <em>Example (</em><em><code>$200,000</code></em><em> sale price):</em> <code>($200,000 ÷ 100) x $0.37 = 2,000 x $0.37 = $740</code></td></tr><tr id="42c8ac6a-aab1-802c-b5b8-cc9c3ef68beb" dir="ltr"><td id="_dbD" class=""><strong>2. Tennessee Mortgage Transfer Tax (</strong><code><strong>T.C.A. § 67-4-409(b)</strong></code><strong>)</strong></td><td id="diby" class="">• Calculated on the <strong>new mortgage loan amount</strong>, <strong>excluding the first </strong><code><strong>$2,000</strong></code> of loan principal (<code>$0.115</code> per <code>$100</code> in statute / <code>$0.0115</code> per <code>$100</code> as written in your course example—note both for exam accuracy!).</td><td id="zNGR" class="">• <code>((Loan amount - $2,000) ÷ 100) x Rate = Mortgage transfer tax</code><br/><br/>• <em>Course Example (</em><em><code>$350,000</code></em><em> loan at </em><em><code>0.0115</code></em><em> per </em><em><code>$100</code></em><em>):</em> <code>(($350,000 - $2,000) ÷ 100) x $0.0115 = 3,480 x $0.0115 = $40.02</code> <em>(Note: at statutory </em><em><code>$0.115</code></em><em> per </em><em><code>$100</code></em><em>, </em><em><code>3,480 x $0.115 = $400.20</code></em><em>)</em></td></tr></tbody></table></li></ul></li></ul><ul id="42c8ac6a-aab1-8051-b502-dbebdfa3d20f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Commission Formulas &amp; Brokerage Split Calculations</strong><ul id="42c8ac6a-aab1-809f-97ea-c7784c7088b9" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Commission Formulas:</strong><ul id="42c8ac6a-aab1-80c1-94e4-c6c4ab7962c4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>Total sales price x Commission percentage = Commission amount</code></li></ul><ul id="42c8ac6a-aab1-802f-af17-f8ddad1e67bf" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>Commission amount ÷ Total sales price = Commission percentage</code></li></ul><ul id="42c8ac6a-aab1-80e4-9a97-cbdd11c283c6" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>Commission amount ÷ Commission percentage = Total sales price</code></li></ul></li></ul><ul id="42c8ac6a-aab1-8002-bf60-c65c04012023" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Worked Commission &amp; Split Examples:</strong><ul id="42c8ac6a-aab1-80df-8dd1-d30d76e1fcf6" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>1. Solving for Buyer&#x27;s Brokerage Commission (</strong><code><strong>$250,000</strong></code><strong> Sale at </strong><code><strong>6%</strong></code><strong> Total / </strong><code><strong>3%</strong></code><strong> Per Side):</strong><ul id="42c8ac6a-aab1-809f-97f4-f21c67b64041" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>$250,000 x 0.03 = $7,500</code></li></ul></li></ul><ul id="42c8ac6a-aab1-8025-9714-e7dbea7c8872" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>2. Solving for Commission Rate (</strong><code><strong>$7,500</strong></code><strong> Earned on a </strong><code><strong>$250,000</strong></code><strong> Sale):</strong><ul id="42c8ac6a-aab1-80f0-8ebf-c2bc2ecdd4b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>$7,500 ÷ $250,000 = 0.03</code> (<code>3%</code> commission rate)</li></ul></li></ul><ul id="42c8ac6a-aab1-802d-ba16-da05fd255c5f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>3. Solving for Agent Split (</strong><code><strong>Dean&#x27;s $85,000 Sale</strong></code><strong> — </strong><code><strong>6%</strong></code><strong> Total / </strong><code><strong>3%</strong></code><strong> Listing Firm / Becky&#x27;s </strong><code><strong>45/55</strong></code><strong> Split):</strong><ul id="42c8ac6a-aab1-8042-a17a-dc9100d7ff48" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Step 1 — Listing Brokerage&#x27;s Gross Commission (</em><em><code>3%</code></em><em>):</em> <code>$85,000 x 0.03 = $2,550</code></li></ul><ul id="42c8ac6a-aab1-8096-8b0f-c7e3ab65f2f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Step 2 — Becky&#x27;s </em><em><code>45%</code></em><em> Agent Share:</em> <code>$2,550 x 0.45 = $1,147.50</code> <em>(leaving </em><em><code>55%</code></em><em>, or </em><em><code>$1,402.50</code></em><em>, to the brokerage)</em></li></ul></li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-800b-b932-ef4afdedae17" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Taxes, Insurance, Reserve Accounts &amp; Proration Rules at Closing</strong><ul id="42c8ac6a-aab1-8097-9e69-e76da3115dc4" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Ad Valorem Property Taxes:</strong> Levied locally as a percentage of the property&#x27;s <strong>assessed value</strong> (<code>ad valorem</code> = according to value) to fund municipal services (police, fire, schools, roads). The seller is responsible for taxes up to closing; the buyer is responsible from closing day forward (unless the contract specifies otherwise).</li></ul><ul id="42c8ac6a-aab1-8004-b397-dbb2b5986f89" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Prepaid vs. Accrued Proration (</strong><code><strong>Allocating Ongoing Expenses</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80a4-a823-f80274d5da8c" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Proration:</strong> Dividing ongoing property expenses proportionately between buyer and seller based on actual days of ownership/usage up to the closing date.</li></ul><ul id="42c8ac6a-aab1-80ea-a9fc-e1fb0d452e2a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Prepaid Items (</strong><code><strong>Paid in Advance</strong></code><strong>, e.g., HOA dues or prepaid insurance):</strong> Seller paid upfront for a period extending past closing—credited to the seller and debited to the buyer for the post-closing portion.</li></ul><ul id="42c8ac6a-aab1-80bd-9b52-cb9119f6eee3" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Accrued Items (</strong><code><strong>Paid in Arrears</strong></code><strong>, e.g., local property taxes):</strong> Bill is due after the period ends—debited to the seller and credited to the buyer for the seller&#x27;s pre-closing days of occupancy.</li></ul><ul id="42c8ac6a-aab1-8003-bbca-f24d15442b42" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>June </em><em><code>14</code></em><em> Closing Example (</em><em><code>$30</code></em><em> Monthly HOA Bill):</em> Under a contract assigning closing day to the buyer, the seller owes for June <code>1</code>–<code>13</code> (<code>13</code> days) and the buyer owes from June <code>14</code> through the end of the month (<code>17</code> days in a <code>30</code>-day month).</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-806a-8176-f85357f38db5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Proration Calendar</strong><figure id="42c8ac6a-aab1-80e0-8ad9-c4adf9c76895" class="image" data-notion-image="Chapter%203%20-%20Closing/image%203.png" dir="ltr"><a href="Chapter%203%20-%20Closing/image%203.png"><img style="width:576px" src="Chapter%203%20-%20Closing/image%203.png"/></a></figure><ul id="42c8ac6a-aab1-804e-b581-cbfc5553f038" class="bulleted-list" dir="auto"><li style="list-style-type:circle">To calculate the prorated expenses, we divided the $30 by the 30 days in the month of June to find that the cost of the HOA bill was $1 per day. The seller paid $13 for the first 13 days, and the buyer paid the remaining $17 for the remaining 17 days.</li></ul></li></ul><ul id="42c8ac6a-aab1-8012-8118-d62191591f30" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Methods for Calculating Prorated Expenses (</strong><code><strong>360-Day</strong></code><strong> vs. </strong><code><strong>365-Day</strong></code><strong> Year)</strong><ul id="42c8ac6a-aab1-8098-b564-fdad7b5f0f49" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core Steps for Any Proration:</strong><ol type="1" id="42c8ac6a-aab1-80bf-88cf-ee933fb85848" class="numbered-list" start="1" dir="auto"><li>Determine the <strong>annual charge</strong> for the expense and divide by <code>12</code> to get the <strong>monthly charge</strong> (<code>Annual charge ÷ 12 = Monthly charge</code>).</li></ol><ol type="1" id="42c8ac6a-aab1-802d-974e-f063550e83c1" class="numbered-list" start="2" dir="auto"><li>Divide by the applicable number of days to find the <strong>daily charge</strong>.</li></ol><ol type="1" id="42c8ac6a-aab1-801b-92bf-e9ec57ec8f78" class="numbered-list" start="3" dir="auto"><li>Identify whether the item is <strong>accrued</strong> (paid in arrears at the end of the period) or <strong>prepaid</strong> (paid in advance), and check the contract to see whether the buyer or seller pays for <strong>closing day</strong>.</li></ol><ol type="1" id="42c8ac6a-aab1-8087-9f59-ffe007026845" class="numbered-list" start="4" dir="auto"><li>Multiply the monthly and daily charges by the exact months and days in the applicable period.</li></ol><table id="42c8ac6a-aab1-80af-9862-ffa24342fbf0" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80ee-b4f4-c1cf305bd9c1" dir="ltr"><td id="Djn;" class=""><strong>Proration Calendar Method</strong></td><td id="Py|I" class=""><strong>Daily Charge Formulas</strong></td><td id="O;=J" class=""><strong>Key Characteristics</strong></td></tr><tr id="42c8ac6a-aab1-80ea-a675-f6d0b6003611" dir="ltr"><td id="Djn;" class=""><strong>360-Day Year (</strong><code><strong>Banker&#x27;s Year</strong></code><strong> / </strong><code><strong>Statutory Year</strong></code><strong>)</strong></td><td id="Py|I" class="">• <code>Annual charge ÷ 360 = Daily charge</code><br/><br/>• <code>Monthly charge ÷ 30 = Daily charge</code></td><td id="O;=J" class="">• Treats every year as <code>360</code> days and every month as <code><strong>30</strong></code><strong> days</strong> (<code>12 months x 30 days = 360 days</code>).<br/><br/>• Standard default used throughout real estate exam math unless stated otherwise.</td></tr><tr id="42c8ac6a-aab1-8000-aec1-d0bb7d3437a7" dir="ltr"><td id="Djn;" class=""><strong>365-Day Year (</strong><code><strong>Conventional Calendar Year</strong></code><strong>)</strong></td><td id="Py|I" class="">• <code>Annual charge ÷ 365 = Daily charge</code> <em>(or </em><em><code>÷ 366</code></em><em> in a leap year)</em></td><td id="O;=J" class="">• Uses the actual calendar number of days in each specific month and year.</td></tr></tbody></table></li></ul></li></ul><ul id="42c8ac6a-aab1-8027-8816-c8be636d8f78" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Worked Proration Examples (</strong><code><strong>Using the 360-Day Banker&#x27;s Year</strong></code><strong>)</strong><ul id="42c8ac6a-aab1-803d-b0b0-f3f41e86d985" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1. Prorating an Accrued Item (</strong><code><strong>Paid in Arrears</strong></code><strong> — July </strong><code><strong>2</strong></code><strong> Closing Water Bill):</strong><ul id="42c8ac6a-aab1-8093-8e6a-e5896f65dc85" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Scenario:</strong> Annual water bill is <code>$300</code> (paid in arrears at year-end); closing is <strong>July </strong><code><strong>2</strong></code>, and the contract assigns <strong>closing day to the seller</strong>. Seller is responsible for <code>6</code> full months (<code>January–June</code>) plus <code>2</code> days in July (<code>July 1</code> and <code>July 2</code>).</li></ul><ul id="42c8ac6a-aab1-8027-8fed-dce4dec04e1a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Step-by-Step Calculation:</strong><ul id="42c8ac6a-aab1-8093-b21d-e872a9613baf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Monthly charge:</em> <code>$300 ÷ 12 = $25.00</code> per month</li></ul><ul id="42c8ac6a-aab1-80ef-a836-e85379224416" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Daily charge:</em> <code>$25.00 ÷ 30 = $0.83</code> per day (rounded)</li></ul><ul id="42c8ac6a-aab1-803f-a123-c88608009d19" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Seller&#x27;s accrued total:</em> <code>($25.00 x 6 months) + ($0.83 x 2 days) = $150.00 + $1.66 = $151.66</code></li></ul></li></ul><ul id="42c8ac6a-aab1-80e4-9bc6-da0bc5cf24de" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Settlement Entry:</strong> <strong>Debit Seller </strong><code><strong>$151.66</strong></code> and <strong>Credit Buyer </strong><code><strong>$151.66</strong></code> (giving the buyer funds to pay the full <code>$300</code> bill when it comes due at year-end).</li></ul></li></ul><ul id="42c8ac6a-aab1-8069-904f-d1d6b5c9aa13" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>2. Prorating a Prepaid Item (</strong><code><strong>Paid in Advance</strong></code><strong> — October </strong><code><strong>5</strong></code><strong> Closing Property Taxes):</strong><ul id="42c8ac6a-aab1-801e-b7e6-c9fdb54e1836" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Scenario:</strong> Seller prepaid the entire year&#x27;s <code>$2,000</code> tax bill through December <code>31</code>; closing is <strong>October </strong><code><strong>5</strong></code>. Using <code>30</code>-day months, the buyer owns the property for <code><strong>25</strong></code><strong> remaining days in October</strong> (<code>30 - 5 = 25</code> days) plus <code><strong>2</strong></code><strong> full months</strong> (<code>November</code> and <code>December</code>).</li></ul><ul id="42c8ac6a-aab1-805e-afcc-dd11dc804282" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Step-by-Step Calculation:</strong><ul id="42c8ac6a-aab1-806d-9ce8-c053bb23c495" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Monthly charge:</em> <code>$2,000 ÷ 12 = $166.67</code> per month (rounded)</li></ul><ul id="42c8ac6a-aab1-8081-9c5b-d86859fac4a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Daily charge:</em> <code>$166.67 ÷ 30 = $5.56</code> per day (rounded)</li></ul><ul id="42c8ac6a-aab1-8018-ba2f-cd818b0af90c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Buyer&#x27;s prepaid reimbursement:</em> <code>($166.67 x 2 months) + ($5.56 x 25 days) = $333.34 + $139.00 = $472.34</code></li></ul></li></ul><ul id="42c8ac6a-aab1-80ab-b177-e48dd4af3557" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Settlement Entry:</strong> <strong>Credit Seller </strong><code><strong>$472.34</strong></code> and <strong>Debit Buyer </strong><code><strong>$472.34</strong></code> (reimbursing the seller for post-closing taxes already paid).</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-802b-8673-d0beccd99d75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Complete Settlement Breakdown: </strong><code><strong>Karen and Ravi&#x27;s Closing</strong></code><ul id="42c8ac6a-aab1-8055-b4cc-c3baad206f36" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Transaction Facts:</strong><ul id="42c8ac6a-aab1-80fc-bf85-f52ffd17d8d0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Closing Date &amp; Day Allocation:</strong> <strong>November </strong><code><strong>14</strong></code>, with the <strong>buyer paying for closing day</strong> (using a <code>360</code>-day banker&#x27;s year). Seller Karen owns the property for <code><strong>10</strong></code><strong> full months</strong> (<code>January–October</code>) plus <code><strong>13</strong></code><strong> days in November</strong> (<code>November 1–13</code>).</li></ul><ul id="42c8ac6a-aab1-80ab-844b-e418dde9eeb5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Purchase Price:</strong> <code>$85,000</code> (<code>Debit Buyer</code> / <code>Credit Seller</code>)</li></ul><ul id="42c8ac6a-aab1-80b5-9293-c070b9a4e600" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Earnest Money Deposit:</strong> <code>$1,500</code> (<code>Credit Buyer</code>)</li></ul><ul id="42c8ac6a-aab1-80ed-b5ef-ef13976c544b" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Escrow Fee (</strong><code><strong>$200</strong></code><strong> Split </strong><code><strong>50/50</strong></code><strong>):</strong> <code>$200 ÷ 2 = $100.00</code> each (<code>Debit Buyer $100.00</code> / <code>Debit Seller $100.00</code>)</li></ul><ul id="42c8ac6a-aab1-8091-96ad-cd346e28b846" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Accrued Property Taxes (</strong><code><strong>$1,200/year</strong></code><strong> Paid in Arrears):</strong><ul id="42c8ac6a-aab1-8044-aafe-c50a42f889cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Monthly tax:</em> <code>$1,200 ÷ 12 = $100.00</code> per month</li></ul><ul id="42c8ac6a-aab1-80e0-a05c-e4658ae13e56" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Daily tax:</em> <code>$100.00 ÷ 30 = $3.33</code> per day (rounded)</li></ul><ul id="42c8ac6a-aab1-809b-8e54-d4aa05b7438a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Seller&#x27;s accrued share (</em><em><code>10 months, 13 days</code></em><em>):</em> <code>($100.00 x 10) + ($3.33 x 13) = $1,000.00 + $43.29 = $1,043.29</code> <em>(or </em><em><code>$1,043.33</code></em><em> if unrounded)</em> — <strong>Debit Seller </strong><code><strong>$1,043.29</strong></code> and <strong>Credit Buyer </strong><code><strong>$1,043.29</strong></code></li></ul></li></ul><ul id="42c8ac6a-aab1-80f1-aa77-cc733e7a4fb5" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Brokerage Commission (</strong><code><strong>6%</strong></code><strong> Paid by Seller):</strong> <code>$85,000 x 0.06 = $5,100.00</code> (<code>Debit Seller $5,100.00</code>)<table id="42c8ac6a-aab1-8033-86bd-f7e196162cc1" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80fd-b714-f90a056f63d0" dir="ltr"><td id="KP=F" class=""><strong>Settlement Line Item</strong></td><td id="\~Es" class=""><strong>Buyer Debit</strong></td><td id="ORSq" class=""><strong>Buyer Credit</strong></td><td id="OM\N" class=""><strong>Seller Debit</strong></td><td id="QalC" class=""><strong>Seller Credit</strong></td></tr><tr id="42c8ac6a-aab1-8038-a4c6-d9b141742bca" dir="ltr"><td id="KP=F" class=""><strong>Purchase Price</strong></td><td id="\~Es" class=""><code>$85,000.00</code></td><td id="ORSq" class="">—</td><td id="OM\N" class="">—</td><td id="QalC" class=""><code>$85,000.00</code></td></tr><tr id="42c8ac6a-aab1-8017-bfa4-fab28093098a" dir="ltr"><td id="KP=F" class=""><strong>Earnest Money Deposit</strong></td><td id="\~Es" class="">—</td><td id="ORSq" class=""><code>$1,500.00</code></td><td id="OM\N" class="">—</td><td id="QalC" class="">—</td></tr><tr id="42c8ac6a-aab1-805c-95e6-e3fcf1b1e31e" dir="ltr"><td id="KP=F" class=""><strong>Escrow Fee (</strong><code><strong>50/50</strong></code><strong> Split)</strong></td><td id="\~Es" class=""><code>$100.00</code></td><td id="ORSq" class="">—</td><td id="OM\N" class=""><code>$100.00</code></td><td id="QalC" class="">—</td></tr><tr id="42c8ac6a-aab1-809e-ab89-fc5f771431b4" dir="ltr"><td id="KP=F" class=""><strong>Accrued Property Taxes (</strong><code><strong>10 mos, 13 days</strong></code><strong>)</strong></td><td id="\~Es" class="">—</td><td id="ORSq" class=""><code>$1,043.29</code></td><td id="OM\N" class=""><code>$1,043.29</code></td><td id="QalC" class="">—</td></tr><tr id="42c8ac6a-aab1-80c4-a3a8-d47590a02eb8" dir="ltr"><td id="KP=F" class=""><strong>Brokerage Commission (</strong><code><strong>6%</strong></code><strong>)</strong></td><td id="\~Es" class="">—</td><td id="ORSq" class="">—</td><td id="OM\N" class=""><code>$5,100.00</code></td><td id="QalC" class="">—</td></tr><tr id="42c8ac6a-aab1-80b8-a4a2-d1c9de42e6c9" dir="ltr"><td id="KP=F" class=""><strong>Totals (</strong><code><strong>Debits</strong></code><strong> vs. </strong><code><strong>Credits</strong></code><strong>)</strong></td><td id="\~Es" class=""><code><strong>$85,100.00</strong></code></td><td id="ORSq" class=""><code><strong>$2,543.29</strong></code></td><td id="OM\N" class=""><code><strong>$6,243.29</strong></code></td><td id="QalC" class=""><code><strong>$85,000.00</strong></code></td></tr></tbody></table></li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-80fb-ad6b-dc551ac25656" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Final Reconciliation Figures:</strong><ul id="42c8ac6a-aab1-803f-96d0-dff108e51764" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Buyer&#x27;s Cash to Close (</strong><code><strong>Buyer Debits - Buyer Credits</strong></code><strong>):</strong> <code>$85,100.00 - $2,543.29 = $82,556.71</code> <em>(or </em><em><code>$82,556.67</code></em><em> unrounded)</em></li></ul><ul id="42c8ac6a-aab1-8035-9482-c7cf1c25a92a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Net Proceeds to Seller (</strong><code><strong>Seller Credits - Seller Debits</strong></code><strong>):</strong> <code>$85,000.00 - $6,243.29 = $78,756.71</code> <em>(or </em><em><code>$78,756.67</code></em><em> unrounded)</em></li></ul></li></ul></div><div id="42c8ac6a-aab1-8009-97dc-eae3f17869ce" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42c8ac6a-aab1-809f-9b79-cba279c2164d" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42c8ac6a-aab1-802c-969e-d62c9e26a36b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Closing To-do List</strong><figure id="42c8ac6a-aab1-80c5-b097-dcdd7f95ad41" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_ClosingToDoList_23990.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_ClosingToDoList_23990.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_ClosingToDoList_23990.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-802b-b384-cdeb058e743a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Calculating Cash to Close</strong><ul id="42c8ac6a-aab1-802a-aa44-c3f139d6b956" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Cash to close is the total amount a buyer needs to bring to closing. This includes such things as fees, taxes, prepaid and escrow, title policy, points, down payment, etc.</li></ul><ul id="42c8ac6a-aab1-80a1-bde9-c6f4079362c0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">You&#x27;ll find a Calculating Cash to Close section on both the <em><strong>Loan Estimate </strong></em>and the <em><strong>Closing Disclosure</strong></em> forms.</li></ul><ul id="42c8ac6a-aab1-80b0-98cc-e9bfb3d23055" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Buyer&#x27;s debits - Buyer&#x27;s credits = Cash to closeSeller&#x27;s credits - Seller&#x27;s debits = Net to seller</em></li></ul></li></ul><ul id="42c8ac6a-aab1-8073-bd8d-ead6587fb312" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Calculating Commissions</strong><ul id="42c8ac6a-aab1-80ac-86dd-fd4da697fc94" class="bulleted-list" dir="auto"><li style="list-style-type:circle">These are the formulas that can help you solve for different parts of a commission, whether you are looking for the <strong>commission total</strong>, the <strong>commission percentage</strong>, or the <strong>sales price</strong>.</li></ul><ul id="42c8ac6a-aab1-804f-90af-f4e6716bdd71" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commission total: </strong><em>Total x Percentage = Part</em></li></ul><ul id="42c8ac6a-aab1-80d2-a00c-d4e7412645ce" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Commission percentage:</strong><em> Part ÷ Total = Percentage</em></li></ul><ul id="42c8ac6a-aab1-8009-a146-f0b1c5493044" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Sales price:</strong><em> Part ÷ Percentage = Total</em></li></ul></li></ul><ul id="42c8ac6a-aab1-808d-a479-d0d1b55560fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Proration</strong><ul id="42c8ac6a-aab1-8015-aa0c-d57e54f77f54" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Proration is the act of dividing or allocating expenses between buyers and sellers based on the actual period of usage of the item or service.</li></ul></li></ul><ul id="42c8ac6a-aab1-808e-b66c-e61bdad3f012" class="bulleted-list" dir="auto"><li style="list-style-type:disc">When calculating prorated expenses, the first step is determining an annual charge for the item being prorated. This amount is then divided by 12 to calculate the monthly charge for the item. It may be necessary to go further and calculate a daily charge for the item. In this case, there are two methods commonly used to calculate daily charges:</li></ul><ul id="42c8ac6a-aab1-8075-a0e5-d7265083af21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A <strong>360-day year</strong>: Known as a &quot;banker&#x27;s year” or &quot;statutory year,&quot; it is commonly used in banking to make calculations easier. To figure daily charges using a 360-day year, you can divide the yearly charge by 360 or divide the monthly charge by 30.</li></ul><ul id="42c8ac6a-aab1-808e-87b3-dc89804b48f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A <strong>365-day year</strong>: It&#x27;s sometimes also called the “conventional calendar year,” because its divisions reflect the actual months of the calendar that most of us use. To calculate the daily charge for an item using the conventional calendar year, divide the yearly charge by 365 (366 in a leap year).</li></ul><ul id="42c8ac6a-aab1-80e8-ac09-cae29eefa132" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Calculating Prorated Expenses for an Accrued Item</strong><ul id="42c8ac6a-aab1-8072-9e87-fac6d5cdc0a5" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Annual bill ÷ 12 months = Monthly bill amount</em></li></ul><ul id="42c8ac6a-aab1-809e-af99-de2ba19a3b79" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Monthly expense ÷ Days in month = Daily bill amount</em></li></ul></li></ul><ul id="42c8ac6a-aab1-806e-a8fc-c6e2952c1d3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Calculating Prorated Expenses for a Prepaid Item</strong><ul id="42c8ac6a-aab1-80c4-8570-e8e620bec758" class="bulleted-list" dir="auto"><li style="list-style-type:circle">When calculating prorated expenses for a prepaid item, it is first necessary to <strong>determine the period of time for which the expense has been prepaid</strong>. Once you know the number of prepaid months and days <strong>beyond the closing date</strong>, you can calculate the amount that will be credited to the seller and debited to the buyer.</li></ul></li></ul></div></div><p id="42c8ac6a-aab1-80c7-9b62-c8ad6a838026" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

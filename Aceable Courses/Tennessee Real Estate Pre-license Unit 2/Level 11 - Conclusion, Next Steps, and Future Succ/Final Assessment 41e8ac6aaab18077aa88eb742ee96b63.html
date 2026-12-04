@@ -556,6 +556,11 @@ blockquote.quote-large {
 	align-items: stretch;
 }
 
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
 .bookmark-title {
 	font-size: 0.85em;
 	overflow: hidden;
@@ -571,6 +576,7 @@ blockquote.quote-large {
 
 .bookmark-info {
 	flex: 4 1 180px;
+	min-width: 0;
 	padding: 12px 14px 14px;
 	display: flex;
 	flex-direction: column;
@@ -580,8 +586,9 @@ blockquote.quote-large {
 .bookmark-image {
 	width: 33%;
 	flex: 1 1 180px;
-	display: block;
-	position: relative;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
 	object-fit: cover;
 	border-radius: 1px;
 }
@@ -589,14 +596,24 @@ blockquote.quote-large {
 .bookmark-description {
 	color: rgba(55, 53, 47, 0.6);
 	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	overflow: hidden;
-	max-height: 4.5em;
-	word-break: break-word;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
 }
 
 .bookmark-href {
 	font-size: 0.75em;
 	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .tab {
@@ -794,6 +811,4 @@ blockquote.quote-large {
 	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
 }
 	
-</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8077-aa88-eb742ee96b63" class="page sans"><header><h1 class="page-title" dir="auto">Final Assessment</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="41e8ac6a-aab1-80bb-bb17-ccccc3ff20c6" class="" dir="auto">
-</p><p id="41e8ac6a-aab1-80df-bd81-cc22ea87964d" class="" dir="auto">
-</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-8077-aa88-eb742ee96b63" class="page sans"><header><h1 class="page-title" dir="auto">Final Assessment</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="42c8ac6a-aab1-8090-b63d-e199d290a610" dir="ltr"><div class="source"><a href="Final%20Assessment/test.mhtml" data-notion-file="Final%20Assessment/test.mhtml" data-notion-file-alias="test.mhtml">test.mhtml</a></div></figure><figure id="42c8ac6a-aab1-8045-bb83-fbbcd1420515" dir="ltr"><div class="source"><a href="Final%20Assessment/SelXnUkB5t7lxjaI.8pXD4KRCr3OdLQml.1796389860877.pdf" data-notion-file="Final%20Assessment/SelXnUkB5t7lxjaI.8pXD4KRCr3OdLQml.1796389860877.pdf" data-notion-file-alias="Certificate of Completion.pdf">Certificate of Completion.pdf</a></div></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

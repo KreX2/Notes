@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Chapter 1 - Mortgage Lending</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41e8ac6a-aab1-806c-9f38-dd4376bbef54" class="page sans"><header><h1 class="page-title" dir="auto">Chapter 1 - <strong>Mortgage Lending</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div id="42c8ac6a-aab1-80f6-9af6-de9c409225e2" class="column-list" data-notion-column-list="" dir="auto"><div id="42c8ac6a-aab1-804e-82b9-ff28c5d08938" style="width:68.75%" class="column" data-notion-column-ratio="0.6875" dir="auto"><p id="42c8ac6a-aab1-8024-af63-f2e882428dc5" class="" dir="auto"><strong>Core Components of a Real Estate Mortgage (</strong><code><strong>Capital Stack</strong></code><strong>, </strong><code><strong>Promissory Note</strong></code><strong> &amp; </strong><code><strong>Security Instrument</strong></code><strong>)</strong></p><ul id="42c8ac6a-aab1-80e1-90c6-d8add06d9c06" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Capital Stack:</strong> A property purchase is typically funded through a combination of cash (<strong>down payment</strong>) and debt (<strong>mortgage</strong> / real estate loan).</li></ul><ul id="42c8ac6a-aab1-8062-a61f-f6a5c812442e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Two Foundational Loan Documents:</strong> Every secured real estate loan consists of two distinct legal instruments:<table id="42c8ac6a-aab1-8031-9567-fe62e528c190" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-808d-9efa-e736846f956a" dir="ltr"><td id="SSTa" class=""><strong>Loan Document</strong></td><td id="A~lB" class=""><strong>Legal Function &amp; Key Features</strong></td></tr><tr id="42c8ac6a-aab1-8057-a381-e8e9432592c0" dir="ltr"><td id="SSTa" class=""><strong>1. Promissory Note</strong></td><td id="A~lB" class="">• <strong>Evidence of the Debt:</strong> A negotiable financial contract between the borrower (<code>mortgagor</code>) and lender (<code>mortgagee</code>) containing the borrower&#x27;s personal promise to repay the debt.<br/><br/>• <strong>Specific Loan Terms:</strong> States the principal amount, <strong>interest rate</strong>, payment schedule, maturity date, and references the accompanying security instrument.<br/><br/>• <strong>Negotiable &amp; Assignable:</strong> Can be transferred or sold on the secondary market; the current note holder is legally entitled to collect payments under the note&#x27;s terms.</td></tr><tr id="42c8ac6a-aab1-807f-9f9a-e7cca653624a" dir="ltr"><td id="SSTa" class=""><strong>2. Security Instrument</strong></td><td id="A~lB" class="">• <strong>Pledges Collateral:</strong> Identifies and pledges the real estate as collateral backing the promissory note, granting the lender the right to foreclose upon default.<br/><br/>• <strong>Lien Theory (</strong><code><strong>Mortgage</strong></code><strong>):</strong> Borrower holds legal title while the lender holds a <strong>lien</strong> on the property until the debt is satisfied.<br/><br/>• <strong>Title Theory (</strong><code><strong>Deed of Trust</strong></code><strong> — Used in Tennessee):</strong> Borrower (<code>trustor</code>) conveys legal title to a neutral third-party <strong>trustee</strong> to hold on behalf of the lender (<code>beneficiary</code>) until the loan is paid off, enabling faster non-judicial foreclosure upon default (<code>T.C.A. § 35-5-101</code>).</td></tr></tbody></table></li></ul><ul id="42c8ac6a-aab1-80ec-89e6-dadd68f5dc02" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Monthly Mortgage Payments (</strong><code><strong>PITI</strong></code><strong>), Interest vs. </strong><code><strong>APR</strong></code><strong> &amp; Prepayment Penalties</strong><ul id="42c8ac6a-aab1-807c-9508-c079f5b4448a" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Monthly Payment Components (</strong><code><strong>PITI</strong></code><strong>):</strong> Lenders commonly bundle four elements into a single monthly payment (<code>Principal + Interest + Taxes + Insurance = PITI</code>):<ol type="1" id="42c8ac6a-aab1-801e-90ca-df95f2c13f69" class="numbered-list" start="1" dir="auto"><li><strong>Principal:</strong> Portion reducing the unpaid loan balance.</li></ol><ol type="1" id="42c8ac6a-aab1-804f-a3c9-c0f15f754301" class="numbered-list" start="2" dir="auto"><li><strong>Interest:</strong> Charge for borrowing the lender&#x27;s funds.</li></ol><ol type="1" id="42c8ac6a-aab1-8043-9cf7-d7ec9fa19442" class="numbered-list" start="3" dir="auto"><li><strong>Taxes (</strong><code><strong>1/12th</strong></code><strong> annual bill):</strong> Collected monthly into an <strong>escrow/impound account</strong> so the loan servicer pays property taxes on time.</li></ol><ol type="1" id="42c8ac6a-aab1-8047-8fcd-dcf92d99d266" class="numbered-list" start="4" dir="auto"><li><strong>Insurance (</strong><code><strong>1/12th</strong></code><strong> annual bill):</strong> Collected monthly into the same escrow account to pay homeowner&#x27;s insurance premiums (lenders also often require upfront <strong>tax and insurance reserves</strong> at closing to prevent tax-lien or uninsured-loss defaults).</li></ol></li></ul><ul id="42c8ac6a-aab1-8094-87e0-cd56d61aa5ec" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Interest Rate vs. Annual Percentage Rate (</strong><code><strong>APR</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-805a-a0de-c50b12c5a72e" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Interest Rate:</strong> The base annual percentage charged solely for borrowing the principal (e.g., <code>$100</code> borrowed at <code>1%</code> equals <code>$1</code> in annual interest), excluding upfront loan fees.</li></ul><ul id="42c8ac6a-aab1-803c-b501-c0706cd25f62" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Annual Percentage Rate (</strong><code><strong>APR</strong></code><strong>):</strong> A broader measure of total borrowing cost that combines the <strong>interest rate plus lender origination fees, discount points, and other upfront loan charges</strong>—making the <code>APR</code> almost always <strong>higher</strong> than the stated interest rate.</li></ul></li></ul><ul id="42c8ac6a-aab1-8085-859e-f16d5cfe41c5" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Prepayment Penalties:</strong><ul id="42c8ac6a-aab1-80fe-bca2-c9d9494d3851" class="bulleted-list" dir="auto"><li style="list-style-type:square">A contractual fee (or <strong>yield-maintenance premium</strong>) allowing a lender to recoup lost interest if a borrower pays off the loan before maturity.</li></ul><ul id="42c8ac6a-aab1-800a-89f3-dec048e6089c" class="bulleted-list" dir="auto"><li style="list-style-type:square">Most common in <strong>subprime loans</strong> to offset higher borrower default risk; excessive prepayment penalties are considered predatory, and most standard residential mortgages do not carry them.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-806b-96d6-e991f33bccf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Duties of a Mortgagor, Default &amp; Alternatives to Foreclosure</strong><ul id="42c8ac6a-aab1-807f-ab3d-ca72e651b03d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Four Core Duties of the Borrower (</strong><code><strong>Mortgagor</strong></code><strong>):</strong><ol type="1" id="42c8ac6a-aab1-80d1-b455-ff3061563da0" class="numbered-list" start="1" dir="auto"><li>Make timely monthly loan payments (<code>principal and interest</code>);</li></ol><ol type="1" id="42c8ac6a-aab1-800b-9430-efeb3a856c9c" class="numbered-list" start="2" dir="auto"><li>Maintain the property in good physical repair (preventing waste);</li></ol><ol type="1" id="42c8ac6a-aab1-805c-8feb-eb4e4472f35e" class="numbered-list" start="3" dir="auto"><li>Pay all <strong>property taxes</strong> on time; and</li></ol><ol type="1" id="42c8ac6a-aab1-80c5-bf9e-d050f04e0f3d" class="numbered-list" start="4" dir="auto"><li>Maintain required <strong>homeowner&#x27;s hazard insurance</strong>.</li></ol><ul id="42c8ac6a-aab1-80c9-8ee6-c1fe0443d2f9" class="bulleted-list" dir="auto"><li style="list-style-type:square">Breaching any of these obligations constitutes <strong>default</strong>, entitling the lender to accelerate the debt and initiate <strong>foreclosure</strong>.</li></ul></li></ul><ul id="42c8ac6a-aab1-80c7-b5d4-f96c933eaf18" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Alternatives When a Borrower Faces Default (</strong><code><strong>Foreclosure Workouts</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80f6-b53a-c05a794d8c72" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Retention Workouts (Borrower Keeps Property):</em> <strong>Loan modification</strong>, <strong>special forbearance</strong> (temporary payment pause/reduction), or partial <strong>payment forgiveness</strong>.</li></ul><ul id="42c8ac6a-aab1-80ee-87d4-ffa9571dcda4" class="bulleted-list" dir="auto"><li style="list-style-type:square"><em>Liquidation Alternatives (Borrower Gives Up Property Without Foreclosure):</em></li></ul></li></ul><table id="42c8ac6a-aab1-8014-8131-f3ff841e2184" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-8049-813d-edc8551ead4e" dir="ltr"><td id="H=IF" class=""><strong>Foreclosure Alternative</strong></td><td id=":mm{" class=""><strong>How It Works</strong></td><td id="e[zZ" class=""><strong>Key Outcome for Borrower &amp; Lender</strong></td></tr><tr id="42c8ac6a-aab1-802c-a435-d2f5553ae666" dir="ltr"><td id="H=IF" class=""><strong>Deed in Lieu of Foreclosure (</strong><code><strong>Friendly Foreclosure</strong></code><strong>)</strong></td><td id=":mm{" class="">• With the lender&#x27;s agreement, the borrower voluntarily deeds title directly to the lender, the lender cancels the debt, records a lien satisfaction, and takes possession.</td><td id="e[zZ" class="">• Avoids formal foreclosure proceedings and legal expense, though subordinate liens on the property can complicate acceptance.</td></tr><tr id="42c8ac6a-aab1-8032-b842-eb689bef229b" dir="ltr"><td id="H=IF" class=""><strong>Short Sale</strong></td><td id=":mm{" class="">• With the lender&#x27;s written approval (supported by borrower hardship documentation), the borrower sells the property to a third party for <strong>less than the remaining mortgage balance</strong>.</td><td id="e[zZ" class="">• Lender recovers market proceeds without foreclosure costs; borrower avoids foreclosure&#x27;s severe credit damage and walks away owing nothing (if deficiency is waived), but receives <strong>$0` net sale proceeds</strong>.</td></tr></tbody></table><figure id="42c8ac6a-aab1-80eb-9f29-e62a56bc666d" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image.png"><img style="width:432px" src="Chapter%201%20-%20Mortgage%20Lending/image.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-80e7-baf2-e29781e85703" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Conventional vs. Government-Backed Loans &amp; Tennessee First-Time Buyer Financing</strong><ul id="42c8ac6a-aab1-8091-bb7a-fa334d549fc6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Conventional Loans:</strong> Real estate loans funded by private lenders (banks, credit unions, savings and loans, private individuals) that are <strong>neither insured nor guaranteed</strong> by the federal government.</li></ul><ul id="42c8ac6a-aab1-80dd-b955-e67103808304" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Government-Backed Loans:</strong> Insured or guaranteed by federal agencies to protect approved lenders against borrower default:<ul id="42c8ac6a-aab1-8036-9380-dd2fc31851d9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>FHA Loans:</strong> Insured by the Federal Housing Administration (funded solely by borrower-paid <strong>Mortgage Insurance Premiums (</strong><code><strong>MIP</strong></code><strong>)</strong>, not taxpayer dollars), not lent directly by FHA.</li></ul><ul id="42c8ac6a-aab1-8086-95cc-eb4df426acd6" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>VA Loans:</strong> Guaranteed by the Department of Veterans Affairs for eligible veterans; requires <strong>no </strong><code><strong>MIP</strong></code>, though borrowers typically pay a <strong>VA funding fee</strong> at closing.</li></ul><ul id="42c8ac6a-aab1-80b3-a1a4-c5d41b52cd5d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>USDA Loans (</strong><code><strong>Rural Housing Service</strong></code><strong>):</strong> Both <strong>makes direct loans</strong> (up to <code>100%</code> financing for qualifying low-income rural buyers) and <strong>guarantees</strong> loans made by approved lenders in eligible rural areas.</li></ul></li></ul><ul id="42c8ac6a-aab1-8062-8208-f03f469b5742" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Tennessee Housing Development Agency (</strong><code><strong>THDA</strong></code><strong>) Great Choice Home Loan:</strong><ul id="42c8ac6a-aab1-80f5-adc6-ef0310493578" class="bulleted-list" dir="auto"><li style="list-style-type:square">Designed for first-time homebuyers, U.S. military veterans, and buyers in targeted areas (<code>THDA.org</code>).</li></ul><ul id="42c8ac6a-aab1-80ca-ab03-e12c87320772" class="bulleted-list" dir="auto"><li style="list-style-type:square">Features a <code><strong>30</strong></code><strong>-year fixed interest rate</strong>, minimum <code><strong>640</strong></code><strong> credit score</strong>, household income and purchase-price caps, low down payment / down payment assistance options (typically paired with <code>FHA</code> or <code>USDA</code> insurance/guarantees), and eligibility for off-site manufactured homes.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8062-bdbc-fe4d6d2ed9a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Amortization Structures &amp; Adjustable-Rate Mortgages (</strong><code><strong>ARM</strong></code><strong>s)</strong><table id="42c8ac6a-aab1-80bd-8070-ed0885691245" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-809f-88b4-c5f7d6a507be" dir="ltr"><td id="f}B_" class=""><strong>Loan / Amortization Type</strong></td><td id="lOlK" class=""><strong>How Principal &amp; Interest Work</strong></td><td id="&gt;eVV" class=""><strong>Key Borrower Impact &amp; Terminology</strong></td></tr><tr id="42c8ac6a-aab1-80ec-a27d-ee5acb59bc07" dir="ltr"><td id="f}B_" class=""><strong>Fully Amortized Fixed-Rate Loan</strong></td><td id="lOlK" class="">• Equal monthly payments over the full term; interest is paid <strong>in arrears</strong>.<br/><br/>• Early payments go mostly toward interest, gradually shifting toward principal on a fixed amortization schedule until the balance reaches <code>$0</code>.</td><td id="&gt;eVV" class="">• Complete payment predictability over the entire loan life.</td></tr><tr id="42c8ac6a-aab1-8007-a9c1-dd41f5b42cab" dir="ltr"><td id="f}B_" class=""><strong>Partially Amortized (</strong><code><strong>Balloon</strong></code><strong>) Loan</strong></td><td id="lOlK" class="">• Short loan term (commonly <code><strong>5</strong></code><strong> or </strong><code><strong>7</strong></code><strong> years</strong>) with monthly payments calculated on a longer amortization schedule (e.g., <code>30</code> years).</td><td id="&gt;eVV" class="">• Leaves a large lump-sum <strong>balloon payment</strong> due at maturity (requiring cash payoff or refinancing).</td></tr><tr id="42c8ac6a-aab1-8017-88a2-e33c1f6dd7a7" dir="ltr"><td id="f}B_" class=""><strong>Straight (</strong><code><strong>Interest-Only</strong></code><strong> / </strong><code><strong>Term</strong></code><strong>) Loan</strong></td><td id="lOlK" class="">• Periodic payments cover <strong>interest only</strong>; zero principal is paid down during the term.</td><td id="&gt;eVV" class="">• Entire original principal balance comes due in a single <strong>balloon payment</strong> at maturity.</td></tr><tr id="42c8ac6a-aab1-804e-becf-d704ff0c5ce9" dir="ltr"><td id="f}B_" class=""><strong>Negative Amortization (</strong><code><strong>Deferred Interest</strong></code><strong>)</strong></td><td id="lOlK" class="">• Monthly payments are smaller than the accrued interest due; unpaid interest is added directly to the principal balance.</td><td id="&gt;eVV" class="">• Loan balance grows over time instead of shrinking, eroding borrower equity.</td></tr><tr id="42c8ac6a-aab1-80ac-9835-dfb4e517dad4" dir="ltr"><td id="f}B_" class=""><strong>Adjustable-Rate Mortgage (</strong><code><strong>ARM</strong></code><strong>)</strong></td><td id="lOlK" class="">• Starts with a lower fixed <strong>initial rate period</strong>, then adjusts periodically using <code>Index rate + Margin = Fully indexed rate</code> (the <strong>index</strong> fluctuates with market benchmarks; the <strong>margin/spread</strong> stays fixed).</td><td id="&gt;eVV" class="">• Protected by <strong>periodic rate caps</strong> (max change per adjustment), <strong>lifetime caps/ceilings</strong> (max rate over loan life), and <strong>payment caps</strong> (dollar cap on monthly payment).</td></tr><tr id="42c8ac6a-aab1-80f0-b0bf-d1349f1783ce" dir="ltr"><td id="f}B_" class=""><strong>Graduated-Payment Mortgage (</strong><code><strong>GPM</strong></code><strong>)</strong></td><td id="lOlK" class="">• Low initial monthly payments that increase (<code>&quot;graduate&quot;</code>) by fixed increments (typically <code>7.5%–12.5%</code> annually) for a set period before leveling off.</td><td id="&gt;eVV" class="">• Carries slightly higher interest rates (<code>0.5%–0.75%</code> above fixed loans) and higher default risk if borrower income does not rise as projected.</td></tr></tbody></table></li></ul><ul id="42c8ac6a-aab1-80ec-8ed9-f0e71b9ad495" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Specialized Commercial, Construction &amp; Equity-Based Loan Products</strong><ul id="42c8ac6a-aab1-8028-9969-dc7be3ce88d6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Bridge Loan:</strong> Short-term interim financing (<code>2</code> weeks to <code>3</code> years)—often with no payments required for the first few months—used to bridge the gap between buying a new home (or finishing construction) and selling an existing property without a sale contingency.</li></ul><ul id="42c8ac6a-aab1-80bf-8366-d0b7dfb0ffd3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Open-End Mortgage:</strong> Allows the borrower to draw additional funds later up to a set limit without refinancing, increasing the monthly payment, term, or interest rate as the balance rises.</li></ul><ul id="42c8ac6a-aab1-8045-b3e5-f7aeb0b3b889" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Construction Loan:</strong> A short-term open-end loan disbursed in staged <strong>draws</strong> (typically totaling up to <code>75%</code> of completed value) as building milestones are inspected; the full balance plus accrued interest is due at completion and paid off with permanent takeout financing.</li></ul><ul id="42c8ac6a-aab1-80de-adb6-f079380224cd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Package Mortgage:</strong> Secures both the <strong>real estate</strong> and included <strong>personal property/appliances</strong> (furniture, drapes, kitchen appliances—common in furnished condos) under a single loan.</li></ul><ul id="42c8ac6a-aab1-804b-b71b-f8a40b032bed" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Blanket Mortgage:</strong> Uses <strong>two or more parcels</strong> as collateral under a <strong>blanket lien</strong> (common for land developers); includes a <strong>partial release clause</strong> freeing individual lots as debt is paid down, though default allows foreclosure on all remaining encumbered parcels.</li></ul><ul id="42c8ac6a-aab1-807e-8a30-d6991218c24f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Sale and Leaseback:</strong> Owner sells real estate to an investor (<code>lessor</code>) and simultaneously leases it back (<code>lessee</code>) to free up equity/cash while maintaining uninterrupted occupancy.</li></ul><ul id="42c8ac6a-aab1-80af-aa75-fcb8778629e2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Home Equity Loan vs. </strong><code><strong>HELOC</strong></code><strong> vs. Personal Line of Credit:</strong><ul id="42c8ac6a-aab1-8087-a0ad-c2637b9852c0" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Home Equity Loan:</strong> Lump-sum loan secured by home equity for any purpose (remodeling, tuition); default risks foreclosure.</li></ul><ul id="42c8ac6a-aab1-8098-930d-e547b5b7fd5f" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Home Equity Line of Credit (</strong><code><strong>HELOC</strong></code><strong>):</strong> Revolving credit line secured by home equity allowing as-needed draws up to a credit limit with variable monthly payments.</li></ul><ul id="42c8ac6a-aab1-80c9-aafe-dd0f06ea1a29" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Personal Line of Credit:</strong> Unsecured revolving credit line (<code>$1,000–$100,000</code> typical limits) with higher variable rates and periodic fees for short-term needs.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-80f3-9ac1-e5089dbc8e55" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Seller Financing, Wraparounds, Assumptions &amp; Reverse Mortgages</strong><ul id="42c8ac6a-aab1-801b-8f10-dbcce32be411" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Purchase-Money Mortgage &amp; Seller-Financing Exemptions:</strong><ul id="42c8ac6a-aab1-808d-acf5-d425ebb2213c" class="bulleted-list" dir="auto"><li style="list-style-type:square">A <strong>purchase-money mortgage</strong> is financing provided by the seller to the buyer (either as a first mortgage or a second <code>&quot;take-back&quot;</code> mortgage bridging a bank loan gap).</li></ul><ul id="42c8ac6a-aab1-809d-8ea0-d315b12b9862" class="bulleted-list" dir="auto"><li style="list-style-type:square">Under federal <code>SAFE Act</code> / <code>TILA</code> rules, sellers not licensed as loan originators may finance sales only if they qualify under one of two narrow exemptions:<ul id="42c8ac6a-aab1-803c-9bf0-cbd3e71b8f92" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1-Property Exemption (</strong><code><strong>12</strong></code><strong>-Month Period):</strong> Seller is a natural person, estate, or trust; finances <strong>only </strong><code><strong>1</strong></code><strong> property</strong> in <code>12</code> months; did not build/act as contractor on the home; and the loan has <strong>no negative amortization</strong> and is <strong>fixed-rate</strong> (or non-adjustable for the first <code>5</code> years).</li></ul><ul id="42c8ac6a-aab1-8077-b166-f3303a52b5ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>3-Property Exemption (</strong><code><strong>12</strong></code><strong>-Month Period):</strong> Seller (person or entity) finances <strong>no more than </strong><code><strong>3</strong></code><strong> properties</strong> in <code>12</code> months; did not build/act as contractor on the home; loan is <strong>fully amortizing</strong> and fixed-rate (or fixed for <code>5</code> years); and seller verifies the buyer&#x27;s <strong>ability to repay</strong>.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-80e8-aaeb-d5d970fbed73" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Contract for Deed (</strong><code><strong>Land Contract</strong></code><strong> / </strong><code><strong>Installment Sale</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-8073-8518-e93c0b518f27" class="bulleted-list" dir="auto"><li style="list-style-type:square">Buyer pays purchase price plus interest in installments directly to the seller, while <strong>legal title remains with the seller</strong> until the final installment is paid (and the deed is delivered). Helps credit-challenged buyers build equity and lets sellers defer capital gains taxes until payments are received.</li></ul></li></ul><ul id="42c8ac6a-aab1-80bd-9214-eee5c7a9b3be" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Wraparound Mortgage (</strong><code><strong>&quot;The Wrap&quot;</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-805d-ad70-c80898149022" class="bulleted-list" dir="auto"><li style="list-style-type:square">Secondary financing (usually from the seller) that keeps the existing underlying mortgage in place while creating a new, larger note at a higher interest rate; the buyer pays the seller on the wrap note, and the seller continues paying the original lender (e.g., <code>Daisy</code> pays <code>Jim</code> <code>$1,200/month</code> on a <code>7%</code> wrap note while <code>Jim</code> pays <code>$900/month</code> on his <code>5%</code> underlying mortgage, netting <code>$300/month</code>).</li></ul><ul id="42c8ac6a-aab1-8010-83ba-f99ba7051206" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Alienation (</strong><code><strong>Due-on-Sale</strong></code><strong>) &amp; Acceleration Clause Risk:</strong> Most modern mortgages include an <strong>alienation (due-on-sale) clause</strong> allowing the lender to <strong>accelerate</strong> the entire loan balance upon transfer of title—making undisclosed wraparounds or <code>&quot;subject to&quot;</code> purchases risky without lender consent.</li></ul></li></ul><ul id="42c8ac6a-aab1-8071-8a8c-d5394c5dbc94" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Loan Assumption vs. Buying </strong><code><strong>&quot;Subject To&quot;</strong></code><strong>:</strong><ul id="42c8ac6a-aab1-804f-bd2c-da800eeecc43" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Assumption:</strong> Buyer formally takes over the seller&#x27;s existing loan <strong>with lender approval</strong>, becoming personally liable on the note.</li></ul><ul id="42c8ac6a-aab1-8095-bf60-d2c1b3c8886a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Buying </strong><code><strong>&quot;Subject To&quot;</strong></code><strong>:</strong> Buyer takes title and makes payments on the existing loan <strong>without</strong> lender approval or personal liability; the original seller remains legally liable if default occurs, and the due-on-sale clause may still be triggered.</li></ul></li></ul><ul id="42c8ac6a-aab1-80de-b47c-d80084f98499" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Reverse Mortgages (</strong><code><strong>Reverse Annuity Mortgages / RAMs</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-8006-851e-ffc249b92a7a" class="bulleted-list" dir="auto"><li style="list-style-type:square">Designed for homeowners <strong>age </strong><code><strong>62</strong></code><strong> or older</strong> who continue living in the home as their primary residence; requires no credit/income qualification and <strong>no monthly mortgage payments</strong> (interest accrues via <strong>negative amortization</strong>).</li></ul><ul id="42c8ac6a-aab1-80f0-965d-e8edb5a516ca" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Non-Recourse Protection:</strong> Neither the borrower nor their heirs have personal liability if the growing loan balance exceeds the home&#x27;s value when the last borrower permanently moves out or passes away; heirs keep any remaining equity or let the lender foreclose without deficiency liability.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8001-8ef0-fabae5173050" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Oh, The Loans You&#x27;ll See</strong><figure id="42c8ac6a-aab1-80c3-9af0-d9850f68382b" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image%201.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image%201.png"><img style="width:432px" src="Chapter%201%20-%20Mortgage%20Lending/image%201.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-8003-bb82-c46ad54ade97" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Loan Underwriting &amp; The Two Qualifying Ratios</strong><ul id="42c8ac6a-aab1-8093-b156-f135b990590b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Loan Underwriting:</strong> The process by which a lender evaluates both the <strong>borrower</strong> and the <strong>subject property</strong>—using financial information gathered during loan origination—to assess lending risk and verify that the applicant can afford the monthly mortgage payment alongside all existing debts.</li></ul><ul id="42c8ac6a-aab1-806e-bfda-d355bf29f9a3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>The Two Primary Qualifying Ratios:</strong><ol type="1" id="42c8ac6a-aab1-8005-8c3a-e4a619307657" class="numbered-list" start="1" dir="auto"><li><strong>Payment-to-Income (</strong><code><strong>PTI</strong></code><strong>) Ratio</strong> <em>(also known as the </em><em><strong>housing expense ratio</strong></em><em> or </em><em><strong>housing expense-to-income ratio</strong></em><em>)</em>: Compares the proposed monthly housing payment (<code>PITI</code>) to gross monthly income.</li></ol><ol type="1" id="42c8ac6a-aab1-80df-ad75-dec468d1202f" class="numbered-list" start="2" dir="auto"><li><strong>Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Ratio</strong> <em>(also known as the </em><em><strong>debt service ratio</strong></em><em> or </em><em><strong>total debt service-to-income ratio</strong></em><em>)</em>: Compares total monthly housing expenses plus all recurring debt obligations to gross monthly income.</li></ol></li></ul></li></ul><ul id="42c8ac6a-aab1-8065-96ff-d25b54537a03" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Payment-to-Income (</strong><code><strong>PTI</strong></code><strong>) Ratio &amp; Standard Loan Thresholds</strong><ul id="42c8ac6a-aab1-8058-8e07-c0e7631e0185" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What It Measures:</strong> Compares the borrower&#x27;s total monthly house payment—<code><strong>PITI</strong></code> (<code>Principal + Interest + Taxes + Insurance</code>)—against their verified gross monthly income to ensure income is sufficient and reliable enough to sustain the mortgage.</li></ul><ul id="42c8ac6a-aab1-8035-a11c-c944a8d1fafd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Standard Maximum </strong><code><strong>PTI</strong></code><strong> Guidelines:</strong><ul id="42c8ac6a-aab1-807c-8e34-fb8585c1a320" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Conventional Loans:</strong> Monthly housing payment (<code>PITI</code>) generally cannot exceed <code><strong>28%</strong></code> of gross monthly income.</li></ul><ul id="42c8ac6a-aab1-8029-814d-d78f4599d2f3" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>FHA Loans:</strong> Monthly housing payment (<code>PITI</code>) generally cannot exceed <code><strong>31%</strong></code> of gross monthly income <em>(subject to periodic updates on </em><em><code>HUD</code></em><em>/</em><em><code>FHA</code></em><em>&#x27;s official guidelines)</em>.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8086-93f3-e9fdf21cf6b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Three Payment-to-Income (</strong><code><strong>PTI</strong></code><strong>) Ratio Formula Variations</strong><ul id="42c8ac6a-aab1-8069-a9b6-cb180824be88" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Using the three core variables—<strong>Monthly payment (</strong><code><strong>PITI</strong></code><strong>)</strong>, <strong>Monthly income</strong>, and <strong>Payment-to-income ratio</strong>—you can solve for whichever figure is missing:<table id="42c8ac6a-aab1-807e-ab63-c162f44e628f" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-8037-8cb4-c05a5ab29886" dir="ltr"><td id="PF~^" class=""><strong>Target Variable</strong></td><td id="&gt;U\]" class=""><strong>Inline Formula</strong></td><td id="&gt;[An" class=""><strong>Primary Real Estate Use</strong></td></tr><tr id="42c8ac6a-aab1-8045-a2e0-c693b8660467" dir="ltr"><td id="PF~^" class=""><strong>1. Payment-to-Income Ratio</strong></td><td id="&gt;U\]" class=""><code>Monthly payment ÷ Monthly income = Payment-to-income ratio</code></td><td id="&gt;[An" class="">Checks whether a borrower&#x27;s proposed <code>PITI</code> payment falls within conventional (<code>28%</code>) or <code>FHA</code> (<code>31%</code>) housing ratio limits.</td></tr><tr id="42c8ac6a-aab1-806d-a274-fe7a64982e5c" dir="ltr"><td id="PF~^" class=""><strong>2. Maximum Monthly Payment (</strong><code><strong>PITI</strong></code><strong>)</strong></td><td id="&gt;U\]" class=""><code>Monthly income x Payment-to-income ratio = Monthly payment</code></td><td id="&gt;[An" class="">Calculates the highest monthly housing payment a buyer qualifies for to estimate their maximum home purchase price.</td></tr><tr id="42c8ac6a-aab1-803c-9f34-d18ff48c4fef" dir="ltr"><td id="PF~^" class=""><strong>3. Required Monthly Income</strong></td><td id="&gt;U\]" class=""><code>Monthly payment ÷ Payment-to-income ratio = Monthly income</code></td><td id="&gt;[An" class="">Determines the minimum gross monthly income required to support a specific monthly <code>PITI</code> payment.</td></tr></tbody></table><figure id="42c8ac6a-aab1-80ef-99a0-e50b16b1effc" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image%202.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image%202.png"><img style="width:432px" src="Chapter%201%20-%20Mortgage%20Lending/image%202.png"/></a></figure></li></ul></li></ul><ul id="42c8ac6a-aab1-806f-ae42-feb846fdba7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"></li></ul><ul id="42c8ac6a-aab1-8080-bd10-cfc5b59d12df" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Payment-to-Income (</strong><code><strong>PTI</strong></code><strong>) Math Practice &amp; Essential Calculation Reminders</strong><ul id="42c8ac6a-aab1-8014-b583-d5f80eeae380" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Byron&#x27;s Maximum Monthly </strong><code><strong>PITI</strong></code><strong> Calculation:</strong><ul id="42c8ac6a-aab1-80ea-bdde-e3be942434fc" class="bulleted-list" dir="auto"><li style="list-style-type:square">Given monthly gross income of <code>$2,000</code> and the standard <code>FHA</code> payment-to-income limit of <code>31%</code> (<code>0.31</code>), solve for maximum monthly <code>PITI</code> using: <code>Monthly income x Payment-to-income ratio = Monthly payment</code></li></ul><ul id="42c8ac6a-aab1-801b-a16f-ed4c11a702b7" class="bulleted-list" dir="auto"><li style="list-style-type:square"><code>$2,000 x 0.31 = $620</code> maximum monthly <code>PITI</code> payment.</li></ul></li></ul><ul id="42c8ac6a-aab1-80e7-9ef2-f40256f14a9e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Two Key Exam Math Reminders:</strong><ul id="42c8ac6a-aab1-8021-9fed-e68ea4dc9356" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Converting Percentages to Decimals:</strong> Move the decimal point <strong>two places to the left</strong> before multiplying (e.g., <code>31%</code> becomes <code>0.31</code>).</li></ul><ul id="42c8ac6a-aab1-8077-90e7-c2ca6b81903d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Converting Annual Income to Monthly Income:</strong> Divide annual gross income by <code>12</code> (<code>Annual income ÷ 12 = Monthly income</code>) before applying either qualifying ratio.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-809d-9bc9-c8b05beca6bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Ratio (</strong><code><strong>Back-End Ratio</strong></code><strong>) &amp; Underwriting Rules</strong><ul id="42c8ac6a-aab1-808e-9d32-ecad4f4b1f03" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>What </strong><code><strong>DTI</strong></code><strong> Measures:</strong> Unlike the front-end <code>PTI</code> ratio (which evaluates housing <code>PITI</code> alone), the <strong>debt-to-income (</strong><code><strong>DTI</strong></code><strong>) ratio</strong>—also called the <strong>back-end ratio</strong>—compares <strong>total monthly debt obligations (</strong><code><strong>PITI</strong></code><strong> + all recurring monthly debts)</strong> to gross monthly income: <code>(PITI + Monthly recurring debts) ÷ Gross monthly income = DTI ratio</code></li></ul><ul id="42c8ac6a-aab1-8014-bf96-cf57fd8f1371" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Included Recurring Debts:</strong> Auto loans, minimum credit card payments, student or personal loans, and court-ordered obligations (such as child support or alimony).</li></ul><ul id="42c8ac6a-aab1-8065-89c4-f4faff0f9014" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Underwriting Verification &amp; Buyer Advice:</strong><ul id="42c8ac6a-aab1-803a-8c7e-d3132d223f7e" class="bulleted-list" dir="auto"><li style="list-style-type:square">Establishing <code>DTI</code> requires pulling a full credit report and verifying financial documents, and lenders re-verify credit and debt prior to final closing approval.</li></ul><ul id="42c8ac6a-aab1-8031-8b22-c093873c5c41" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Critical Buyer Rule:</strong> Advise buyers <strong>not</strong> to open new credit lines, finance furniture/vehicles, or make major purchases during underwriting, as added debt can push <code>DTI</code> over the limit and derail loan approval.</li></ul></li></ul><ul id="42c8ac6a-aab1-8059-9213-f4dd3f941bbf" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Down Payment Gift Letters:</strong><ul id="42c8ac6a-aab1-802d-ab26-f9d0f55f3377" class="bulleted-list" dir="auto"><li style="list-style-type:square">If any portion of a borrower&#x27;s down payment comes from a family or friend gift, the lender will typically require a <strong>signed gift letter</strong> from the donor confirming the funds are a true gift with <strong>no expectation of repayment</strong>. Without proof that repayment is not expected, the underwriter treats the funds as an additional loan and counts an assumed payment against the borrower&#x27;s <code>DTI</code> ratio, reducing their borrowing power.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-8077-973e-e78ce934c6ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Summary of Standard Conventional vs. </strong><code><strong>FHA</strong></code><strong> Qualifying Ratios</strong><table id="42c8ac6a-aab1-807e-b4c9-cfd007a19280" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80fa-bf4a-fd7c11ca2d82" dir="ltr"><td id="DB|z" class=""><strong>Loan Program</strong></td><td id="Ez\z" class=""><strong>Front-End Ratio (Payment-to-Income / PTI)</strong></td><td id="}jE=" class=""><strong>Back-End Ratio (Debt-to-Income / DTI)</strong></td></tr><tr id="42c8ac6a-aab1-803f-9f77-f163a4b3ba0f" dir="ltr"><td id="DB|z" class=""><strong>Conventional Loan (</strong><code><strong>Fannie Mae</strong></code><strong> Manual Underwriting)</strong></td><td id="Ez\z" class=""><code><strong>28%</strong></code> maximum (<code>PITI</code> alone)</td><td id="}jE=" class=""><code><strong>36%</strong></code> standard maximum (<code>PITI</code> + all recurring debts) <em>(exceptions up to </em><em><code><strong>45%</strong></code></em><em> with strong credit scores, cash reserves, or compensating factors)</em></td></tr><tr id="42c8ac6a-aab1-801b-b777-cc4052645aff" dir="ltr"><td id="DB|z" class=""><strong>FHA Loan</strong></td><td id="Ez\z" class=""><code><strong>31%</strong></code> maximum (<code>PITI</code> alone)</td><td id="}jE=" class=""><code><strong>43%</strong></code> maximum (<code>PITI</code> + all recurring debts)</td></tr></tbody></table><figure id="42c8ac6a-aab1-8051-8284-dad75d3e4636" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image%203.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image%203.png"><img style="width:432px" src="Chapter%201%20-%20Mortgage%20Lending/image%203.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-802e-902e-d8f878ada643" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Four Variables in Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Ratio Calculations</strong><ul id="42c8ac6a-aab1-80c5-a75c-c928293a7fe1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Because <code>DTI</code> (the back-end ratio) evaluates total monthly debt service against gross monthly income, it incorporates <strong>four variables</strong>:<ol type="1" id="42c8ac6a-aab1-8019-bef6-d771de6ff5bf" class="numbered-list" start="1" dir="auto"><li><strong>Monthly income</strong> (gross monthly income before taxes)</li></ol><ol type="1" id="42c8ac6a-aab1-80ef-9edf-e8aa61fb2f89" class="numbered-list" start="2" dir="auto"><li><strong>Monthly payment (</strong><code><strong>PITI</strong></code><strong>)</strong> (<code>Principal + Interest + Taxes + Insurance</code>)</li></ol><ol type="1" id="42c8ac6a-aab1-80b6-b176-c0333f79e296" class="numbered-list" start="3" dir="auto"><li><strong>Other debt (monthly)</strong> (recurring non-housing obligations such as auto loans, minimum credit card payments, student/personal loans, and court-ordered payments)</li></ol><ol type="1" id="42c8ac6a-aab1-80c1-a29a-cb7716ab4ae1" class="numbered-list" start="4" dir="auto"><li><strong>Debt-to-income (</strong><code><strong>DTI</strong></code><strong>) ratio</strong> (expressed as a decimal in calculations, e.g., <code>36%</code> = <code>0.36</code> for standard conventional or <code>43%</code> = <code>0.43</code> for <code>FHA</code>)</li></ol></li></ul></li></ul><ul id="42c8ac6a-aab1-80a1-bb37-cdf29a73daf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>The Four Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Formula Variations</strong><ul id="42c8ac6a-aab1-8051-b8e0-db1389022c83" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Depending on which of the four variables is unknown, apply the corresponding inline formula:<table id="42c8ac6a-aab1-8067-9c29-d30af44a2672" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80b9-aeb5-d5dc15574485" dir="ltr"><td id="JCcB" class=""><strong>Target Variable</strong></td><td id="@:a@" class=""><strong>Inline Formula</strong></td><td id="~R]e" class=""><strong>Practical Underwriting Application</strong></td></tr><tr id="42c8ac6a-aab1-80de-bcd1-e1a34fb99f8b" dir="ltr"><td id="JCcB" class=""><strong>1. Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Ratio</strong></td><td id="@:a@" class=""><code>(Monthly payment + Other debt) ÷ Monthly income = Debt-to-income ratio</code></td><td id="~R]e" class="">Verifies whether a borrower&#x27;s combined housing <code>PITI</code> and recurring monthly debts stay within conventional (<code>36%</code> / <code>45%</code>) or <code>FHA</code> (<code>43%</code>) limits.</td></tr><tr id="42c8ac6a-aab1-8074-b701-edf269678386" dir="ltr"><td id="JCcB" class=""><strong>2. Maximum Monthly </strong><code><strong>PITI</strong></code><strong> Payment</strong></td><td id="@:a@" class=""><code>Monthly income x Debt-to-income ratio - Other debt = Monthly payment</code></td><td id="~R]e" class="">Calculates the maximum monthly housing payment (<code>PITI</code>) a borrower can afford after accounting for existing monthly debts <em>(compare this result against the front-end </em><em><code>PTI</code></em><em> limit and use the </em><em><strong>lower</strong></em><em> of the two)</em>.</td></tr><tr id="42c8ac6a-aab1-8088-8ed5-d4e55788b0ed" dir="ltr"><td id="JCcB" class=""><strong>3. Maximum Allowable Other Monthly Debt</strong></td><td id="@:a@" class=""><code>Monthly income x Debt-to-income ratio - Monthly payment = Other debt</code></td><td id="~R]e" class="">Determines the highest amount of recurring monthly non-housing debt a borrower can carry while still qualifying for a target <code>PITI</code> payment.</td></tr><tr id="42c8ac6a-aab1-80d8-9a1c-e13a8860f601" dir="ltr"><td id="JCcB" class=""><strong>4. Required Gross Monthly Income</strong></td><td id="@:a@" class=""><code>(Monthly payment + Other debt) ÷ Debt-to-income ratio = Monthly income</code></td><td id="~R]e" class="">Determines the minimum gross monthly income needed to support a specific <code>PITI</code> payment plus existing recurring monthly debt.</td></tr></tbody></table><figure id="42c8ac6a-aab1-80e7-991a-f032c5c937a8" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image%204.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image%204.png"><img style="width:480px" src="Chapter%201%20-%20Mortgage%20Lending/image%204.png"/></a></figure></li></ul></li></ul><ul id="42c8ac6a-aab1-809d-8044-c846e0fc7218" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Debt-to-Income (</strong><code><strong>DTI</strong></code><strong>) Math Practice (</strong><code><strong>Max&#x27;s Maximum Monthly PITI</strong></code><strong>)</strong><ul id="42c8ac6a-aab1-8028-b2be-df37b22ee81c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Given Variables:</strong> Gross monthly income of <code>$5,000</code>, recurring debts of <code>$275</code> (auto loan) + <code>$300</code> (student loan) = <code>$575/month</code>, and a standard conventional maximum <code>DTI</code> ratio of <code>36%</code> (<code>0.36</code>).</li></ul><ul id="42c8ac6a-aab1-80d8-848c-e6a4dd025e88" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Step-by-Step Calculation:</strong><ol type="1" id="42c8ac6a-aab1-8069-9be9-ca288e9a87a4" class="numbered-list" start="1" dir="auto"><li>Apply the formula <code>Monthly income x Debt-to-income ratio - Other debt = Monthly payment</code>: <code>$5,000 x 0.36 - ($275 + $300) = Monthly payment</code></li></ol><ol type="1" id="42c8ac6a-aab1-80a6-b11e-e42254a1e940" class="numbered-list" start="2" dir="auto"><li>Combine monthly recurring debts and multiply gross income by the <code>DTI</code> limit: <code>$1,800 - $575 = $1,225</code></li></ol><ol type="1" id="42c8ac6a-aab1-8052-ba35-e744f1b78fb9" class="numbered-list" start="3" dir="auto"><li><strong>Result:</strong> Max qualifies for a maximum monthly <code><strong>PITI</strong></code><strong> payment of </strong><code><strong>$1,225</strong></code>, covering principal, interest, property taxes, and homeowner&#x27;s insurance.</li></ol></li></ul></li></ul><ul id="42c8ac6a-aab1-80e9-88c4-eb820519e04f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Qualifying the Property, Appraisals &amp; Loan-to-Value (</strong><code><strong>LTV</strong></code><strong>) Ratio</strong><ul id="42c8ac6a-aab1-808f-818f-c9950d6ae393" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Two-Stage Mortgage Approval Process:</strong> Full loan approval requires <strong>(1) borrower approval</strong> (income, assets, debts, and credit history) followed by <strong>(2) property approval</strong> (confirming the real estate provides sufficient collateral value to secure the loan). Lenders underwrite the borrower first so they do not waste time or appraisal expense on an unqualified applicant.</li></ul><ul id="42c8ac6a-aab1-80aa-aa93-f348d679d5bd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Role of the Appraisal &amp; </strong><code><strong>LTV</strong></code><strong> Valuation Rule:</strong><ul id="42c8ac6a-aab1-80be-b7e3-da05bee17cc3" class="bulleted-list" dir="auto"><li style="list-style-type:square">An <strong>appraisal</strong> is an independent, licensed appraiser&#x27;s professional opinion of a property&#x27;s market value as of a specific date.</li></ul><ul id="42c8ac6a-aab1-8085-8f84-e1d19199805c" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Purchase Price vs. Appraised Value (</strong><code><strong>Lesser-Of Rule</strong></code><strong>):</strong> When contract price and appraised value differ (such as during bidding wars), the lender bases its maximum loan amount on the <strong>purchase price or appraised value, whichever is less</strong> (<code>Loan amount ÷ Appraised value or purchase price [whichever is less] = LTV ratio</code>).</li></ul></li></ul><ul id="42c8ac6a-aab1-8087-adb8-f26d7cd08b1c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Why Lenders Require an Equity Cushion (</strong><code><strong>Gap = Risk Mitigation</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-807d-9345-da0b6e69bf28" class="bulleted-list" dir="auto"><li style="list-style-type:square">Because an appraisal is a point-in-time estimate that can be inaccurate or become outdated if market prices fall, lenders require a protective equity buffer (<code>down payment</code> or mortgage insurance) rather than financing <code>100%</code> of value unguarded.</li></ul></li></ul></li></ul><ul id="42c8ac6a-aab1-80ca-843a-c330c68adceb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Standard Loan-to-Value (</strong><code><strong>LTV</strong></code><strong>) Limits &amp; Risk-Mitigation Coverages</strong><table id="42c8ac6a-aab1-802e-ab39-fbb14c9bf33f" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-803f-99ee-c60c700862b7" dir="ltr"><td id="`KmM" class=""><strong>Loan Program</strong></td><td id="_&gt;sB" class=""><strong>Maximum LTV &amp; Minimum Down Payment</strong></td><td id="wRqJ" class=""><strong>Lender Risk-Mitigation Mechanism</strong></td></tr><tr id="42c8ac6a-aab1-8075-ac91-e2b539ec6171" dir="ltr"><td id="`KmM" class=""><strong>Conventional Loan (</strong><code><strong>Without PMI</strong></code><strong>)</strong></td><td id="_&gt;sB" class="">• <code><strong>80%</strong></code><strong> max </strong><code><strong>LTV</strong></code> (<code>20%</code> or more down payment)</td><td id="wRqJ" class="">• Large <code>20%+</code> borrower equity cushion eliminates the need for mortgage insurance.</td></tr><tr id="42c8ac6a-aab1-804d-91ca-c99e1ffe0ef7" dir="ltr"><td id="`KmM" class=""><strong>Conventional Loan (</strong><code><strong>With PMI</strong></code><strong>)</strong></td><td id="_&gt;sB" class="">• <code><strong>95%</strong></code><strong> max </strong><code><strong>LTV</strong></code> (<code>5%</code> minimum down payment for standard conventional; specialized programs such as <code>HomeReady</code> / <code>Home Possible</code> allow up to <code>97%</code> <code>LTV</code> / <code>3%</code> down)</td><td id="wRqJ" class="">• <strong>Private Mortgage Insurance (</strong><code><strong>PMI</strong></code><strong>):</strong> Borrower-paid private insurance protecting the lender against default loss on loans exceeding <code>80%</code> <code>LTV</code> (can be requested off at <code>80%</code> <code>LTV</code> and terminates automatically at <code>78%</code> <code>LTV</code>).</td></tr><tr id="42c8ac6a-aab1-802b-9944-fc927f50ba34" dir="ltr"><td id="`KmM" class=""><code><strong>FHA</strong></code><strong> Loan</strong></td><td id="_&gt;sB" class="">• <code><strong>96.5%</strong></code><strong> max </strong><code><strong>LTV</strong></code> (<code>3.5%</code> minimum down payment with a <code>580+</code> credit score; <code>90%</code> max <code>LTV</code> / <code>10%</code> down for <code>500–579</code> scores)</td><td id="wRqJ" class="">• <strong>Mortgage Insurance Premium (</strong><code><strong>MIP</strong></code><strong>):</strong> Upfront and annual <code>FHA</code> mortgage insurance insuring the lender against default.</td></tr><tr id="42c8ac6a-aab1-80a8-be5a-cacd9ab19322" dir="ltr"><td id="`KmM" class=""><code><strong>VA</strong></code><strong> Loan</strong></td><td id="_&gt;sB" class="">• <code><strong>100%</strong></code><strong> max </strong><code><strong>LTV</strong></code> (<code>$0</code> / <code>0%</code> down payment for eligible veterans/service members with full entitlement)</td><td id="wRqJ" class="">• <strong>Federal </strong><code><strong>VA</strong></code><strong> Guaranty:</strong> Backed directly by the Department of Veterans Affairs (no monthly <code>MIP</code>; borrower typically pays a one-time <code>VA</code> funding fee at closing).</td></tr></tbody></table><figure id="42c8ac6a-aab1-8074-9582-c8929c1c4a5a" class="image" data-notion-image="Chapter%201%20-%20Mortgage%20Lending/image%205.png" dir="ltr"><a href="Chapter%201%20-%20Mortgage%20Lending/image%205.png"><img style="width:480px" src="Chapter%201%20-%20Mortgage%20Lending/image%205.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-80da-a788-fb9e193250a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Loan-to-Value (</strong><code><strong>LTV</strong></code><strong>) Formula Variations &amp; Equity Definition</strong><ul id="42c8ac6a-aab1-8056-b603-dfce921ef81e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Core </strong><code><strong>LTV</strong></code><strong> Formulas:</strong> Depending on which variable you need to find (using the <strong>purchase price or appraised value, whichever is less</strong>, as the property value):</li></ul><table id="42c8ac6a-aab1-8092-bd65-e7b8865aa044" class="simple-table" dir="ltr"><tbody><tr id="42c8ac6a-aab1-80df-bd34-d7176e6c1c25" dir="ltr"><td id="aET|" class=""><strong>Target Variable</strong></td><td id="V[{y" class=""><strong>Inline Formula</strong></td><td id="\_y[" class=""><strong>Practical Real Estate Use</strong></td></tr><tr id="42c8ac6a-aab1-804c-a162-e9b06d9709d0" dir="ltr"><td id="aET|" class=""><strong>1. Loan-to-Value (</strong><code><strong>LTV</strong></code><strong>) Ratio</strong></td><td id="V[{y" class=""><code>Loan amount ÷ Property value = LTV</code></td><td id="\_y[" class="">Determines the percentage of property value being financed and whether <code>PMI</code> is required (<code>&gt; 80%</code> <code>LTV</code> on conventional loans).</td></tr><tr id="42c8ac6a-aab1-809b-88ed-e7d1915eca83" dir="ltr"><td id="aET|" class=""><strong>2. Maximum Loan Amount</strong></td><td id="V[{y" class=""><code>LTV x Property value = Loan amount</code></td><td id="\_y[" class="">Calculates the maximum dollar loan amount permitted under a specific <code>LTV</code> limit (e.g., <code>80%</code>, <code>95%</code>, or <code>96.5%</code>).</td></tr><tr id="42c8ac6a-aab1-80ac-be7e-d7c774e3c2a2" dir="ltr"><td id="aET|" class=""><strong>3. Down Payment Amount</strong></td><td id="V[{y" class=""><code>Purchase price - Loan amount = Down payment amount</code></td><td id="\_y[" class="">Determines the cash down payment required to bridge the gap between purchase price and loan amount.</td></tr></tbody></table></li></ul><ul id="42c8ac6a-aab1-802c-9ada-d6e1c6a244f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Owner&#x27;s Equity (</strong><code><strong>Initial &amp; Ongoing</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-801f-a174-fd513b6fd4ef" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>Current property value - Current loan balance = Equity</code></li></ul><ul id="42c8ac6a-aab1-8062-9372-e82a38f19ca1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">At closing, a buyer&#x27;s initial equity equals their cash down payment (assuming the property appraises for at least the purchase price).</li></ul></li></ul><ul id="42c8ac6a-aab1-80bb-98e2-c1e5541dcc26" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Worked </strong><code><strong>LTV</strong></code><strong> &amp; Down Payment Practice Problems</strong><ul id="42c8ac6a-aab1-8076-a8d7-ecb7546b67a0" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>1. Caroline&#x27;s Condo (</strong><code><strong>Solving for LTV</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80b1-b299-cdb56d1af7f7" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Given:</strong> Purchase price / appraised value = <code>$200,000</code>; Loan amount = <code>$160,000</code>.</li></ul><ul id="42c8ac6a-aab1-8035-b75b-fb97955e3979" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Calculation (</strong><code><strong>Loan amount ÷ Property value = LTV</strong></code><strong>):</strong> <code>$160,000 ÷ $200,000 = 0.80</code> (<code>80%</code> <code>LTV</code>).</li></ul><ul id="42c8ac6a-aab1-8094-a1fa-f7414562b50a" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Result:</strong> Caroline&#x27;s loan has an <code><strong>80%</strong></code><strong> </strong><code><strong>LTV</strong></code>, allowing her to avoid Private Mortgage Insurance (<code>PMI</code>) on a conventional loan.</li></ul></li></ul><ul id="42c8ac6a-aab1-8014-9607-f34225ce005e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>2. Tonya&#x27;s Down Payment (</strong><code><strong>Solving for Loan Amount, Down Payment &amp; Initial Equity</strong></code><strong>):</strong><ul id="42c8ac6a-aab1-80da-a2d1-f9fdf2534613" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Given:</strong> Purchase price / appraised value = <code>$300,000</code>; Target <code>LTV</code> = <code>80%</code> (<code>0.80</code>) with a <code>20%</code> down payment.</li></ul><ul id="42c8ac6a-aab1-8027-b992-f8aa847fee6d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Step 1 — Solve for Loan Amount (</strong><code><strong>LTV x Property value = Loan amount</strong></code><strong>):</strong> <code>0.80 x $300,000 = $240,000</code></li></ul><ul id="42c8ac6a-aab1-8065-ab59-ffc3858b6929" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Step 2 — Solve for Down Payment (</strong><code><strong>Purchase price - Loan amount = Down payment amount</strong></code><strong>):</strong> <code>$300,000 - $240,000 = $60,000</code></li></ul><ul id="42c8ac6a-aab1-80cb-909c-d3822dc89fc9" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>Result:</strong> Tonya puts down <code><strong>$60,000</strong></code>, finances <code><strong>$240,000</strong></code> at <code>80%</code> <code>LTV</code>, and starts ownership immediately with <code><strong>$60,000</strong></code><strong> in home equity</strong>.</li></ul></li></ul></li></ul><p id="42c8ac6a-aab1-8016-8ca8-cdb0ba4a6e4c" class="" dir="auto">
+</p></div><div id="42c8ac6a-aab1-80fd-b427-e56924774cff" style="width:31.25%" class="column" data-notion-column-ratio="0.3125" dir="auto"><p id="42c8ac6a-aab1-8086-ae60-ed317a211bff" class="" dir="auto"><strong>Key Concepts &amp; Principles</strong></p><ul id="42c8ac6a-aab1-807c-a42c-c5a87553d948" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What Is a Mortgage?</strong><ul id="42c8ac6a-aab1-8071-9b43-f22d9cec4320" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A mortgage (real estate loan) is made up of two important documents:<ul id="42c8ac6a-aab1-807c-adcf-c97d357e1c7c" class="bulleted-list" dir="auto"><li style="list-style-type:square">The <strong>promissory note</strong></li></ul><ul id="42c8ac6a-aab1-8043-971c-c8b21de4a8d1" class="bulleted-list" dir="auto"><li style="list-style-type:square">The <strong>security instrument</strong></li></ul></li></ul><ul id="42c8ac6a-aab1-8055-af0a-d2a612cc12c9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A promissory note is a promise (a contract between the lender and the borrower) to pay back the loan. A security instrument secures the debt. If the borrower fails to pay the loan, the security instrument gives the bank the power to foreclose.</li></ul></li></ul><ul id="42c8ac6a-aab1-8045-a4d4-c378e5bf4b19" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Duties of a Mortgagor</strong><ul id="42c8ac6a-aab1-8013-b257-dc1f96b74ce2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">By signing a promissory note and mortgage (or deed of trust), the borrower is agreeing to pay the monthly payments, keep the property in good repair, pay for homeowner&#x27;s insurance and property taxes. These are considered the duties of a mortgagor. If the mortgagor fails to perform these duties, the lender could foreclose and take their house.</li></ul></li></ul><ul id="42c8ac6a-aab1-80c9-a840-fc28dff89ea7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Short Sale</strong><ul id="42c8ac6a-aab1-8014-bd70-d67d512b45ae" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A short sale is a mutually agreed-upon <strong>alternative to foreclosure</strong>. The lender allows the borrower to sell the home for less than what they owe on their mortgage.</li></ul><ul id="42c8ac6a-aab1-804d-9780-c04bf7e3448d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A short sale is not the ideal outcome for the buyer or the lender, but it could save the borrower&#x27;s credit from taking a major hit if foreclosure is imminent. And the lender will at least recoup some of their money without the hassle of foreclosure.</li></ul></li></ul><ul id="42c8ac6a-aab1-8082-8f20-cc1dd829fcc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Types of Loans</strong><figure id="42c8ac6a-aab1-80a2-9cea-c571cdd1fc1b" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLoans_infotable_23972.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLoans_infotable_23972.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_TypesOfLoans_infotable_23972.png"/></a></figure></li></ul><ul id="42c8ac6a-aab1-806d-bc62-fe959aad05ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Payment-to-income Ratio</strong></li></ul><ul id="42c8ac6a-aab1-8065-9dc8-fd82bd89ffb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The payment-to-income ratio<strong> </strong>compares the monthly house payment (PITI) to the borrower&#x27;s monthly income using the following formulas:</li></ul><ul id="42c8ac6a-aab1-8092-ac51-ee8ec2560cc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><em>Monthly payment ÷ Monthly income = Payment-to-income ratioMonthly income x Payment-to-income ratio = Monthly paymentMonthly payment ÷ Payment-to-income ratio = Monthly income</em></li></ul><ul id="42c8ac6a-aab1-808a-bb8f-feb323d46f3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Debt-to-income Ratio</strong><ul id="42c8ac6a-aab1-8008-950d-e163b001bbca" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The debt-to-income ratio<strong> </strong>compares debts in addition to the monthly PITI payment to the borrower&#x27;s monthly income using the following formulas:</li></ul><ul id="42c8ac6a-aab1-80aa-a0ff-c356997d10cc" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>(Monthly payment + Other debt) ÷ Monthly income = </em><em><strong>Debt-to-income ratio</strong></em></li></ul><ul id="42c8ac6a-aab1-80e6-ae9f-e384ce56119b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Monthly income x Debt-to-income ratio - Other debt = </em><em><strong>Monthly payment</strong></em></li></ul><ul id="42c8ac6a-aab1-8008-bb4d-ff25716820ca" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>Monthly income x Debt-to-income ratio - Monthly payment = </em><em><strong>Other debt</strong></em></li></ul><ul id="42c8ac6a-aab1-80b7-9c97-ea469d25cb97" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><em>(Monthly debt + Other debt) ÷ Debt-to-income ratio = </em><em><strong>Monthly income</strong></em></li></ul><ul id="42c8ac6a-aab1-80c1-ae9b-fcf3da574f6a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">The debt-to-income ratio is the number the lender will use for determining the borrower&#x27;s maximum monthly payment amount.</li></ul></li></ul><figure id="42c8ac6a-aab1-806b-886c-ee4f4b53de86" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/SCREPL_IncomeRatioComparison_9959.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/SCREPL_IncomeRatioComparison_9959.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/SCREPL_IncomeRatioComparison_9959.png"/></a></figure><ul id="42c8ac6a-aab1-809f-bea3-f9fd0d2ad06a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Loan-to-value Ratio</strong><ul id="42c8ac6a-aab1-8045-9cc2-e97de479e98a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">A loan-to-value ratio (LTV) is the ratio of the value of the property and the actual amount (or value) of the loan financing the property expressed as a percentage. The higher the percentage of the property value the lender is loaning, the riskier the loan.</li></ul><figure id="42c8ac6a-aab1-808d-89c2-d95dfe94c3f4" class="image" data-notion-image="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_IncomeRatiosMathImages_21952.png" dir="ltr"><a href="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_IncomeRatiosMathImages_21952.png"><img src="https://d1u7daj727sadp.cloudfront.net/images/TNREPL_IncomeRatiosMathImages_21952.png"/></a></figure><ul id="42c8ac6a-aab1-8025-8d99-e14a77e0ce5c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Maximum LTV for conventional loans in order to avoid paying PMI: 80%</li></ul><ul id="42c8ac6a-aab1-80ef-afd1-ef9702f4d791" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Maximum LTV for conventional loans WITH paying PMI: 95%</li></ul><ul id="42c8ac6a-aab1-8069-97ed-ebe4535c83c9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">VA allows LTV of 100% (which means no down payment)</li></ul><ul id="42c8ac6a-aab1-802d-b8c3-e12f8f12ebb5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">FHA insures loan with LTV up to 96.5% (a 3.5% down payment)</li></ul></li></ul><p id="42c8ac6a-aab1-805a-a0a4-d70a89cf6177" class="" dir="auto">
+</p></div></div><p id="42c8ac6a-aab1-8059-97b1-ce04d0d8c8d3" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
